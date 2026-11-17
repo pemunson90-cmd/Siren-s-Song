@@ -6,6 +6,7 @@ extends RefCounted
 # The root page's menu segment that leads to each page (the others are reached from the root only).
 const PAGE_ENTRY:={"tools":"tools_menu","route":"route_menu","guard":"guard_menu","acoustics":"depth_menu","glass":"glass_work","choir":"choir_work","cache":"cache_menu"}
 const PAGE_NAME:={"craft":"ORDERS","tools":"TOOLS","route":"ROUTE","guard":"GUARD","acoustics":"DEPTH AND SONAR","glass":"REACH WORK","choir":"CHOIR WORK","cache":"CACHE"}
+const CONCEALED_CONTROLS=["concealed_work","concealed_attach","concealed_release","concealed_seat"]
 
 static func _clean(text)->String:
 	return str(text).replace("\n"," ").strip_edges()
@@ -60,15 +61,36 @@ static func pages(host)->Array:
 static func _settle(host)->void:
 	await host.get_tree().process_frame
 	await host.get_tree().process_frame
+static func shown(hud,b:Button)->bool:
+	if not b.is_visible_in_tree():return false
+	var visible_rect:=b.get_global_rect().intersection(b.get_viewport_rect())
+	if hud.order_dock.visible and b.get_parent()==hud.order_dock_commands:
+		visible_rect=visible_rect.intersection(hud.order_dock_scroll.get_global_rect())
+	return visible_rect.has_area()
+static func _reveal_dock_button(host,hud,b:Button)->void:
+	if hud.order_dock.visible and b.get_parent()==hud.order_dock_commands:
+		hud.order_dock_scroll.ensure_control_visible(b)
+		await _settle(host)
 static func _open_root(host,hud,craft:int)->void:
 	hud.dismiss()
 	hud.open("craft",{"kind":"craft","unit":craft,"pos":host.sim.units[craft].pos})
+static func _concealed_input_claimed(host,hud,wanted:String)->bool:
+	if host.advanced_orders and hud.page=="inspect" and hud.subject.get("subkind","")=="concealed":return true
+	if not (host.advanced_orders or host._order_dialog_open() or hud.contact_card.is_open()
+			or hud.chart_choice.panel.is_visible_in_tree() or host.knock_armed or host.decoy_armed):
+		return false
+	if host.ocean.Concealed.subjects(host.sim).is_empty():return false
+	for key in CONCEALED_CONTROLS:
+		if key.to_upper()==wanted or _norm(label_of(hud.extra[key])).contains(wanted):return true
+	return false
 # order: {"order":"control","label":"RELEASE VANE","craft":"QUIETUS"?}
 static func press(host,request:Dictionary,craft:int)->Dictionary:
 	var hud=host.mission_hud
 	var wanted:String=_norm(request.get("label",request.get("button","")))
 	if wanted.is_empty():return _refuse("control","Name the wheel button to press, as its label reads (part of it is enough); state lists them under controls")
 	if hud==null:return _refuse("control","No order wheel on this screen")
+	if _concealed_input_claimed(host,hud,wanted):
+		return _refuse("control","Answer or close the open panel first. Use answer for a button on the current panel.")
 	_select(host,craft)
 	# Find the page and the button by label without touching the screen: exact label first, then part of a label.
 	var found:Array=[];var near:Array=[];var every:Array=[]
@@ -115,6 +137,9 @@ static func press(host,request:Dictionary,craft:int)->Dictionary:
 	var button:Button=null
 	for b in hud.command_controls():
 		if b is Button and key_of(b)==pick.key and b.is_visible_in_tree():button=b;break
+	if button!=null and pick.key=="concealed_work":
+		await _reveal_dock_button(host,hud,button)
+		if not shown(hud,button):button=null
 	if button==null:
 		hud.dismiss();return {"ok":false,"order":"control","refusal":"%s is not shown on the %s page just now"%[pick.label,PAGE_NAME.get(pick.page,pick.page)],"message":""}
 	if button.disabled:
@@ -129,7 +154,8 @@ static func press(host,request:Dictionary,craft:int)->Dictionary:
 	await _settle(host)
 	var sim=host.sim
 	var out:Dictionary={"ok":true,"order":"control","pressed":label,"page":PAGE_NAME.get(pick.page,pick.page),"craft":sim.units[craft].name,"taps":taps,"message":_clean(sim.message)}
-	if host.advanced_orders and not PAGE_ENTRY.values().has(pick.key):hud.dismiss() # a menu segment leaves its page open, as a player would
+	# Page entries and the witness account leave a surface for the player to read or answer.
+	if host.advanced_orders and not PAGE_ENTRY.values().has(pick.key) and pick.key!="concealed_work":hud.dismiss()
 	return out
 
 # WP-179: buttons on an OBJECT's wheel (a charted site, station, pod, switch...), which a player opens by tapping the object.
@@ -169,7 +195,6 @@ static func objects(host)->Array:
 	return out
 # The page a tap on this context opens (the chooser's own rule, mission_hud._open_target).
 static func _next_page(ctx:Dictionary)->String:
-	if ctx.get("subkind","")=="concealed":return "inspect"
 	match ctx.kind:
 		"habitat":return "habitat"
 		"plant":return "plant"
@@ -177,6 +202,9 @@ static func _next_page(ctx:Dictionary)->String:
 		"salvage":return "salvage"
 		"fleet":return "fleet"
 	return "craft"
+static func _same_concealed_subject(hud,ctx:Dictionary)->bool:
+	return (hud.host.advanced_orders and hud.subject.get("subkind","")=="concealed"
+		and hud.subject.get("seat","")==ctx.get("seat",""))
 # The buttons of an object's wheel, read without opening it (subject and page are set for the read and put back).
 static func object_buttons(hud,ctx:Dictionary)->Array:
 	var kept_subject=hud.subject;var kept_page:String=hud.page
@@ -232,9 +260,24 @@ static func _press_object(host,hud,request:Dictionary,craft:int,wanted:String,qu
 	hud.dismiss()
 	hud._open_target(pick.ctx.duplicate(true)) # as the chooser's own choice does
 	await _settle(host)
+	var concealed:bool=pick.ctx.get("subkind","")=="concealed"
+	if concealed:
+		var local_orders:Button=hud.close_button
+		if (hud.page!="inspect" or not _same_concealed_subject(hud,pick.ctx)
+				or not shown(hud,local_orders) or local_orders.disabled or local_orders.text!="LOCAL ORDERS"):
+			return _refuse("control","LOCAL ORDERS is unavailable on this account")
+		local_orders.pressed.emit()
+		await _settle(host)
+		if hud.page!="object" or not _same_concealed_subject(hud,pick.ctx):
+			return _refuse("control","The account did not open this object's local orders")
 	var button:Button=null
 	for b in hud.command_controls():
 		if b is Button and key_of(b)==pick.key and b.is_visible_in_tree():button=b;break
+	if button!=null and concealed:
+		await _reveal_dock_button(host,hud,button)
+		if hud.page!="object" or not _same_concealed_subject(hud,pick.ctx):
+			return _refuse("control","This object's local orders are no longer open")
+		if not shown(hud,button):button=null
 	if button==null:
 		hud.dismiss();return {"ok":false,"order":"control","refusal":"%s is not shown on %s's wheel just now"%[pick.label,pick.object],"message":""}
 	if button.disabled:

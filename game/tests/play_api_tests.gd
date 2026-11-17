@@ -4,6 +4,8 @@ extends SceneTree
 # pixel tap and no debug command, plus the guards that make the API honest: state never names an unreceived Siren,
 # `truth` is debug-only and marked, an order does only what a player can, a refusal carries the game's own words.
 const Api=preload("res://src/play_api/play_api.gd")
+const Confluence=preload("res://src/presentation/confluence_resolution.gd")
+const Concealed=preload("res://src/simulation/concealed_harbour.gd")
 var checks=0
 var failures=0
 func check(ok,label):
@@ -17,6 +19,77 @@ func make():
 	game.store.path="user://wp123-%d.save"%Time.get_ticks_usec()
 	root.add_child(game);await settle()
 	return game
+
+func campaign_work_controls():
+	root.size=Vector2i(2208,1080)
+	await settle()
+	var game=await make()
+	game.completed=[0,1,2,3,4,5]
+	game.unlocked=5
+	game.expedition={"version":2,"route":"shelf","routes":["shelf"],
+		"facts":{"shelf":"Recovered branch","confluence_route":"concealed"},"completed":[6,8,10,11],
+		"notes":{},"references":{},"entitlements":[],"history":[],"selected_thread":"shelf"}
+	game._start_mission(11)
+	# Fixture: a committed Confluence recovery, to isolate its actual result controls.
+	game.sim.mission.recovered=true
+	game.sim.mission.chosen_route="concealed"
+	game.sim.mission.expedition_facts["confluence_packet"]="Recovered dispatch"
+	game.screen="debrief"
+	check(Confluence.present(game),"Confluence builds its recovery overlay")
+	await settle()
+	var result:=Api.state(game)
+	check(result.text.any(func(t):return t=="CONCEALED RECOVERY"),"state reads the visible Confluence heading")
+	var prompts:Array=result.prompts
+	check(prompts.size()==1 and prompts[0].kind=="confluence_recovery","the visible recovery scene owns the result prompt")
+	var labels:Array=prompts[0].buttons.map(func(b):return b.label) if not prompts.is_empty() else []
+	check(labels==["CONTINUE","CONTINUE","RETRY","ARCHIVE"],
+		"the recovery prompt gives the same actions as the scene: "+str(labels))
+	var next=await Api.order(game,{"order":"answer","button":"CONTINUE","index":0})
+	check(next.ok and game.screen=="briefing" and game.get_meta("onboard2_fit_index",-1)==12,
+		"answer presses the actual continuation into Concealed Record: "+str(next))
+
+	game._start_mission(12)
+	game.sim.paused=true
+	game.ocean.fit_chart()
+	game._refresh()
+	await settle()
+	var before:=Api.state(game)
+	check(not before.chart.has("work_sites") and not JSON.stringify(before.controls).contains("WITNESS ACCOUNT"),
+		"the adapter knows neither the account nor its work sites before the witness is acquired")
+	# Fixture: the landed witness makes the real account and chart marks available.
+	game.sim.mission.witness_evacuation.state="landed"
+	Concealed.reveal(game.sim)
+	game._refresh()
+	await settle()
+	var learned:=Api.state(game)
+	var marks:Array=learned.chart.get("work_sites",[])
+	check(marks.map(func(site):return site.name)==["COLLAPSED BUNKER SCREEN","CLEAR SERVICE MOUTH","SHELTERED LOWER MOUTH"],
+		"the earned chart names the screen and both cradles")
+	var account=await Api.order(game,{"order":"control","label":"WITNESS ACCOUNT"})
+	var open:Array=Api.state(game).prompts.filter(func(p):return p.kind=="witness_account")
+	check(account.ok and open.size()==1 and open[0].text.contains("SONAR OPERATOR") and open[0].text.contains("longer lower turn"),
+		"the real witness sheet stays open and provides its account and placement tradeoff: "+str([account,open]))
+	var tow={"order":"control","object":"COLLAPSED BUNKER SCREEN","label":"ATTACH TOW"}
+	var blocked=await Api.order(game,tow.merged({"craft":"DRONE A"}))
+	check(not blocked.ok and game.mission_hud.page=="inspect" and game.sim.selected==0
+		and game.sim.concealed_status().phase=="ready","a named tow cannot retarget through the witness sheet")
+	var unrelated=await Api.order(game,{"order":"control","label":"TOOLS","craft":"DRONE A"})
+	check(not unrelated.ok and game.mission_hud.page=="inspect" and game.sim.selected==0,
+		"an unrelated named control cannot close the witness sheet or change the selected craft")
+	var local=await Api.order(game,{"order":"answer","button":"LOCAL ORDERS"})
+	check(local.ok and game.mission_hud.page=="object","answer presses the exposed LOCAL ORDERS button: "+str(local))
+	await Api.order(game,{"order":"answer","button":"BACK"})
+	var distant=await Api.order(game,tow)
+	check(not distant.ok and str(distant.refusal).contains("greyed out") and game.sim.concealed_status().phase=="ready",
+		"the real local button refuses to attach at a distance")
+	game.sim.units[0].pos=game.sim.concealed_status().pos-Vector2(0,30)
+	game.sim.units[0].vel=Vector2.ZERO
+	game._refresh()
+	await settle()
+	var nearby=await Api.order(game,tow)
+	check(nearby.ok and game.sim.concealed_status().phase=="towing","the real local button attaches the ready physical tow")
+	game.queue_free()
+	await settle()
 # Every number the player's contact list may hold: only Sirens it has received appear in state.
 func no_hidden_sirens(game,s:Dictionary,label:String):
 	var text:=JSON.stringify(s)
@@ -203,4 +276,5 @@ func run():
 	var c_press=await Api.order(chain_game,{"order":"control","object":"inlet","label":"start backup"})
 	check(c_press.ok and str(c_press.pressed).begins_with("START BACKUP") and str(c_press.object).contains("INLET") and not chain_game.advanced_orders,"WP-179: control with object presses the inlet's START BACKUP and closes the wheel: "+JSON.stringify(c_press).substr(0,300))
 	chain_game.queue_free();await settle()
+	await campaign_work_controls()
 	print("PLAY API CHECKS ",checks," FAILURES ",failures);quit(1 if failures else 0)
