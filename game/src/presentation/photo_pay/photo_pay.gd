@@ -2,7 +2,7 @@ extends RefCounted
 # WP-10 [AI-DESIGNED] PHOTO PAY: shows what each secured photograph paid.
 # Read-only. It never computes a reward: it reads the intel the profile already
 # stored (host.photo_intel, written by PhotoIntel.recover() before either debrief
-# draws) and the thresholds in PhotoIntel.PROJECTS and RETURNED_FILM.
+# draws) and the thresholds in PhotoIntel.
 # Seams (one line each):
 #   flow/campaign_flow.gd     debrief(): after _show_photo_grade, PhotoPay.debrief(host)
 #   expedition_operations.gd  debrief(): after the INTEL PHOTO GRADE line, PhotoPay.debrief(main)
@@ -58,13 +58,17 @@ static func debrief_text(mission:Dictionary,intel:Dictionary)->String:
 		var item_name:String=str(Equipment.ITEMS[item].name).to_upper()
 		if have>=float(p.q):lines.append(Table.TEXT.cut%[item_name,Intel.label(p.intel),roundi(have*100)])
 		else:lines.append(Table.TEXT.short%[item_name,Intel.label(p.intel),roundi(float(p.q)*100),roundi(have*100)])
-	# WP-109: an intel feature that no research project and no chart mark reads still says so, instead of leaving the pay unexplained.
-	var read:Array=Intel.PROJECTS.values().map(func(p):return p.intel)+Intel.RETURNED_FILM.map(func(row):return row.key)
+	# WP-109: an intel feature that no research project and no later chart uses still says so, instead of leaving the pay unexplained.
+	var read:Array=Intel.PROJECTS.values().map(func(p):return p.intel)+Intel.RETURNED_FILM.map(func(row):return row.key)+Table.LATER_CHART_EFFECTS.keys()
 	for key in all_keys:
 		if key not in read:lines.append(Table.TEXT.unused%Intel.label(key))
 	for row in Intel.RETURNED_FILM:
 		if all_keys.has(row.key) and Intel.ok({"intel":intel},row.key):
 			lines.append(Table.TEXT.chart%[Intel.label(row.key),", ".join(PackedStringArray(row.ops.map(func(id):return str(int(id)+1))))])
+	for key in Table.LATER_CHART_EFFECTS:
+		if not all_keys.has(key):continue
+		if Intel.ok({"intel":intel},key):lines.append(Table.LATER_CHART_EFFECTS[key])
+		else:lines.append(Table.TEXT.chart_pending%Intel.label(key))
 	return Table.TEXT.head+"\n"+"\n".join(lines)
 
 static func debrief(host)->void:
