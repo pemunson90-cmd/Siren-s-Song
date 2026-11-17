@@ -147,11 +147,15 @@ static func draw_reason(view,sim)->void:
  var w=warned[0]
  for candidate in warned:
   if is_warning(candidate):w=candidate;break
- var at=view.chart_camera.to_screen(w.get("at",(w.from+w.to)*.5))+Vector2(12,-10) # WP-107: tag sits on the rock the leg meets
+ var preferred:Vector2=view.chart_camera.to_screen(w.get("at",(w.from+w.to)*.5))+Vector2(12,-10)
  var font=ThemeDB.fallback_font;var size=view.feedback_font_size
  var text=w.reason.to_upper()
- var width=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
- view.draw_rect(Rect2(at-Vector2(3,size),Vector2(width+6,size+5)),Color(0.12,0.025,0.015,0.94))
+ # The chart's fitter already knows where fleet gauges, other labels and cards sit.
+ var placed:Vector2=view.world_label_position(view.chart_camera.to_world(preferred),text,size,true)
+ var at:Vector2=view.chart_camera.to_screen(placed) if placed.is_finite() else preferred
+ var extent=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,size)
+ var plate=Rect2(at-Vector2(0,font.get_ascent(size)),extent).grow(view.LABEL_PAD)
+ view.draw_rect(plate,Color(0.12,0.025,0.015,0.94))
  view.draw_string(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,WARNING if is_warning(w) else UiStyle.NOTE_COLOR)
 
 const CONTROLS_TEXT:="MOVE: pause, then tap water to place a straight leg. With a route set, each tap adds a point; ROUTE → REPLACE ROUTE starts a new one. The craft does not steer around rock: a red leg crosses charted rock and can crash.\nDEPTH: craft → DEPTH, or the depth pair on a work page.\nWORK: craft → REACH WORK lists the jobs in reach here; a grey job says why.\nDEPLOY: Quietus or an aboard drone → DEPLOY puts the drone in the water beside Quietus. A deployed drone stays out.\nRECALL: drone → RECALL (also under ROUTE) brings it back to stand beside Quietus by straight legs. Quietus has RECALL ALL."

@@ -979,10 +979,14 @@ func label_fit_rect()->Rect2:
 		chart.size.x=clampf(edge-chart.position.x,0.,chart.size.x)
 	var inset:=LABEL_PAD+LABEL_EDGE
 	return chart.grow(-minf(inset,minf(chart.size.x,chart.size.y)*.5))
-func world_label_position(p:Vector2,text:String,font_size:int) -> Vector2:
-	var font=ThemeDB.fallback_font;var actual=label_font(font_size);var extent=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,actual)*world_scale
+func world_label_position(p:Vector2,text:String,font_size:int,screen_sized:bool=false) -> Vector2:
+	var font=ThemeDB.fallback_font
+	var scale:float=1.0 if screen_sized else world_scale
+	var actual:int=font_size if screen_sized else label_font(font_size)
+	var extent=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,actual)*scale
 	var origin=chart_camera.to_screen(p);var height=extent.y+6;var fit:=label_fit_rect()
 	var blocked=ui_blocked_rects+ship_instrument_rects()+own_craft_rects()+world_label_rects+_tag_rects+card_blocked_rects()
+	if screen_sized:blocked.append_array(goal_avoid_rects)
 	if optical_feed!=null and optical_feed.is_visible_in_tree():blocked.append(optical_feed.get_rect().grow(6))
 	# WP-135: the goal/search marker plate is kept clear too (an area label ran under it)
 	if goal_marker!=null and goal_marker.visible and goal_marker.info.has("rect"):blocked.append(Rect2(goal_marker.info.rect))
@@ -990,14 +994,14 @@ func world_label_position(p:Vector2,text:String,font_size:int) -> Vector2:
 		for step in [0,-1,-2,1,-3,2,-4,3]:
 			var point=origin+Vector2(horizontal,step*height)
 			point.x=clampf(point.x,fit.position.x,maxf(fit.position.x,fit.end.x-extent.x))
-			var area=Rect2(point-Vector2(0,font.get_ascent(actual)*world_scale),extent)
+			var area=Rect2(point-Vector2(0,font.get_ascent(actual)*scale),extent)
 			if fit.encloses(area) and not blocked.any(func(r):return r.intersects(area.grow(LABEL_GAP))):return chart_camera.to_world(point)
 	# Dense public contacts can exhaust the nearby slots. Keep the hint readable
 	# elsewhere on the chart, with the ordinary leader back to its subject.
 	for row in range(1,maxi(2,ceili(size.y/height))):
 		for x in [fit.position.x,maxf(fit.position.x,fit.position.x+(fit.size.x-extent.x)*.5),maxf(fit.position.x,fit.end.x-extent.x)]:
 			var point=Vector2(x,fit.position.y+row*height)
-			var area=Rect2(point-Vector2(0,font.get_ascent(actual)*world_scale),extent)
+			var area=Rect2(point-Vector2(0,font.get_ascent(actual)*scale),extent)
 			if fit.encloses(area) and not blocked.any(func(r):return r.intersects(area.grow(LABEL_GAP))):return chart_camera.to_world(point)
 	return Vector2.INF
 # WP-31: a chart label keeps a constant readable on-screen size. Zooming out never goes
