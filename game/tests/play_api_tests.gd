@@ -20,6 +20,44 @@ func make():
 	root.add_child(game);await settle()
 	return game
 
+func recall_results():
+	var game=await make()
+	var started=await Api.order(game,{"order":"start","operation":1})
+	var deployed=await Api.order(game,{"order":"deploy","craft":"DRONE A"})
+	check(started.ok and deployed.ok,"recall result fixture starts paused with a deployed drone")
+	var sim=game.sim
+	var drone:Dictionary=sim.units[1]
+	var request:={"order":"recall","craft":"DRONE A"}
+	var first=await Api.order(game,request)
+	var goals:Array=sim.route_goals(1)
+	check(first.ok and not goals.is_empty(),"an ordinary recall reports acceptance and sets the course")
+	var again=await Api.order(game,request)
+	check(again.ok and sim.route_goals(1)==goals,"recall can accept the same course twice")
+	# Fixture: keep the old accepted recall route while the drone is at a different depth.
+	drone.band=(int(sim.units[0].band)+1)%3
+	var refused=await Api.order(game,request)
+	check(not refused.ok and str(refused.get("refusal","")).begins_with("Needs ")
+		and sim.route_goals(1)==goals,"a refused recall leaves the old course and carries the game's depth explanation")
+	var all_request:={"order":"recall","craft":"QUIETUS"}
+	var refused_all=await Api.order(game,all_request)
+	check(not refused_all.ok and str(refused_all.get("refusal","")).contains("Needs ")
+		and sim.route_goals(1)==goals,"recall all refuses when only an old route remains")
+	drone.band=sim.units[0].band
+	var accepted_all=await Api.order(game,all_request)
+	check(accepted_all.ok and sim.route_goals(1)==goals,"recall all reports acceptance when a deployed drone takes the same course")
+	# Fixture: the first drone is lost and selection is now on the other drone.
+	drone.alive=false
+	var deployed_other=await Api.order(game,{"order":"deploy","craft":"DRONE B"})
+	var other:Dictionary=sim.units[2]
+	var other_route:Array=other.route.duplicate(true)
+	var other_recall:bool=other.get("recall",false)
+	var lost_request=await Api.order(game,request)
+	check(deployed_other.ok and sim.selected==2 and not lost_request.ok
+		and other.route==other_route and other.get("recall",false)==other_recall,
+		"requesting recall for lost Drone A does not recall selected Drone B")
+	game.queue_free()
+	await settle()
+
 func campaign_work_controls():
 	root.size=Vector2i(2208,1080)
 	await settle()
@@ -276,5 +314,6 @@ func run():
 	var c_press=await Api.order(chain_game,{"order":"control","object":"inlet","label":"start backup"})
 	check(c_press.ok and str(c_press.pressed).begins_with("START BACKUP") and str(c_press.object).contains("INLET") and not chain_game.advanced_orders,"WP-179: control with object presses the inlet's START BACKUP and closes the wheel: "+JSON.stringify(c_press).substr(0,300))
 	chain_game.queue_free();await settle()
+	await recall_results()
 	await campaign_work_controls()
 	print("PLAY API CHECKS ",checks," FAILURES ",failures);quit(1 if failures else 0)

@@ -364,13 +364,18 @@ static func order(host,request:Dictionary)->Dictionary:
 			host._order("deploy",{"unit":id})
 			return _answer(sim.DroneBay.aboard(sim.units[id])==false,name,host,{"craft":sim.units[id].name})
 		"recall":
-			var drone:int=craft if craft>0 else 0
-			if drone==0:
-				_select(host,0);host._order("recall_all")
-			else:
-				_select(host,drone);host._order("recall")
-			var plan_ok:bool=(not sim.units[drone].route.is_empty()) if drone>0 else [1,2].any(func(d):return sim.units[d].alive and not sim.units[d].route.is_empty())
-			return _answer(plan_ok,name,host)
+			_select(host,craft)
+			if sim.selected!=craft:return _refuse(name,"Could not select %s for the recall order"%sim.units[craft].name)
+			var drones:Array=[craft] if craft>0 else [1,2]
+			var previous_routes:Array=drones.map(func(id):return sim.units[id].route)
+			host._order("recall" if craft>0 else "recall_all")
+			# A successful native recall installs a fresh route, even when the goals are identical.
+			# A refused recall can leave a route (including an older recall) in place.
+			for i in drones.size():
+				var unit:Dictionary=sim.units[drones[i]]
+				if unit.get("recall",false) and not is_same(unit.route,previous_routes[i]):
+					return _answer(true,name,host)
+			return _answer(false,name,host)
 		"photo":return _photo(host,request,craft)
 		"operate","decode","job":return _operate(host,request,craft) # WP-154
 		"control","wheel":return await WheelControls.press(host,request,craft) # WP-175: a page button of the order wheel, by label
