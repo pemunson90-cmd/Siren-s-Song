@@ -24,8 +24,9 @@ func _process(_dt):
  if goals.is_empty():goals=sim.extraction_corridors()
  # WP-128: the chip points at what the strip's NEXT line names (critic C: it pointed west while the next step lay north-east).
  if sim.has_method("all_records"):
-  var named:Dictionary=NextStep.step(sim).site
-  if not named.is_empty():goals=[named]
+  var step:Dictionary=NextStep.step(sim)
+  if not step.site.is_empty():goals=[step.site]
+  elif not step.text.is_empty():_clear();return
  if goals.is_empty():_clear();return
  var goal=goals[0];var target=ocean.screen_position(goal.pos)
  var bounds=Rect2(Vector2.ONE*STYLE.margin,ocean.size-Vector2.ONE*STYLE.margin*2)

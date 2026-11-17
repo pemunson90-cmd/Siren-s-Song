@@ -4,6 +4,23 @@ extends SceneTree
 const Sim=preload("res://src/simulation/simulation.gd")
 const NextStep=preload("res://src/presentation/next_step.gd")
 const W=preload("res://src/presentation/hud_words.gd")
+const PlayerDive=preload("res://tests/fixtures/player_dive.gd")
+const Manifest=preload("res://src/presentation/recovery_manifest.gd")
+const GoalBearing=preload("res://src/presentation/goal_bearing/goal_bearing.gd")
+const BriefingRows=preload("res://src/campaign/onboarding2/briefing_rows.gd")
+const Expedition=preload("res://src/presentation/expedition_operations.gd")
+class Chart:
+ var sim
+ var presenting_mission=true
+ var size=Vector2(900,600)
+ var ui_blocked_rects=[]
+ var goal_avoid_rects=[]
+ func observable_sites()->Array:return sim.observable_sites()
+ func screen_position(world:Vector2)->Vector2:return world+Vector2(1500,0)
+class Manual:
+ var expedition={}
+ var lines:Array=[]
+ func _menu_text(line:String,_font:int)->void:lines.append(line)
 var checks=0
 var failures=0
 func check(ok:bool,label:String)->void:
@@ -19,6 +36,68 @@ func show(s,tag:String)->Dictionary:
  var why:String=s.corridor_blocked_reason(s.extraction_corridors()[0])
  print(tag," | NEXT: ",step.text," | site: ",step.site.get("pos","none")," | mouth: ",why)
  return step
+func rescue_guidance()->void:
+ var chart=Chart.new();chart.sim=Sim.new();chart.sim.start(41)
+ var s=chart.sim
+ var bearing=GoalBearing.new();bearing.ocean=chart
+ var step=NextStep.step(s)
+ bearing._process(0.0)
+ check(step.text.contains("locate the occupied pod") and step.site.is_empty() and bearing.info.is_empty(),
+  "41: before locating the pod, NEXT and GOAL disclose neither pod nor closed recovery position")
+ s.mission.signal_sources[0].located=true
+ var pod=s.witness_status().capsule
+ step=NextStep.step(s);bearing._process(0.0)
+ check(step.text.contains("WINCH") and step.site.get("pos")==pod.pos and bearing.info.get("target")==pod.pos,
+  "41: the known occupied pod is a winch target")
+ s.units[0].band=s.Depth.cargo_band(s,pod.id);s.units[0].pos=pod.pos
+ s.Witness.collect_at(s,0,pod.pos)
+ step=NextStep.step(s);bearing._process(0.0)
+ var harbour=s.witness_status().harbour
+ check(s.mission.objectives[0].captured and step.text.contains("LAND WITNESS at SOUTH BOAT LIFT")
+  and bearing.info.get("target")==harbour.pos,"41: filing the boarding record switches guidance to the actual lift")
+ check(s.required_work_step().text==W.TEXT.work_land_witness%harbour.name,"41: boarding does not satisfy required witness work")
+ s.units[0].band=1;s.units[0].pos=harbour.pos+Vector2(10,0);s.units[0].vel=Vector2.ZERO
+ check(s.command("witness_land"),"41: physical LAND at the lift remains available")
+ s.units[0].pos=harbour.pos+Vector2(100,0)
+ step=NextStep.step(s)
+ check(s.all_records() and step.text.contains("bring Quietus") and step.site.get("pos")==harbour.pos,
+  "41: LAND unlocks Quietus recovery guidance")
+ chart.sim=Sim.new();chart.sim.start(9)
+ bearing._process(0.0)
+ check(bearing.info.is_empty(),"9: unlocated required receiver does not retain a previous GOAL or point to a closed mouth")
+ bearing.free()
+func material_departure(id:int,key:String)->void:
+ var s=filed(id)
+ check(PlayerDive.launch_drones(s).is_empty(),"%d: deploy the drone that carries the material"%id)
+ var artifact=s.mission[key].artifact
+ artifact.state="cargo";artifact.carrier=1
+ var corridor=s.extraction_corridors()[0]
+ s.units[0].pos=corridor.pos;s.units[0].vel=Vector2.ZERO;s.units[0].band=1
+ s.units[1].band=2;s.units[1].pos=corridor.pos;s.units[1].vel=Vector2.ZERO
+ var dep=s.departure_context()
+ check(not dep.available and dep.get("reason")=="carrier" and Manifest.away_reason(s)==str(dep.text).to_upper(),
+  "%d: the manifest reports why a cargo carrier in the wrong band blocks departure"%id)
+ var step=NextStep.step(s)
+ check(step.text.contains("material carrier") and step.site.get("pos")==corridor.pos,
+  "%d: NEXT names the same material-carrier blocker and mouth"%id)
+ check(not s._try_extract(corridor,true) and s.message==dep.text and s.outcome.is_empty(),
+  "%d: even explicit confirmation cannot extract without the material carrier"%id)
+ s.units[1].band=1
+ check(s.departure_context().available and Manifest.away_reason(s).is_empty() and s._try_extract(corridor,true) and s.outcome=="won",
+  "%d: a settled material carrier in the same mouth makes recovery possible"%id)
+func authored_guidance()->void:
+ var s=Sim.new();s.start(34)
+ check(NextStep.step(s).text.contains("search the dashed area for FEED SLUICE"),"34: unidentified machinery is still a search task")
+ s.SiteSearch.reveal_all(s)
+ var step=NextStep.step(s)
+ check(step.text.contains("WORK at FEED SLUICE") and not step.text.contains("photograph"),
+  "34: NEXT labels the mandatory machine with its WORK action")
+ check(BriefingRows.goal(37,"").contains("WINCH its screw in DEEP"),"37: compact briefing names the mandatory screw winch")
+ for id in [22,30,32,37,41]:
+  var manual=Manual.new()
+  var expected={22:"CHOIR WORK",30:"Photograph",32:"REACH WORK",37:"REACH WORK",41:"RESCUE ORDERS"}[id]
+  check(Expedition.briefing(manual,id) and manual.lines[0].contains(expected),
+   "%d: supplementary orders name the operation's actual work system"%id)
 func _init():
  var s=filed(15)
  var step=show(s,"15 Needle Strait, records filed")
@@ -168,4 +247,8 @@ func _init():
  # Operations without Reach or Choir work are untouched.
  s=Sim.new();s.start(1)
  check(s.required_work_step().is_empty(),"1: no Reach or Choir work to name")
+ authored_guidance()
+ rescue_guidance()
+ material_departure(17,"glass_reach")
+ material_departure(26,"iron_choir")
  print("REQUIRED WORK CHECKS ",checks," FAILURES ",failures);quit(1 if failures else 0)

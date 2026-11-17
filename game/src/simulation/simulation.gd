@@ -402,6 +402,10 @@ func departure_context()->Dictionary:
 				# WP-161: recovery needs MIDDLE; say so instead of reporting "ready" while _try_extract refuses.
 				var wrong:=_departure_depth_reason()
 				if not wrong.is_empty():return {"available":false,"pending":false,"confirmation_required":false,"corridor":corridor.duplicate(true),"recovered":[],"left":[],"recovered_drones":[],"text":wrong,"reason":"depth"}
+				var carrier_reason:=carrier_recovery_reason(corridor)
+				if not carrier_reason.is_empty():
+					return {"available":false,"pending":false,"confirmation_required":false,"corridor":corridor.duplicate(true),
+						"recovered":[],"left":[],"recovered_drones":[],"text":carrier_reason,"reason":"carrier"}
 				return ModuleRecovery.departure(self,corridor)
 	# WP-172: at a mouth that is not open, say why (the game already knows: a source not located, records missing).
 	if outcome.is_empty() and units[0].alive:
@@ -421,7 +425,7 @@ func corridor_blocked_reason(corridor:Dictionary)->String:
 	var work:=required_work_step()
 	if not work.is_empty():return HudWords.TEXT.depart_work%[str(corridor.get("name","")).to_upper(),work.text]
 	return HudWords.TEXT.depart_records%str(corridor.get("name","RECOVERY")).to_upper()
-# WP-176: the next unmet Reach or Choir work step ({"text", optional "pos"/"band" of a point already on the chart}); {} when none.
+# The next unmet work step ({"text", optional "pos"/"band" of a public point}); {} when none.
 func required_work_step()->Dictionary:
 	var step:Dictionary=Glass.next_step(self)
 	if step.is_empty():step=Choir.next_step(self)
@@ -429,7 +433,7 @@ func required_work_step()->Dictionary:
 	for next in [Concealed,Chain,Recipient]:
 		if not step.is_empty():break
 		step=next.next_step(self)
-	return step
+	return Witness.rescue_step(self) if step.is_empty() else step
 # WP-174: the first required signal source (required_site_ids) with no objective yet because nothing has located it; {} when none.
 func unlocated_required_source()->Dictionary:
 	for id in mission.get("required_site_ids",[]):
@@ -442,14 +446,19 @@ func _departure_depth_reason()->String:
 	if not q.transition.is_empty():return HudWords.TEXT.depart_depth%[Depth.NAMES[1],HudWords.TEXT.depart_settle]
 	if q.band==1:return ""
 	return HudWords.TEXT.depart_depth%[Depth.NAMES[1],HudWords.TEXT.depart_rise if q.band>1 else HudWords.TEXT.depart_descend]
+func carrier_recovery_reason(corridor:Dictionary)->String:
+	if not Glass.can_extract(self,corridor):return "Bring the physical Reach material carrier to this recovery mouth in MIDDLE"
+	if not Choir.can_extract(self,corridor):return "Recover the actual industrial material carrier here in MIDDLE"
+	return ""
 func _try_extract(corridor:Dictionary,confirmed:bool=false)->bool:
 	if units[0].band!=1 or not units[0].transition.is_empty():message=_departure_depth_reason();return false # WP-161: say why
 	var context=departure_context()
-	if not context.available or context.corridor.pos!=corridor.pos or context.corridor.get("route","")!=corridor.get("route",""):return false
+	if context.corridor.get("pos")!=corridor.pos or context.corridor.get("route","")!=corridor.get("route",""):return false
+	if not context.available:
+		if context.get("reason","")=="carrier":message=context.text
+		return false
 	if context.confirmation_required and not confirmed:
 		message=context.text;return false
-	if not Glass.can_extract(self,corridor):message="Bring the physical Reach material carrier to this recovery mouth in MIDDLE";return false
-	if not Choir.can_extract(self,corridor):message="Recover the actual industrial material carrier here in MIDDLE";return false
 	Glass.recover(self,corridor);Choir.recover(self,corridor)
 	Cache.recover(self,corridor)
 	ModuleRecovery.record(self,context)

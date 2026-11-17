@@ -49,6 +49,16 @@ static func status(sim)->Dictionary:
  var text={"at_berth":"Living witness awaits local WINCH · bring the occupied capsule to southeast lift point","carried":"Living witness aboard transport · explicitly LAND at "+lift_name(sim.mission),"salvage":"Occupied pressure pod ejected at own lost-craft position · recover locally","landed":"Living witness landed · local station account and Quietus recovery required"}[state.state] if located else "Locate the witness berth by local observation or Survey"
  if sim.mission.id==41:text=text.replace("southeast lift point","south boat lift").replace("local station account and Quietus recovery required","Quietus recovery required")
  return {"known":located,"capsule":capsule,"cargo":cargo,"jobs":jobs,"landed":state.state=="landed","harbour":{"id":"witness_harbour","name":lift_name(sim.mission).to_upper(),"pos":harbour(sim.mission),"range":RANGE},"text":text}
+# Rescue orders follow public custody, including when boarding has already filed the pod record.
+static func rescue_step(sim)->Dictionary:
+ if sim.mission.id!=41:return {}
+ var view=status(sim)
+ if view.is_empty() or view.landed:return {}
+ var words=preload("res://src/presentation/hud_words.gd").TEXT
+ if not view.known:return {"text":words.work_locate_pod}
+ if view.capsule.state=="carried":
+  return {"text":words.work_land_witness%view.harbour.name,"pos":view.harbour.pos,"band":1}
+ return {"text":words.work_winch_pod,"pos":view.capsule.pos,"band":sim.Depth.cargo_band(sim,ITEM)}
 static func sites(sim,modules:Array)->Array:
  if not available(sim):return modules
  var result=modules.duplicate(true);var pos=sim.mission.witness_evacuation.pos

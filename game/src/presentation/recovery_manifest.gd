@@ -47,7 +47,7 @@ static func intercept(host)->bool:
  var sim=host.sim
  if not sim.outcome.is_empty() or host.screen!="mission":return false
  var rows=entries(sim)
- if rows.all(func(r):return r.in):return false
+ if rows.all(func(r):return r.in) and sim.departure_context().get("reason","")!="carrier":return false
  show(host,rows);return true
 
 static func show(host,rows:Array)->void:
@@ -66,9 +66,9 @@ static func show(host,rows:Array)->void:
 
 # 143: END DIVE only when the departure order can end the dive; otherwise say why not.
 static func away_reason(sim)->String:
- if sim.departure_context().available:return ""
  var context=sim.departure_context()
- if context.get("reason","") in ["depth","locked"]:return str(context.text).to_upper() # WP-161, WP-172
+ if context.available:return ""
+ if context.get("reason","") in ["depth","locked","carrier"]:return str(context.text).to_upper()
  var mouth=nearest(sim,sim.units[0].pos)
  if mouth.is_empty():return "QUIETUS IS NOT AT A RECOVERY MOUTH"
  var distance=sim.units[0].pos.distance_to(mouth.pos)

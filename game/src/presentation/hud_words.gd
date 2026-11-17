@@ -152,6 +152,8 @@ const TEXT={
 	# WP-128: the standing NEXT line (presentation/next_step.gd): one imperative sentence from the dive's own objective and recovery state.
 	"next_search_unknown": "NEXT: search the dashed area, then photograph the source",
 	"next_search": "NEXT: search the dashed area for %s",
+	"next_machine_reach": "NEXT: WORK at %s (in reach of %s)",
+	"next_machine_far": "NEXT: WORK at %s: bring a craft within %d m",
 	"next_photo_reach": "NEXT: photograph %s (in reach of %s)",
 	"next_photo_far": "NEXT: photograph %s: bring a craft within %d m",
 	"next_listen_reach": "NEXT: listen at %s (in reach of %s)",
@@ -197,6 +199,9 @@ const TEXT={
 	"depart_records": "%s is not open yet · the required records are not all recorded",
 	# WP-174: a required signal source that no craft has located yet (Wake Crossing: the return receiver), and the NEXT line for it.
 	"next_locate_source": "NEXT: locate %s · listen from another position or use SURVEY",
+	"work_locate_pod": "locate the occupied pod at the air-pocket window · listen from another position or use SURVEY",
+	"work_winch_pod": "WINCH the occupied pod",
+	"work_land_witness": "LAND WITNESS at %s in MIDDLE",
 	"watch_orders_open": "WATCH ORDERS open · warn an occupied section with a local pulse, or sound the common alarm · no exposure started",
 	# WP-176: the next unmet step of Reach / Choir work (simulation glass_reach_work.gd and industrial_jobs.gd next_step), in plain words.
 	"depart_work": "%s is not open yet · %s",

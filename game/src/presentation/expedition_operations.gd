@@ -1,6 +1,7 @@
 extends RefCounted
 const Campaign=preload("res://src/campaign/expedition_campaign.gd")
 const Missions=preload("res://src/campaign/missions.gd")
+const Catalog=preload("res://src/campaign/operation_catalog.gd")
 static func operations(main)->void:
  var available=Campaign.available(main.completed,main.expedition)
  if available.is_empty():return
@@ -20,12 +21,15 @@ static func briefing(main,index:int)->bool:
  elif index in preload("res://src/campaign/final_pair_operations.gd").IDS:
   main._menu_text("Photograph the core mark in MIDDLE and recover Quietus. The second photograph is optional.",17)
   return true
- if index>=22:
+ if Catalog.supports(index,"iron_choir"):
   main._menu_text("IRON CHOIR / Craft → CHOIR WORK or tap acquired machinery and physical loads. Start voyages deliberately, observe actual arrival, tow locally and LAND people at the dock. All machinery/cargo follows its working craft and real depth. Bare Quietus can complete every core job sequentially without finite tools; fitted drones buy alternate narrow load routes.",17)
   main._menu_text(preload("res://src/campaign/glass_research.gd").detail(main.expedition),17)
   return true
- if index>=14:
-  main._menu_text("GLASS REACH / Local craft → REACH WORK opens machinery, material and transfer controls. Status gives exact local distance/depth/readiness. The southern mouth also permits explicit incomplete withdrawal. First recovered Lantern Lock choice shapes Last Boat Out; failed dives and replays do not replace it.",17)
+ if Catalog.supports(index,"glass_reach"):
+  if index<22:
+   main._menu_text("GLASS REACH / Local craft → REACH WORK opens machinery, material and transfer controls. Status gives exact local distance/depth/readiness. The southern mouth also permits explicit incomplete withdrawal. First recovered Lantern Lock choice shapes Last Boat Out; failed dives and replays do not replace it.",17)
+  else:
+   main._menu_text("REACH WORK / Tap marked machinery for WORK. Use REACH WORK on a craft for local material recovery and transfer. Status gives local distance, depth and readiness.",17)
   main._menu_text(preload("res://src/campaign/glass_research.gd").detail(main.expedition),17)
   return true
  if index==10:main._menu_text("PLANT ORDERS\nCONNECT a settled craft at WEST for quiet shore power, or START BACKUP once with a 900m / 6s audible start. Quietus or a fitted sampler selects the output at EAST. OPEN SERVICE opens the physical crosslink; NORTH MAST leaves its opening unchanged. Then use SEND WARNING separately. Service requires a local receipt; mast telemetry proves transmission with external reception unknown. Recover Quietus by either mouth after commissioning.",17)
