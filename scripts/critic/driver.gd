@@ -31,14 +31,19 @@ const TOUCH_COMMANDS := ["click", "hold", "drag", "pinch", "wheel", "screenshot"
 func _initialize() -> void:
 	Input.emulate_mouse_from_touch = true
 	control = OS.get_environment("PLAYKIT_CONTROL")
-	var size_text := OS.get_environment("PLAYKIT_SIZE")
-	if size_text.contains("x"):
-		var parts := size_text.split("x")
-		wanted_size = Vector2i(int(parts[0]), int(parts[1]))
+	var parts := OS.get_environment("PLAYKIT_SIZE").split("x")
+	if parts.size() == 2 and parts[0].is_valid_int() and parts[1].is_valid_int():
+		var size := Vector2i(int(parts[0]), int(parts[1]))
+		if size.x > 0 and size.y > 0:
+			wanted_size = size
 	call_deferred("_launch")
 
 
 func _launch() -> void:
+	if _headless() and wanted_size != Vector2i.ZERO:
+		# The headless display server cannot resize a native window. Size the
+		# SceneTree root before the game computes its layout and touch metrics.
+		root.size = wanted_size
 	var main = load(ProjectSettings.get_setting("application/run/main_scene"))
 	game = main.instantiate()
 	root.add_child(game)
@@ -240,6 +245,8 @@ func _execute(c: Dictionary) -> Dictionary:
 		"geometry":
 			if _headless():
 				result["headless"] = true
+				result["layout_window_size"] = str(root.size)
+				result["visible_rect"] = str(root.get_visible_rect())
 				return result
 			result["texture_size"] = str(root.get_texture().get_image().get_size())
 			result["visible_rect"] = str(root.get_visible_rect())
