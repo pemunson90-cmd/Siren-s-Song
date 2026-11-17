@@ -318,12 +318,13 @@ static func _do_research(host,material:String)->void:
 	if host.get("sound")!=null and host.expedition.get("research",{}).get("spent",[]).size()>spent:host.sound.event_cue("research_complete")
 static func _repairs(host)->void:
 	var e=host.economy
+	var diving:bool=host.active_started and host.sim.outcome.is_empty()
 	for target in Table.TARGETS:
 		if (target==Names.CRAFT_DRONE_A and Economy.Losses.missing(e,1)) or (target==Names.CRAFT_DRONE_B and Economy.Losses.missing(e,2)):
 			host._menu_text("%s / BAY EMPTY / MANUFACTURE REPLACEMENT"%Table.LABELS[target],14);continue
-		# WP-117: mid-dive the bay is not yet marked empty, but a drone the dive has lost reads as lost, not "CONDITION 100%".
+		# During an active dive show a real loss before its condition is settled at dock.
 		var craft:int=1 if target==Names.CRAFT_DRONE_A else 2 if target==Names.CRAFT_DRONE_B else -1
-		if craft>0 and host.get("sim")!=null and craft<host.sim.units.size() and not host.sim.units[craft].alive:
+		if diving and craft>0 and craft<host.sim.units.size() and host.sim.DroneBay.lost(host.sim.units[craft]):
 			host._menu_text("%s · LOST THIS DIVE"%Table.LABELS[target],14);continue
 		var cost=Economy.repair_cost(e,target)
 		if cost.is_empty():

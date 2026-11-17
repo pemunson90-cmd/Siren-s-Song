@@ -150,6 +150,25 @@ func main_case():
  game._order("route",{"point":open_water(s,s.units[0].pos,240.)});await settle();game._refresh();await settle()
  check(s.units[1].alive and not Bay.aboard(s.units[1]),"a water route from the game launches it")
  check("ABOARD" not in game.unit_buttons[1].text and "ABOARD" in game.unit_buttons[2].text,"the fleet buttons follow the launch")
+ # Fixture: lose the launched drone while the other remains aboard.
+ s.units[1].alive=false
+ game._show_economy();await settle()
+ var labels:Array=game.panel_box.find_children("*","Label",true,false).map(func(label):return label.text)
+ check("DRONE A · LOST THIS DIVE" in labels and "DRONE B · CONDITION 100%" in labels,
+  "active Supplies distinguishes a destroyed drone from a stowed drone")
+ s.outcome="lost"
+ game._debrief();await settle()
+ game._show_economy();await settle()
+ labels=game.panel_box.find_children("*","Label",true,false).map(func(label):return label.text)
+ check("DRONE A · LOST THIS DIVE" not in labels and "DRONE B · CONDITION 100%" in labels,
+  "docked Supplies uses recorded condition instead of the just-finished dive's craft status")
+ var repairs:Array=game.panel_box.find_children("*","Button",true,false).filter(
+  func(button):return button.get_meta("action","")=="eco_repair_drone_a")
+ check(game.economy.cond.drone_a==60 and repairs.size()==1 and not repairs[0].disabled,
+  "ordinary settlement exposes repair for the lost drone at its recorded 60% condition")
+ if repairs.size()==1 and not repairs[0].disabled:
+  await press(repairs[0])
+  check(game.economy.cond.drone_a==100,"the Supplies repair actually restores the recorded condition")
  game.queue_free();await settle()
 # WP-35: DEPLOY and RECALL on the wheel, driven through the real Main scene.
 func press(button):
