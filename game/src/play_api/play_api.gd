@@ -69,6 +69,9 @@ static func active_host(host):
 static func _front(host)->Node:
 	var front=host.get_node_or_null("Frontend")
 	return front if front!=null and front.is_inside_tree() and front.is_visible_in_tree() else null
+static func _confluence_screen(host)->Control:
+	var resolution=host.get_node_or_null("ConfluenceResolution")
+	return resolution if resolution!=null and resolution.is_visible_in_tree() else null
 static func _point(value)->Variant:
 	if value is Array and value.size()==2 and (value[0] is float or value[0] is int) and (value[1] is float or value[1] is int):return Vector2(float(value[0]),float(value[1]))
 	if value is Dictionary and value.has("x") and value.has("y"):return Vector2(float(value.x),float(value.y))
@@ -170,6 +173,9 @@ static func _prompts(host)->Array:
 	var arc_card=host.get_node_or_null("ArcCard")
 	if arc_card!=null and arc_card.is_visible_in_tree():
 		return [{"kind":"arc_card","text":" / ".join(_visible_texts(arc_card,4)),"buttons":_visible_buttons(arc_card)}]
+	var resolution:=_confluence_screen(host)
+	if resolution!=null:
+		return [{"kind":"confluence_recovery","text":" / ".join(_visible_texts(resolution,4)),"buttons":_visible_buttons(resolution)}]
 	if host.screen=="mission" and host.mission_hud!=null:
 		var hud=host.mission_hud
 		if hud.guard!=null and hud.guard.panel.visible:
@@ -186,10 +192,14 @@ static func _prompts(host)->Array:
 		if hud.recovery_box!=null and hud.recovery_box.is_visible_in_tree():out.append({"kind":"recovery_choice","text":"CHOOSE RECOVERY","buttons":_visible_buttons(hud.recovery_box)})
 		var targets:Array=hud.target_buttons.filter(func(b):return is_instance_valid(b) and b.is_visible_in_tree())
 		if not targets.is_empty():out.append({"kind":"choose_target","text":"WHICH CRAFT OR OBJECT?","buttons":targets})
-		if host.advanced_orders:
+		if host.advanced_orders and hud.page=="inspect" and hud.subject.get("subkind","")=="concealed":
+			if hud.instrument_info.is_visible_in_tree() and WheelControls.shown(hud,hud.close_button):
+				out.append({"kind":"witness_account","text":_clean(hud.instrument_info.text),"buttons":[hud.close_button]})
+		elif host.advanced_orders:
 			var wheel:Array=[]
 			for b in hud.action_controls().values():
-				if b is Button and not b.disabled:wheel.append(b)
+				if b is Button and not b.disabled:
+					if not WheelControls.key_of(b).begins_with("concealed_") or WheelControls.shown(hud,b):wheel.append(b)
 			out.append({"kind":"orders_menu","text":"Order menu open (page %s) · time is held"%hud.page,"buttons":wheel})
 	elif host.screen=="route_map" and host.get_node_or_null("RouteMapView")!=null:
 		out.append(_route_map_prompt(host.get_node_or_null("RouteMapView")))
@@ -251,7 +261,8 @@ static func state(host,request:Dictionary={})->Dictionary:
 	out["prompts"]=_prompt_view(_prompts(host))
 	if host.screen!="mission":
 		# Menus: the visible text and buttons are the whole picture (ENTER WATER, BACK TO OPERATIONS, debrief lines).
-		var source=front if front!=null else host.panel_box
+		var resolution:=_confluence_screen(host)
+		var source=resolution if resolution!=null else (front if front!=null else host.panel_box)
 		out["text"]=_visible_texts(source,MAX_TEXT_LINES)
 		if host==root:out["operations"]={"unlocked_up_to":host.unlocked+1,"recovered":host.completed.map(func(i):return int(i)+1)}
 		if not sim.mission.is_empty() and host.active_started:out["dive_in_progress"]={"operation":host.mission_index+1,"title":str(sim.mission.title)}
@@ -353,13 +364,18 @@ static func order(host,request:Dictionary)->Dictionary:
 			host._order("deploy",{"unit":id})
 			return _answer(sim.DroneBay.aboard(sim.units[id])==false,name,host,{"craft":sim.units[id].name})
 		"recall":
-			var drone:int=craft if craft>0 else 0
-			if drone==0:
-				_select(host,0);host._order("recall_all")
-			else:
-				_select(host,drone);host._order("recall")
-			var plan_ok:bool=(not sim.units[drone].route.is_empty()) if drone>0 else [1,2].any(func(d):return sim.units[d].alive and not sim.units[d].route.is_empty())
-			return _answer(plan_ok,name,host)
+			_select(host,craft)
+			if sim.selected!=craft:return _refuse(name,"Could not select %s for the recall order"%sim.units[craft].name)
+			var drones:Array=[craft] if craft>0 else [1,2]
+			var previous_routes:Array=drones.map(func(id):return sim.units[id].route)
+			host._order("recall" if craft>0 else "recall_all")
+			# A successful native recall installs a fresh route, even when the goals are identical.
+			# A refused recall can leave a route (including an older recall) in place.
+			for i in drones.size():
+				var unit:Dictionary=sim.units[drones[i]]
+				if unit.get("recall",false) and not is_same(unit.route,previous_routes[i]):
+					return _answer(true,name,host)
+			return _answer(false,name,host)
 		"photo":return _photo(host,request,craft)
 		"operate","decode","job":return _operate(host,request,craft) # WP-154
 		"control","wheel":return await WheelControls.press(host,request,craft) # WP-175: a page button of the order wheel, by label
@@ -502,6 +518,9 @@ static func _chart(host)->Dictionary:
 				polygons.append(Array(poly).map(func(p):return _v(p)))
 		out["kind"]="opening"
 		out["rock"]=polygons
+	var work_sites:Array=host.ocean.Concealed.subjects(sim)
+	if not work_sites.is_empty():
+		out["work_sites"]=work_sites.map(func(site):return {"name":site.name,"pos":_v(site.pos)})
 	return out
 static func _photo(host,request:Dictionary,craft:int)->Dictionary:
 	var sim=host.sim
