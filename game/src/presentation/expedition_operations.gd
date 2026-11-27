@@ -1,6 +1,7 @@
 extends RefCounted
 const Campaign=preload("res://src/campaign/expedition_campaign.gd")
 const Missions=preload("res://src/campaign/missions.gd")
+const Catalog=preload("res://src/campaign/operation_catalog.gd")
 static func operations(main)->void:
  var available=Campaign.available(main.completed,main.expedition)
  if available.is_empty():return
@@ -20,12 +21,15 @@ static func briefing(main,index:int)->bool:
  elif index in preload("res://src/campaign/final_pair_operations.gd").IDS:
   main._menu_text("Photograph the core mark in MIDDLE and recover Quietus. The second photograph is optional.",17)
   return true
- if index>=22:
+ if Catalog.supports(index,"iron_choir"):
   main._menu_text("IRON CHOIR / Craft → CHOIR WORK or tap acquired machinery and physical loads. Start voyages deliberately, observe actual arrival, tow locally and LAND people at the dock. All machinery/cargo follows its working craft and real depth. Bare Quietus can complete every core job sequentially without finite tools; fitted drones buy alternate narrow load routes.",17)
   main._menu_text(preload("res://src/campaign/glass_research.gd").detail(main.expedition),17)
   return true
- if index>=14:
-  main._menu_text("GLASS REACH / Local craft → REACH WORK opens machinery, material and transfer controls. Status gives exact local distance/depth/readiness. The southern mouth also permits explicit incomplete withdrawal. First recovered Lantern Lock choice shapes Last Boat Out; failed dives and replays do not replace it.",17)
+ if Catalog.supports(index,"glass_reach"):
+  if index<22:
+   main._menu_text("GLASS REACH / Local craft → REACH WORK opens machinery, material and transfer controls. Status gives exact local distance/depth/readiness. The southern mouth also permits explicit incomplete withdrawal. First recovered Lantern Lock choice shapes Last Boat Out; failed dives and replays do not replace it.",17)
+  else:
+   main._menu_text("REACH WORK / Tap marked machinery for WORK. Use REACH WORK on a craft for local material recovery and transfer. Status gives local distance, depth and readiness.",17)
   main._menu_text(preload("res://src/campaign/glass_research.gd").detail(main.expedition),17)
   return true
  if index==10:main._menu_text("PLANT ORDERS\nCONNECT a settled craft at WEST for quiet shore power, or START BACKUP once with a 900m / 6s audible start. Quietus or a fitted sampler selects the output at EAST. OPEN SERVICE opens the physical crosslink; NORTH MAST leaves its opening unchanged. Then use SEND WARNING separately. Service requires a local receipt; mast telemetry proves transmission with external reception unknown. Recover Quietus by either mouth after commissioning.",17)
@@ -39,6 +43,7 @@ static func debrief(main)->bool:
  if mission.id not in preload("res://src/campaign/operation_catalog.gd").campaign_ids():return false
  main._retain_evidence()
  var previous=main.expedition.duplicate(true)
+ var lift_at=-1
  main.expedition=Campaign.recover(main.expedition,mission)
  if main.get("economy") is Dictionary:main.expedition=preload("res://src/campaign/economy.gd").after_recover(main.economy,previous,main.expedition)
  preload("res://src/persistence/save_states/save2_controller.gd").recovered(main,previous)
@@ -55,6 +60,7 @@ static func debrief(main)->bool:
   main._save_archive();return true
  if main.sim.outcome=="won" and mission.get("recovered",false):
   main._menu_text("OPERATION RECOVERED",32)
+  preload("res://src/presentation/economy_panel.gd").debrief_block(main) # WP-135: earned and spent right under the heading
   preload("res://src/presentation/witness_evacuation_view.gd").arrival(main)
   preload("res://src/presentation/warning_recipient_view.gd").arrival(main)
   var consequence=preload("res://src/presentation/consequence_lines.gd").line(mission)
@@ -66,6 +72,8 @@ static func debrief(main)->bool:
   preload("res://src/presentation/module_recovery_view.gd").debrief(main)
   var grade=preload("res://src/simulation/recon_consequences.gd").grade(mission.get("objectives",[]))
   if grade.photos>0:main._menu_text("INTEL PHOTO GRADE %s · %d %s · average %d%%, sharpest %d%%"%[grade.grade,grade.photos,"record" if grade.photos==1 else "records",roundi(grade.quality*100),roundi(grade.best*100)],20)
+  if grade.photos>0:preload("res://src/presentation/flow/photo_review.gd").show_best_frame(main)
+  preload("res://src/presentation/photo_pay/photo_pay.gd").debrief(main)
   if mission.id==6:
    main._menu_text("PHYSICAL ROUTE / %s\nRecovered carrier facts: %s"%[mission.chosen_route.to_upper(),", ".join(mission.expedition_facts.keys())],17)
   for item in main.expedition.get("entitlements",[]):
@@ -83,14 +91,18 @@ static func debrief(main)->bool:
   preload("res://src/presentation/witness_evacuation_view.gd").arrival(main)
   preload("res://src/presentation/warning_recipient_view.gd").arrival(main)
   main._menu_text(main.sim.message,20)
+  lift_at=main.panel_box.get_child_count()
   main._menu_text(preload("res://src/presentation/loss_summary.gd").line(main.sim),17)
   preload("res://src/presentation/death_cause/cause_log.gd").debrief(main)
+  preload("res://src/presentation/economy_panel.gd").debrief_block(main) # WP-119
   preload("res://src/presentation/damage_log/damage_log.gd").debrief(main)
   main._menu_text("Field observations remain in the archive. This operation grants no new recovered fitting, continuation or committed history.",17)
   preload("res://src/presentation/module_recovery_view.gd").debrief(main)
- if not main.recovered_evidence.is_empty():main._button(main.panel_box,"REVIEW FIELD RECORDS",func():main._evidence_gallery(0),"evidence")
- main._button(main.panel_box,"RETRY OPERATION",func():main._briefing(mission.id),"retry")
+ if not main.recovered_evidence.is_empty():main._button(main.panel_box,preload("res://src/presentation/flow/photo_review.gd").GALLERY_BUTTON,func():main._evidence_gallery(0),"evidence")
+ main._button(main.panel_box,preload("res://src/presentation/flow/campaign_flow.gd").retry_label(main,true),func():main._briefing(mission.id),"retry")
  main._button(main.panel_box,"OPERATIONS ARCHIVE",main._show_campaign,"back")
+ preload("res://src/presentation/debrief_actions.gd").lift(main,lift_at)
+ preload("res://src/presentation/debrief_actions.gd").footer(main) # WP-109: the result buttons stay on screen
  if mission.id>=14:main._menu_text(preload("res://src/campaign/glass_research.gd").detail(main.expedition),17)
  main._save_archive();main.call_deferred("_layout")
  return true

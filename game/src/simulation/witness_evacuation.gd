@@ -1,4 +1,5 @@
 extends RefCounted
+const Names=preload("res://src/names.gd")
 const OperationsCatalog=preload("res://src/campaign/operation_catalog.gd")
 # One occupied sealed pod travels on real fleet bodies. It is not a fourth
 # combat actor: ordinary carrier sight, beams, loss and salvage remain physical.
@@ -48,6 +49,16 @@ static func status(sim)->Dictionary:
  var text={"at_berth":"Living witness awaits local WINCH · bring the occupied capsule to southeast lift point","carried":"Living witness aboard transport · explicitly LAND at "+lift_name(sim.mission),"salvage":"Occupied pressure pod ejected at own lost-craft position · recover locally","landed":"Living witness landed · local station account and Quietus recovery required"}[state.state] if located else "Locate the witness berth by local observation or Survey"
  if sim.mission.id==41:text=text.replace("southeast lift point","south boat lift").replace("local station account and Quietus recovery required","Quietus recovery required")
  return {"known":located,"capsule":capsule,"cargo":cargo,"jobs":jobs,"landed":state.state=="landed","harbour":{"id":"witness_harbour","name":lift_name(sim.mission).to_upper(),"pos":harbour(sim.mission),"range":RANGE},"text":text}
+# Rescue orders follow public custody, including when boarding has already filed the pod record.
+static func rescue_step(sim)->Dictionary:
+ if sim.mission.id!=41:return {}
+ var view=status(sim)
+ if view.is_empty() or view.landed:return {}
+ var words=preload("res://src/presentation/hud_words.gd").TEXT
+ if not view.known:return {"text":words.work_locate_pod}
+ if view.capsule.state=="carried":
+  return {"text":words.work_land_witness%view.harbour.name,"pos":view.harbour.pos,"band":1}
+ return {"text":words.work_winch_pod,"pos":view.capsule.pos,"band":sim.Depth.cargo_band(sim,ITEM)}
 static func sites(sim,modules:Array)->Array:
  if not available(sim):return modules
  var result=modules.duplicate(true);var pos=sim.mission.witness_evacuation.pos
@@ -95,7 +106,7 @@ static func begin(sim,item:String)->bool:
  var c=context(sim,sim.selected,item).get("winch",{})
  if not c.get("ready",false):sim.message=c.get("reason","Witness unavailable");return false
  sim.mission.witness_evacuation.job={"unit":sim.selected,"item":item,"elapsed":0.0};sim.units[sim.selected].hold="HOLD"
- sim._noise(sim.units[sim.selected].pos,520.0,"RECOVERY WINCH",DURATION,sim.units[sim.selected].band);sim.events.append({"type":"salvage","pos":sim.units[sim.selected].pos,"item":item})
+ sim._noise(sim.units[sim.selected].pos,520.0,Names.NOISE_RECOVERY_WINCH,DURATION,sim.units[sim.selected].band);sim.events.append({"type":"salvage","pos":sim.units[sim.selected].pos,"item":item})
  sim.message="Occupied pressure pod · living witness aboard · audible winch4s";return true
 static func land(sim)->bool:
  var c=context(sim,sim.selected).get("land",{})
@@ -138,7 +149,7 @@ static func tick(sim,dt:float)->void:
   if job.elapsed+0.0000001>=DURATION:sim._collect_shared_wreck(job.unit,state.pos);state.job={};body.hold=""
 static func recovered_facts(mission:Dictionary)->Dictionary:
  if not applies(mission) or mission.witness_evacuation.state!="landed":return {}
- var state=mission.witness_evacuation;var names=["QUIETUS","DRONE A","DRONE B"]
+ var state=mission.witness_evacuation;var names=[Names.UNIT_QUIETUS,Names.UNIT_DRONE_A,Names.UNIT_DRONE_B]
  var account="No transport lost."
  if not state.losses.is_empty():account=", ".join(state.losses.map(func(id):return names[id]))+" lost while carrying the occupied pod; %d rescue(s) brought the same living witness home."%state.rescues
  var kit=mission.get("module_recovery",{}).get("result",{}).get("lost",[])
@@ -147,7 +158,7 @@ static func recovered_facts(mission:Dictionary)->Dictionary:
   var intact=state.losses.is_empty() and mission.get("module_recovery",{}).get("result",{}).get("lost",[]).is_empty()
   var undamaged=mission.get("sorley_quiet",false)
   return {"sorley_boy":"rescued_quiet" if state.landed_by in [1,2] and intact and undamaged else "rescued"}
- return {"witness_arrival":["quietus","drone_a","drone_b"][state.landed_by],"witness_recovery":account}
+ return {"witness_arrival":Names.CRAFT_IDS[state.landed_by],"witness_recovery":account}
 static func valid(data:Dictionary)->bool:
  var mission=data.mission
  if mission.get("id")==41 and (not mission.get("sorley_quiet",false) is bool):return false
