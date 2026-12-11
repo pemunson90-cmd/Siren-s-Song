@@ -23,6 +23,19 @@ func run():
  check(not saved.is_empty() and saved.photo_records["0:0"].photo_quality>.5,"current save preserves actual photo even without gallery plate")
  game.photo_records={};game._load_archive()
  check(game.photo_records["0:0"].photo_quality>.5,"campaign photo grade restores through real Main loader")
+ var key:String=game.sim.mission.objectives[0].optical
+ var best:float=game.recovered_evidence[key].photo_quality
+ game._start_mission(0)
+ var objective=game.sim.mission.objectives[0]
+ game.sim.units[1].pos=objective.pos+Vector2.from_angle(2.74)*155
+ game.sim.units[1].angle=2.74+PI
+ game.sim.command("select",{"unit":1});game.sim.command("camera")
+ game.sim.paused=false
+ for n in 480:game.sim.advance(1./60)
+ game._process(0.)
+ check(game.screen=="debrief" and objective.photo_quality<best,"replay returns a weaker usable record")
+ game._load_archive()
+ check(is_equal_approx(game.recovered_evidence[key].photo_quality,best),"saved field record preserves the better dive's grade")
  game._new_campaign();check(game.photo_records.is_empty(),"new campaign clears previous photo score")
  game.queue_free();await process_frame
  for suffix in ["",".bak",".tmp"]:DirAccess.remove_absolute("user://recon-grade-main.save"+suffix)

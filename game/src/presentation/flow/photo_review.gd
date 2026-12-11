@@ -29,7 +29,7 @@ static func merge_shots(host, key:String) -> void:
 	var entry:Dictionary=host.recovered_evidence[key]
 	var shots:Array=entry.get("shots",[]).duplicate(true)
 	for shot in host.PhotoCapture.shots_for(host.sim.mission,key):
-		if not shots.any(func(old):return old.id==shot.id and old.op==shot.op and old.time==shot.time):shots.append(shot.duplicate(true))
+		if not shots.has(shot):shots.append(shot.duplicate(true))
 	while shots.size()>6:
 		var worst:=0
 		for i in shots.size():
@@ -66,11 +66,13 @@ static func collect(host,photos_only:bool) -> void:
 			var key="%d:%d"%[host.sim.mission.id,host.PhotoCapture.index_of(host.sim,objective)]
 			if objective.photo_quality>=host.photo_records.get(key,{}).get("photo_quality",0):host.photo_records[key]={"photo_quality":objective.photo_quality,"photo_craft":objective.photo_craft,"photo_distance":objective.photo_distance}
 		if objective.captured and objective.has("optical"):
-			var earlier:Array=host.recovered_evidence.get(objective.optical,{}).get("shots",[])
+			var previous:Dictionary=host.recovered_evidence.get(objective.optical,{})
+			var earlier:Array=previous.get("shots",[])
 			host.recovered_evidence[objective.optical]={"name":objective.name,"caption":objective.evidence,"optical":objective.optical}
 			if not earlier.is_empty():host.recovered_evidence[objective.optical]["shots"]=earlier
+			var best:Dictionary=previous if float(previous.get("photo_quality",-1))>float(objective.get("photo_quality",-1)) else objective
 			for field in ["photo_quality","photo_craft","photo_distance"]:
-				if objective.has(field):host.recovered_evidence[objective.optical][field]=objective[field]
+				if best.has(field):host.recovered_evidence[objective.optical][field]=best[field]
 			host._merge_shots(objective.optical)
 	if photos_only:return
 	var signature=host.sim.well_signature_evidence()
