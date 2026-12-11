@@ -3,6 +3,8 @@ extends RefCounted
 # enabled=false, or remove the campaign_flow hooks and this folder. No save fields;
 # the full original brief and local-order instructions remain in FIELD MANUAL.
 static var enabled=true
+# Pat, 10 Dec 2026 ("Start those fixes", hidden dangers): row 16 names the plant's deep south gap and row 34 the
+# sluice warden, whose pressure a hull patch cannot repair (field_tool_effects._patch mends collision damage only).
 const ROWS={
  3:["Photograph FURNACE and LAUNCH CRADLE; recover Quietus.","Open plant water offers little cover.","DEEP bypasses basalt, not the plant."],
  4:["Collect the well's three records; recover Quietus.","The hunter hears farther, sweeps the last noise, then loses attention sooner.","Depth changes the approach."],
@@ -17,7 +19,7 @@ const ROWS={
  13:["Transmit, hear reply, escort launch, hear arrival and PICKUP SERVICE; recover.","Recipient destruction fails the dive.","Order departure explicitly; a sampler drone can receive PICKUP SERVICE."],
  14:["Receive the account in MIDDLE; recover Quietus.","A patrol watches the account crossing.","Quiet drones can record the buoy blind spot."],
  15:["Release a vane, receive its account, recover Quietus.","The inner account is watched; use cover and depth.","A quiet drone can photograph the released vane."],
- 16:["Receive the thermal atlas; recover Quietus.","A patrol crosses the deep withdrawal.","A quiet drone can locate and photograph the exhaust stack."],
+ 16:["Enter the walled plant DEEP by its south gap, rise to MIDDLE, receive the atlas; recover Quietus.","A patrol crosses the deep withdrawal.","A quiet drone can locate and photograph the exhaust stack."],
  17:["Receive the account and recover the physical spindle.","The north account gap is guarded.","A quiet drone can search the terrace for scour lines."],
  18:["Choose SERVICE or SEVER SPUR, receive account, recover.","The account and service approach are watched.","A shallow drone can photograph the keel mark."],
  19:["Hear the northern register and recover Quietus.","Reef crossings and relays restrict the return.","A quiet drone can photograph the boat keel."],
@@ -35,7 +37,7 @@ const ROWS={
  31:["Photograph the survivor marks in MIDDLE; recover north.","The shaft post watches the approach.","A drone can resolve and record the SHALLOW terminals while Quietus works."],
  32:["Shut in the well, photograph the breach, recover its core.","The long shaft return spends most of a bare oxygen reserve.","A drone records the nameplate while Quietus works; plan the material return at DEEP."],
  33:["Equalize the gallery, photograph its people, recover the reed.","The southern post watches the equalizer approach.","Scout the western scoring with a drone while Quietus opens the gallery."],
- 34:["Work all three machines in order; photograph the junction.","The west return crosses warden pressure.","Send a drone for the impact face; recover both drones and their modules."],
+ 34:["Work all three machines in order; photograph the junction.","A warden near the sluice hears work and the west return. A hull patch cannot mend its pressure.","Send a drone for the impact face; recover both drones and their modules."],
  35:["Photograph the keel and recover the physical plate.","A deep post watches the north approach.","The wellhead seal halves lift work; the lift opens the short south return."],
  36:["Photograph the deep guard window; recover west.","A middle post watches the long west recovery approach.","A tuner drone can silence the breaker and open the central return."],
  37:["Photograph the trawler and WINCH its screw in DEEP; recover Quietus and the carrier in MIDDLE.","The SHALLOW bonus costs another depth crossing.","A window photograph confirms life, not rescue."],

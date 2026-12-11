@@ -44,6 +44,9 @@ static func write_archive(host,retry:bool)->void:
 	host._sync_craft_upgrades()
 	if host.store.save(host._archive()):
 		host.save_retry_pending=false;host.save_error=""
+		# Salvaged write (Pat, 10 Dec 2026): say once what was left out, not on every autosave.
+		if not host.store.warning.is_empty() and host.get_meta("salvage_notice","")!=host.store.warning:
+			host.set_meta("salvage_notice",host.store.warning);host.archive_warning=host.store.warning
 		ReleaseControls.debug_print(["SS_SAVE ok mission=",host.mission_index," time=",snappedf(host.sim.elapsed,0.01)," paused=",host.sim.paused," completed=",host.completed," unlocked=",host.unlocked])
 	elif retry:
 		host.save_error=host.store.warning;host.sim.message=host.save_error

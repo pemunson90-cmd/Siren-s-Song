@@ -1,10 +1,11 @@
 extends RefCounted
+const Meta=preload("res://src/campaign/operation_meta.gd")
 const Patrol=preload("res://src/campaign/divergence_missions.gd")
 const TITLES={22:"Hammerwake",23:"Pressure Stair",24:"Choir Cut",25:"Last Shift",26:"The Cold Hammer",27:"Counterweight Grave",28:"Names in the Bell",29:"Spare Lung"}
 const L=preload("res://src/campaign/encounters/iron_layouts.gd")
 # 094: authored approach posts reward planning, tools and parallel work.
 # Combat and sensing rules are unchanged.
-const OXYGEN={22:420.,23:520.,24:520.,25:460.,26:320.,27:480.,28:360.,29:600.}
+# Air per operation lives in operation_meta.gd ROWS (moved there 10 Dec 2026).
 const STAFFED_BERTH_OXYGEN=320.
 const FLEET_BRIEF={22:"Send a drone ahead to the lane gate while Quietus releases the freight. The west return patrol watches the unloaded approach; plan a short crossing or spend an EMP charge.",23:"Stage drones at the upper equalizers while Quietus opens the lower stair. Each valve still needs its own depth. The middle post hears LOCK A; clear west after the valve before climbing the open shutter.",24:"A traction-yoke drone can tow through the service slit while Quietus scouts the receiving socket. Bare towing takes the outside circuit; a southern post watches the long outside tow.",25:"Send a drone to service the berth while Quietus reaches the release. Keep the escort close while the occupied sled passes the industrial guards.",26:"A drone can winch and return the spindle while Quietus watches the recovery approach. The middle approach is patrolled; dive before the post and plan the surfaced return.",27:"Stage a drone at the cradle for the exposed core while Quietus tows and chocks the counterweight. A post watches the pickup and recovery water; use the wide southern approach and return the real carrier.",28:"Tow the bell with Quietus and stage a drone at each mandatory stop. The nearby drone works while the bell stays at the station, leaving Quietus free to defend.",29:"Stage Quietus at RECONNECT and send a drone to throw the far breaker. A southern post watches the breaker-to-plant traverse; disruption widens the crossing."}
 const T=preload("res://src/campaign/encounters/terrain.gd")
@@ -25,8 +26,7 @@ static func body(pos:Vector2,kind:String)->Dictionary:
 static func build(c:Dictionary,history:Dictionary={})->Dictionary:
  if not supports_config(c):return {}
  var id=c.source_id;var start=Vector2(300,2350)
- var m={"id":id,"title":TITLES[id],"depth":4600,"darkness":false,"region_revision":1,"world_size":Vector2(3000,2720),"start":start,"extraction":start,"rocks":[],"structures":[],"sirens":[],"acoustic_revision":1,"expedition_revision":2,"signal_sources":[],"signal_observations":[],"expedition_facts":{},"next_signal_time":0.,"chosen_route":"","recovered":false,"withdrawal_armed":false,"required_site_ids":[],"launch_context":history.duplicate(true),"endurance":{"oxygen_seconds":1000.,"drone_seconds":720.},"record":ACCOUNTS[id],"objectives":[],"corridors":[{"pos":start,"name":"CHOIR SOUTH RECOVERY","route":"deep"}]}
- m.endurance.oxygen_seconds=OXYGEN[id]
+ var m={"id":id,"title":TITLES[id],"depth":4600,"darkness":false,"region_revision":1,"world_size":Vector2(3000,2720),"start":start,"extraction":start,"rocks":[],"structures":[],"sirens":[],"acoustic_revision":1,"expedition_revision":2,"signal_sources":[],"signal_observations":[],"expedition_facts":{},"next_signal_time":0.,"chosen_route":"","recovered":false,"withdrawal_armed":false,"required_site_ids":[],"launch_context":history.duplicate(true),"endurance":Meta.endurance(id),"record":ACCOUNTS[id],"objectives":[],"corridors":[{"pos":start,"name":"CHOIR SOUTH RECOVERY","route":"deep"}]}
  T.apply(m,L.entries(id))
  var state={"sites":[],"jobs":[{},{},{}],"load":{},"seen":{},"choice":"","arrived":false,"receipt":false,"artifact":{},"retrieved":false,"route_choice":"","people_landed":false,"stamp":-1.,"sealed":false}
  match id:

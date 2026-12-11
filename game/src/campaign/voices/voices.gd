@@ -23,7 +23,16 @@ static func _number_word(n:int)->String:
 	return TENS_WORDS[n/10]+("" if n%10==0 else "-"+NUMBER_WORDS[n%10])
 static func margin_phrase(seconds:int)->String:
 	if seconds<0:return "Some margin"
-	if seconds<60:return "Under a minute of margin"
+	return _minutes_phrase(seconds)+" of margin"
+# Pat, 10 Dec 2026 ("Start those fixes", briefing times): Okafor's briefing names the dive's real air, not a fixed
+# figure. A briefing line may hold {air}; the briefing passes the life-support time the launch will use (fitted gear
+# and tank included). With no figure (the archive replay) it reads the operation's base air from operation_meta.gd.
+const AIR_TOKEN="{air}"
+static func air_phrase(op:int,seconds:int)->String:
+	if seconds<0:seconds=int(preload("res://src/campaign/operation_meta.gd").endurance(op).oxygen_seconds)
+	return _minutes_phrase(seconds)+" of air"
+static func _minutes_phrase(seconds:int)->String:
+	if seconds<60:return "Under a minute"
 	var minutes:float=seconds/60.0
 	var steps:int=roundi(minutes*2.0) if minutes<10.0 else roundi(minutes)*2
 	var whole:int=steps/2;var half:bool=steps%2==1
@@ -31,15 +40,17 @@ static func margin_phrase(seconds:int)->String:
 	var text:String
 	if half:text="A minute and a half" if whole==1 else "%s and a half minutes"%number
 	else:text="One minute" if whole==1 else "%s minutes"%number
-	text=text[0].to_upper()+text.substr(1)
-	return text+" of margin"
+	return text[0].to_upper()+text.substr(1)
 static func row(op:int,slot:String,seconds:int=-1)->Dictionary:
 	if op==41 and not preload("res://src/campaign/sorley_rescue.gd").enabled:return {}
 	var slot_index=Table.SLOTS.find(slot)
 	if slot_index<0:return {}
 	var set:Array=Table.LINES.get(op,Table.GENERIC if op in Table.GENERIC_IDS else [])
 	if slot_index>=set.size():return {}
-	return {"speaker":Table.SPEAKERS[set[slot_index][0]],"text":str(set[slot_index][1]).replace(MARGIN_TOKEN,margin_phrase(seconds))}
+	return {"speaker":Table.SPEAKERS[set[slot_index][0]],"text":_fill(str(set[slot_index][1]),op,seconds)}
+static func _fill(text:String,op:int,seconds:int)->String:
+	if text.contains(AIR_TOKEN):text=text.replace(AIR_TOKEN,air_phrase(op,seconds))
+	return text.replace(MARGIN_TOKEN,margin_phrase(seconds))
 static func line(op:int,slot:String,seconds:int=-1)->String:
 	var r=row(op,slot,seconds)
 	return "" if r.is_empty() else "%s: %s"%[r.speaker,r.text]

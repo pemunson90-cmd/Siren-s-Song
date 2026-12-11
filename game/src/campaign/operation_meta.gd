@@ -7,6 +7,12 @@ extends RefCounted
 # route_regions (chosen_route -> region), oxygen_seconds/drone_seconds (authored
 # endurance), arc "tutorial" (opening sequence) and after (gate on a whole arc).
 # Unknown IDs get the DEFAULT_* values below. operation_meta_parity_tests pins rows.
+# Air (Pat, 10 Dec 2026, "Start those fixes"): this table is the one place an
+# operation's life support and drone battery are set. Mission builders read it
+# through endurance(); before this, builders for ids 6, 7, 9 and 14 to 41 set
+# their own numbers and silently overrode the rows here. Values were carried
+# over unchanged. Only iron_choir_operations' staffed-berth case (op 25) still
+# changes air during play.
 const Hunt=preload("res://src/simulation/hunt_pressure/hunt_table.gd")
 const DEFAULT_REGION="shelf"
 const DEFAULT_HUNT_CAP=1.
@@ -19,29 +25,29 @@ const ROWS={
  3:{"region":"shelf","position":Vector2(0,3),"arc":"tutorial","oxygen_seconds":180.0,"drone_seconds":180.0},
  4:{"region":"shelf","position":Vector2(0,4),"arc":"tutorial","oxygen_seconds":240.0,"drone_seconds":180.0},
  5:{"region":"shelf","position":Vector2(0,5),"arc":"tutorial","oxygen_seconds":300.0,"drone_seconds":240.0},
- 6:{"region":"divergence_deep","route_regions":{"shelf":"divergence_shelf"},"position":Vector2(1,5),"after":"tutorial","oxygen_seconds":300.0,"drone_seconds":240.0},
- 7:{"region":"divergence_deep","position":Vector2(2,4),"oxygen_seconds":300.0,"drone_seconds":240.0},
+ 6:{"region":"divergence_deep","route_regions":{"shelf":"divergence_shelf"},"position":Vector2(1,5),"after":"tutorial","oxygen_seconds":90.0,"drone_seconds":240.0},
+ 7:{"region":"divergence_deep","position":Vector2(2,4),"oxygen_seconds":88.0,"drone_seconds":240.0},
  8:{"region":"divergence_shelf","position":Vector2(2,6),"oxygen_seconds":300.0,"drone_seconds":240.0},
- 9:{"region":"divergence_deep","position":Vector2(3,4),"oxygen_seconds":300.0,"drone_seconds":240.0},
+ 9:{"region":"divergence_deep","position":Vector2(3,4),"oxygen_seconds":105.0,"drone_seconds":240.0},
  10:{"region":"divergence_shelf","position":Vector2(3,6),"oxygen_seconds":300.0,"drone_seconds":240.0},
  11:{"region":"confluence","position":Vector2(4,5),"oxygen_seconds":840.0,"drone_seconds":600.0},
  12:{"region":"confluence","position":Vector2(5,4),"oxygen_seconds":420.0,"drone_seconds":300.0},
  13:{"region":"confluence","position":Vector2(5,6),"oxygen_seconds":360.0,"drone_seconds":300.0},
- 14:{"region":"glass","position":Vector2(6,5)},15:{"region":"glass","position":Vector2(7,5)},
- 16:{"region":"glass","position":Vector2(8,5)},17:{"region":"glass","position":Vector2(9,5)},
- 18:{"region":"glass","position":Vector2(10,5)},19:{"region":"glass","position":Vector2(11,5)},
- 20:{"region":"glass","position":Vector2(8,3)},21:{"region":"glass","position":Vector2(9,7)},
- 22:{"region":"iron","position":Vector2(12,5)},23:{"region":"iron","position":Vector2(13,5)},
- 24:{"region":"iron","position":Vector2(14,5)},25:{"region":"iron","position":Vector2(15,5)},
- 26:{"region":"iron","position":Vector2(12,7)},27:{"region":"iron","position":Vector2(13,3)},
- 28:{"region":"iron","position":Vector2(13,7)},29:{"region":"iron","position":Vector2(14,7)},
+ 14:{"region":"glass","position":Vector2(6,5),"oxygen_seconds":720.0,"drone_seconds":480.0},15:{"region":"glass","position":Vector2(7,5),"oxygen_seconds":720.0,"drone_seconds":480.0},
+ 16:{"region":"glass","position":Vector2(8,5),"oxygen_seconds":720.0,"drone_seconds":480.0},17:{"region":"glass","position":Vector2(9,5),"oxygen_seconds":720.0,"drone_seconds":480.0},
+ 18:{"region":"glass","position":Vector2(10,5),"oxygen_seconds":720.0,"drone_seconds":480.0},19:{"region":"glass","position":Vector2(11,5),"oxygen_seconds":720.0,"drone_seconds":480.0},
+ 20:{"region":"glass","position":Vector2(8,3),"oxygen_seconds":720.0,"drone_seconds":480.0},21:{"region":"glass","position":Vector2(9,7),"oxygen_seconds":720.0,"drone_seconds":480.0},
+ 22:{"region":"iron","position":Vector2(12,5),"oxygen_seconds":420.0,"drone_seconds":720.0},23:{"region":"iron","position":Vector2(13,5),"oxygen_seconds":520.0,"drone_seconds":720.0},
+ 24:{"region":"iron","position":Vector2(14,5),"oxygen_seconds":520.0,"drone_seconds":720.0},25:{"region":"iron","position":Vector2(15,5),"oxygen_seconds":460.0,"drone_seconds":720.0},
+ 26:{"region":"iron","position":Vector2(12,7),"oxygen_seconds":320.0,"drone_seconds":720.0},27:{"region":"iron","position":Vector2(13,3),"oxygen_seconds":480.0,"drone_seconds":720.0},
+ 28:{"region":"iron","position":Vector2(13,7),"oxygen_seconds":360.0,"drone_seconds":720.0},29:{"region":"iron","position":Vector2(14,7),"oxygen_seconds":600.0,"drone_seconds":720.0},
  # Final pair 30/31 keep the Iron style; Sorley 41 keeps the shelf style.
- 30:{"region":"iron","position":Vector2(16,5)},31:{"region":"iron","position":Vector2(17,5)},
- 32:{"region":"calder","position":Vector2(18,5)},33:{"region":"calder","position":Vector2(19,5)},
- 34:{"region":"calder","position":Vector2(20,5)},35:{"region":"calder","position":Vector2(19,7)},
- 36:{"region":"calder","position":Vector2(19,3)},37:{"region":"glass","position":Vector2(7,7)},
- 38:{"region":"divergence_deep","position":Vector2(2,2)},39:{"region":"divergence_shelf","position":Vector2(2,8)},
- 40:{"region":"confluence","position":Vector2(4,8)},41:{"region":"shelf","position":Vector2(8,8)}
+ 30:{"region":"iron","position":Vector2(16,5),"oxygen_seconds":180.0,"drone_seconds":480.0},31:{"region":"iron","position":Vector2(17,5),"oxygen_seconds":180.0,"drone_seconds":480.0},
+ 32:{"region":"calder","position":Vector2(18,5),"oxygen_seconds":210.0,"drone_seconds":720.0},33:{"region":"calder","position":Vector2(19,5),"oxygen_seconds":360.0,"drone_seconds":720.0},
+ 34:{"region":"calder","position":Vector2(20,5),"oxygen_seconds":420.0,"drone_seconds":720.0},35:{"region":"calder","position":Vector2(19,7),"oxygen_seconds":360.0,"drone_seconds":720.0},
+ 36:{"region":"calder","position":Vector2(19,3),"oxygen_seconds":360.0,"drone_seconds":720.0},37:{"region":"glass","position":Vector2(7,7),"oxygen_seconds":480.0,"drone_seconds":360.0},
+ 38:{"region":"divergence_deep","position":Vector2(2,2),"oxygen_seconds":720.0,"drone_seconds":480.0},39:{"region":"divergence_shelf","position":Vector2(2,8),"oxygen_seconds":185.0,"drone_seconds":480.0},
+ 40:{"region":"confluence","position":Vector2(4,8),"oxygen_seconds":1080.0,"drone_seconds":720.0},41:{"region":"shelf","position":Vector2(8,8),"oxygen_seconds":600.0,"drone_seconds":480.0}
 }
 static func has_row(id:int)->bool:return ROWS.has(id)
 static func ids()->Array:

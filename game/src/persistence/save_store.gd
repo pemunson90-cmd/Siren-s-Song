@@ -65,10 +65,69 @@ func valid(data: Dictionary) -> bool:
 		var references=data.active.mission.get("launch_context",{}).get("references",{})
 		if not references.is_empty() and references!=data.get("expedition",{}).get("references",{}):return false
 	return true
+# Pat, 10 Dec 2026 ("Start those fixes", saves): one bad entry must not throw
+# away the whole campaign, and an archive written by an older build is brought
+# forward instead of rejected. When valid() fails, salvage() drops the smallest
+# part that lets the archive pass: stray photo records and an out-of-range
+# unlock count first, then one optional section, then the dive in progress,
+# then optional sections one after another. completed, settings and upgrade
+# are never dropped; an archive whose core is unreadable is still refused.
+const SALVAGE_SECTIONS=[
+	[["hints_seen"],"tips already seen"],
+	[["voices"],"radio log"],
+	[["first_siren_types"],"first Siren notes"],
+	[["challenges"],"challenge records"],
+	[["tool_racks","tool_racks_version"],"tool racks"],
+	[["fleet"],"fleet stock"],
+	[["equipment"],"fitted gear"],
+	[["intel"],"camera research"],
+	[["early_reward"],"early rewards"],
+	[["expedition"],"expedition progress"],
+	[["economy"],"economy settings"],
+]
+const ACTIVE_FIELDS=["active","first_siren_seen","tactical_pause_history"]
+var salvaged:Array=[]
+func salvage(data:Dictionary)->Dictionary:
+	salvaged=[]
+	if valid(data):return data
+	if not data.get("completed") is Array or not data.get("settings") is Dictionary or not data.get("upgrade") is String:return {}
+	var copy:Dictionary=data.duplicate(true)
+	if copy.get("evidence") is Dictionary:
+		var keys=preload("res://src/campaign/operation_catalog.gd").record_keys();var kept={}
+		for key in copy.evidence:
+			var entry=copy.evidence[key]
+			if key in keys and entry is Dictionary and entry.has_all(["name","caption","optical"]) and entry.optical==key and entry.name is String and entry.caption is String:kept[key]=entry
+		if kept.size()!=copy.evidence.size():copy.evidence=kept;salvaged.append("unknown photo records")
+	elif copy.has("evidence"):copy.erase("evidence");salvaged.append("photo records")
+	if not copy.get("unlocked") is int:copy.unlocked=0
+	else:copy.unlocked=clampi(copy.unlocked,0,5)
+	if valid(copy):return copy
+	for section in SALVAGE_SECTIONS:
+		if not section[0].any(func(k):return copy.has(k)):continue
+		var test:Dictionary=copy.duplicate(true)
+		for key in section[0]:test.erase(key)
+		if valid(test):salvaged.append(section[1]);return test
+	if copy.has("active"):
+		for key in ACTIVE_FIELDS:copy.erase(key)
+		salvaged.append("the dive in progress")
+		if valid(copy):return copy
+	for section in SALVAGE_SECTIONS:
+		if not section[0].any(func(k):return copy.has(k)):continue
+		for key in section[0]:copy.erase(key)
+		salvaged.append(section[1])
+		if valid(copy):return copy
+	salvaged=[]
+	return {}
+func salvage_note()->String:
+	return "" if salvaged.is_empty() else "Some saved data no longer fits this version and was left out: "+", ".join(salvaged)+". The rest of your campaign was kept."
 func save(data: Dictionary) -> bool:
 	if suspended or path.is_empty(): return false
 	if not Save2Transaction.recover(path):warning=Save2Transaction.warning;return false
-	if not valid(data): warning="Save rejected: unsupported or invalid archive."; return false
+	var note=""
+	if not valid(data):
+		data=salvage(data)
+		if data.is_empty(): warning="Save rejected: unsupported or invalid archive."; return false
+		note=salvage_note()
 	var payload=var_to_bytes(data)
 	var f=FileAccess.open(path+".tmp",FileAccess.WRITE)
 	if f==null: warning="Unable to write archive. Check device storage."; return false
@@ -81,6 +140,7 @@ func save(data: Dictionary) -> bool:
 			if DirAccess.rename_absolute(path,path+".bak")!=OK: warning="Unable to rotate archive backup."; return false
 		else: DirAccess.remove_absolute(path)
 	if DirAccess.rename_absolute(path+".tmp",path)!=OK: warning="Unable to commit archive."; return false
+	warning=note
 	return true
 func encoded(data:Dictionary)->PackedByteArray:
 	if not valid(data):return PackedByteArray()
@@ -110,7 +170,7 @@ func _strict_read(location:String)->Dictionary:
 	var payload:PackedByteArray=stream.get_data(count)[1]
 	if payload.hex_encode().sha256_text()!=checksum:return {}
 	var value=StrictCodec.decode(payload)
-	return value if value is Dictionary and valid(value) else {}
+	return salvage(value) if value is Dictionary else {}
 func _read(location: String) -> Dictionary:
 	if not FileAccess.file_exists(location): return {}
 	var f=FileAccess.open(location,FileAccess.READ)
@@ -121,15 +181,15 @@ func _read(location: String) -> Dictionary:
 	var payload=f.get_buffer(length)
 	if payload.hex_encode().sha256_text()!=checksum: return {}
 	var value=bytes_to_var(payload)
-	if not value is Dictionary or not valid(value): return {}
-	return value
+	if not value is Dictionary: return {}
+	return salvage(value)
 func load_game() -> Dictionary:
 	warning=""
 	if path.is_empty(): return {}
 	if not Save2Transaction.recover(path):warning=Save2Transaction.warning;return {}
 	var primary=_read(path)
-	if not primary.is_empty(): return primary
+	if not primary.is_empty(): warning=salvage_note(); return primary
 	var backup=_read(path+".bak")
-	if not backup.is_empty(): warning="Primary archive was unreadable. Recovered previous backup."; return backup
+	if not backup.is_empty(): warning=" ".join(["Primary archive was unreadable. Recovered previous backup.",salvage_note()]).strip_edges(); return backup
 	if FileAccess.file_exists(path) or FileAccess.file_exists(path+".bak"): warning="Archive is unreadable. Original files retained; starting a new operations session."
 	return {}
