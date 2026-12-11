@@ -1,4 +1,5 @@
 extends RefCounted
+const Meta=preload("res://src/campaign/operation_meta.gd")
 const Names=preload("res://src/names.gd")
 const T=preload("res://src/campaign/encounters/terrain.gd")
 const R=preload("res://src/campaign/encounters/roster.gd")
@@ -20,7 +21,7 @@ static func corridor(pos:Vector2,name:String,route:String="deep")->Dictionary:re
 static func build(c:Dictionary,history:Dictionary={})->Dictionary:
  if not supports_config(c):return {}
  var id=c.source_id;var key="glass_record_"+str(id)
- var m={"id":id,"title":TITLES[id],"depth":4100,"darkness":false,"region_revision":1,"rocks":[],"structures":[],"sirens":[],"acoustic_revision":1,"expedition_revision":2,"signal_sources":[],"signal_observations":[],"expedition_facts":{},"next_signal_time":0.,"chosen_route":"","recovered":false,"withdrawal_armed":false,"required_site_ids":[key],"launch_context":history.duplicate(true),"endurance":{"oxygen_seconds":720.,"drone_seconds":480.},"record":ACCOUNTS[id]}
+ var m={"id":id,"title":TITLES[id],"depth":4100,"darkness":false,"region_revision":1,"rocks":[],"structures":[],"sirens":[],"acoustic_revision":1,"expedition_revision":2,"signal_sources":[],"signal_observations":[],"expedition_facts":{},"next_signal_time":0.,"chosen_route":"","recovered":false,"withdrawal_armed":false,"required_site_ids":[key],"launch_context":history.duplicate(true),"endurance":Meta.endurance(id),"record":ACCOUNTS[id]}
  m.glass_reach={"work_pos":Vector2.ZERO,"job":{},"choice":"","gate_open":false,"artifact":{},"retrieved":false}
  var prior=history.get("facts",{}).get("glass_choice","")
  match id:

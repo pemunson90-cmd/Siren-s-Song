@@ -1,4 +1,5 @@
 extends RefCounted
+const Meta=preload("res://src/campaign/operation_meta.gd")
 # Optional reconnaissance in already charted regions. No new simulation rules.
 const IDS=[37,38,39,40]
 const TITLES={37:"OPTIONAL / Sorley's Trawler",38:"OPTIONAL / Deep Thread",39:"OPTIONAL / Shelf Thread",40:"OPTIONAL / Confluence Survey"}
@@ -27,7 +28,7 @@ static func make(id:int,history:Dictionary={})->Dictionary:
 static func build(c:Dictionary,history:Dictionary={})->Dictionary:
  if not supports_config(c):return {}
  var id:int=c.source_id;var k=key(id)
- var m={"id":id,"title":TITLES[id],"depth":{37:4100,38:4860,39:2900,40:4720}[id],"darkness":false,"region_revision":1,"acoustic_revision":1,"expedition_revision":2,"rocks":[],"structures":[],"sirens":[],"signal_sources":[],"signal_observations":[],"expedition_facts":{},"next_signal_time":0.,"chosen_route":"","recovered":false,"withdrawal_armed":false,"required_site_ids":[k],"launch_context":history.duplicate(true),"endurance":{"oxygen_seconds":720.,"drone_seconds":480.}}
+ var m={"id":id,"title":TITLES[id],"depth":{37:4100,38:4860,39:2900,40:4720}[id],"darkness":false,"region_revision":1,"acoustic_revision":1,"expedition_revision":2,"rocks":[],"structures":[],"sirens":[],"signal_sources":[],"signal_observations":[],"expedition_facts":{},"next_signal_time":0.,"chosen_route":"","recovered":false,"withdrawal_armed":false,"required_site_ids":[k],"launch_context":history.duplicate(true),"endurance":Meta.endurance(id)}
  m.glass_reach={"work_pos":Vector2.ZERO,"job":{},"choice":"","gate_open":false,"artifact":{},"retrieved":false}
  match id:
   37:_trawler(m,k)
@@ -80,7 +81,7 @@ static func _trawler(m:Dictionary,k:String)->void:
  m.glass_reach.artifact=W.cargo("trawler_screw",Vector2(1310,700),2)
  m.glass_reach.work_pos=m.glass_reach.artifact.pos
  m.corridors=[{"pos":m.start,"name":"TRAWLER SOUTH RECOVERY","route":"deep"}]
- m.endurance={"oxygen_seconds":480.,"drone_seconds":360.}
+ m.endurance=Meta.endurance(m.id)
  m.record="Iain Sorley's pilotage notes honestly chart the shoals. His fishing boat was no threat to the wellhead; the Sirens hit it anyway. One boy remains in an air pocket, awaiting physical rescue."
  m.brief="Photograph Sorley's trawler at DEEP and winch its physical screw within60m using REACH WORK, then recover its living carrier in MIDDLE at SOUTH.\nThe optional SHALLOW window photograph confirms the boy alive but costs another depth crossing and does not rescue him."
 static func _deep(m:Dictionary,k:String)->void:
@@ -93,7 +94,7 @@ static func _shelf(m:Dictionary,k:String)->void:
  Layouts.shelf(m)
  # 097 / patterns 1,5: the separate terrace image and physical cache compete
  # for return air. Parallel carriers can bring the complete service account.
- m.endurance={"oxygen_seconds":185.,"drone_seconds":480.}
+ m.endurance=Meta.endurance(m.id)
  m.objectives=[_photo(k,"BUNKER EXHAUST JOINT",Vector2(650,700),1,"A photographed joint joins the shelf bunker exhaust to its terrace wall."),_photo(k+"_bonus","OUTER TERRACE NUMBERS",Vector2(1550,300),1,"The outer terrace carries the same service numbers as the exhaust joint.",true)]
  m.corridors=[{"pos":Vector2(2650,1450),"name":"SHELF THREAD SOUTHEAST RECOVERY","route":"shelf"}]
  m.record="A shelf bunker exhaust survey. The film records infrastructure; it makes no new claim about the watch crew's evacuation."
@@ -106,6 +107,6 @@ static func _confluence(m:Dictionary,k:String,history:Dictionary)->void:
  var gate=Rect2(1300,2150,1100,300)
  m.objectives=[_photo(k,"CONFLUENCE DIVIDE SCORING",Vector2(1100,1840),1,"Fresh scoring runs along the western face of the Confluence divide."),_photo(k+"_bonus","EASTERN SCOUR SEQUENCE",Vector2(2860,1870),1,"A held sequence resolves repeated scour on the exposed eastern face.",true,16.),W.machine("optional_40_sluice","SURVEY SLUICE RELEASE",Vector2(2960,2460),W.sluice(gate,"SURVEY SLUICE MOTOR",1400.),true)]
  m.corridors=[{"pos":Vector2(440,4510),"name":"CONFLUENCE SURVEY WEST RECOVERY","route":"deep"},{"pos":Vector2(3160,4200),"name":"CONFLUENCE SURVEY EAST RECOVERY","route":"shelf"}]
- m.endurance={"oxygen_seconds":1080.,"drone_seconds":720.}
+ m.endurance=Meta.endurance(m.id)
  m.record="The divide's scored faces are on recovered film. This survey does not choose or repeat Kestrel's resolution."
  m.brief="Photograph the western divide in MIDDLE and return to either southern survey recovery.\nThe optional sluice motor opens the short cross-ridge return audibly; the western detour stays open. A sixteen-second eastern photograph gambles time near the hunter for extra evidence."

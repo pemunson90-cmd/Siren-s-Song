@@ -31,16 +31,20 @@ static func launch_stock(host,index:int=-1)->String:
 # WP-11 (G6): the operation's life-support limit at the base rate, from the same
 # budget, stock and fitted frame the launch uses. Facts only; no rule changes.
 static func life_support_line(host,index:int)->String:
+ var seconds:int=life_support_seconds(host,index)
+ if seconds<0:return ""
+ # One short clause: the opening briefing has a 420 character budget (onboarding_tests).
+ return preload("res://src/presentation/hud_words.gd").TEXT.air_briefing%[seconds/60,seconds%60]  # WP-149: same word as the header chip
+# Whole seconds of life support the launch will have, or -1 when nothing drains. Okafor's briefing line reads this too.
+static func life_support_seconds(host,index:int)->int:
  var Endurance=preload("res://src/simulation/operation_endurance.gd")
  var Missions=host.Simulation.Missions
  # Same precedence as Simulation.start: an operation's own budget, else its catalog profile.
  var budget=Missions.make(index,host._launch_context(index)).get("endurance",Endurance.profile(Missions.Catalog.definition(index).config.source_id))
  var fit=preload("res://src/presentation/economy_panel.gd").fitted(host)
  var per_second:float=Endurance.oxygen_drain({"id":index,"endurance":budget,"launch_equipment":fit},1.0)
- if per_second<=0.0:return ""
- var seconds=int(float(host._loadout_stock(host.upgrade)[0])/per_second)
- # One short clause: the opening briefing has a 420 character budget (onboarding_tests).
- return preload("res://src/presentation/hud_words.gd").TEXT.air_briefing%[seconds/60,seconds%60]  # WP-149: same word as the header chip
+ if per_second<=0.0:return -1
+ return int(float(host._loadout_stock(host.upgrade)[0])/per_second)
 
 static func recovery_name(sim)->String:
  var names=[]

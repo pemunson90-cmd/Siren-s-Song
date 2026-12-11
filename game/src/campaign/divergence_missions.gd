@@ -1,4 +1,5 @@
 extends RefCounted
+const Meta=preload("res://src/campaign/operation_meta.gd")
 const Names=preload("res://src/names.gd")
 const IDS=[6,7,8]
 static func make(index:int,history:Dictionary={})->Dictionary:
@@ -7,7 +8,7 @@ static func make(index:int,history:Dictionary={})->Dictionary:
  if index in [7,8]:m["consequence_revision"]=1
  if index==7:m["measured_reference"]=[]
  if entry:
-  m.endurance={"oxygen_seconds":90.,"drone_seconds":240.}
+  m.endurance=Meta.endurance(6)
   m.start=Vector2(400,2300);m.extraction=Vector2(400,2360)
   m.rocks=[Rect2(-100,1800,800,200),Rect2(1000,1720,1400,200),Rect2(900,780,300,700),Rect2(100,1100,470,360),Rect2(680,300,160,300),Rect2(1400,1000,260,430),Rect2(1720,500,500,140),Rect2(950,-100,300,500)]
   m.signal_sources=[_source("deep","DEEP CARRIER",Vector2(1620,760),"A drillship's thrusters are still running somewhere past the northeastern descent, one steady beat. A sunken ship with a pressure bell may still have air. It is a place to investigate, not proof that anyone is alive."),_source("shelf","SHELFWARD ECHO",Vector2(520,760),"A shore station's active pings come in from the shelf, one every few seconds. Its seabed cable runs to a bunker on the coast. A western shelf corridor leads toward it.")]
@@ -20,7 +21,7 @@ static func make(index:int,history:Dictionary={})->Dictionary:
   _patrol(m,Vector2(470,780),[Vector2(470,780),Vector2(470,820),Vector2(500,820),Vector2(500,780)])
   _patrol(m,Vector2(1830,1230),[Vector2(1830,1230),Vector2(1830,1680),Vector2(1280,1580),Vector2(1280,800)])
  elif deep:
-  m.endurance={"oxygen_seconds":88.,"drone_seconds":240.}
+  m.endurance=Meta.endurance(7)
   m.start=Vector2(1800,2180);m.extraction=Vector2(180,180)
   # The other carrier's recovered fix charts a different physical launch notch.
   # Empty history and old in-flight dives retain the original lower entry.

@@ -13,7 +13,10 @@ static func received(host)->Array:
 static func briefing(host,op:int)->void:
 	if Voices.row(op,"brief").is_empty():return
 	Voices.hear(received(host),op,"brief")
-	var radio=Voices.row(op,"brief")
+	# Okafor names the same air time as the briefing's life-support line (Pat, 10 Dec 2026).
+	var seconds:int=-1
+	if Voices.AIR_TOKEN in str(Voices.row(op,"brief").text):seconds=preload("res://src/presentation/truthful_commands.gd").life_support_seconds(host,op)
+	var radio=Voices.row(op,"brief",seconds)
 	host._menu_text("%s: %s"%[radio.speaker,Table.BRIEF_SUMMARIES.get(op,radio.text)],16)
 # Debrief line after a recovered operation.
 static func debrief(host)->void:

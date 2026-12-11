@@ -1,4 +1,5 @@
 extends RefCounted
+const Meta=preload("res://src/campaign/operation_meta.gd")
 const Names=preload("res://src/names.gd")
 const Divergence=preload("res://src/campaign/divergence_missions.gd")
 const CHAIN_INLET=Vector2(480,1000)
@@ -13,7 +14,7 @@ static func make(id:int,history:Dictionary={})->Dictionary:
  if wake:
   # 097 / patterns 1,5: the outside solo contour spends most of the air;
   # a local repeater operator buys the shorter saddle crossing and its record.
-  m.endurance={"oxygen_seconds":105.,"drone_seconds":240.}
+  m.endurance=Meta.endurance(9)
   m.wake_crossing=preload("res://src/simulation/wake_crossing.gd").initial();m.contact_report_revision=1
   m.rocks=[Rect2(880,660,240,820),Rect2(100,1020,420,220),Rect2(1480,1020,420,220),Rect2(120,300,420,180),Rect2(1460,300,420,180)]
   m.signal_sources=[{"id":"wake_packet","label":"RETURN RECEIVER","pos":Vector2(480,620),"evidence":"The measured return is the bell's telemetry line, tight and regular. Someone is alive on it. Quietus can read the packet without answering it.","located":false,"confirm":true,"range":1600.0,"cadence":[0.8,1.6,0.8]}, {"id":"wake_repeater","label":"ABANDONED REPEATER","pos":Vector2(1520,620),"evidence":"A surviving repeater carries an older unequal cadence. Its close packet shows a wrecked rig's beacon; a matching rhythm alone never proves anyone is alive on it.","located":false,"range":1600.0,"cadence":[1.6,0.8,1.6]}]
