@@ -133,3 +133,5 @@ Whether future work runs as a perpetual Gauntlet or as chartered runs is Pat's c
 ## 10. Not carried forward
 
 Earlier files named specific models and effort levels for workers and reviewers, a Codex queue on another branch, and dated pause banners. Those were session arrangements, not standing rules. Each one is listed with its disposition in [docs/GOVERNANCE_MIGRATION.md](docs/GOVERNANCE_MIGRATION.md). Model choice is set per session by Pat or by the run's charter.
+
+**Old Siren's Song material and archive:** the June 2026 build reports and their comparison against this repo are listed in [ARCHAEOLOGY_LOOKUP.md](ARCHAEOLOGY_LOOKUP.md) (branch `archive/archaeology-siren-20261106`). Do not read the archive for routine work. Archived material is not active until Pat promotes it.

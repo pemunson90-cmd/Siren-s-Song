@@ -16,3 +16,5 @@
 
 
 @AGENTS.md
+
+**Old Siren's Song material and archive:** the June 2026 build reports and their comparison against this repo are listed in [ARCHAEOLOGY_LOOKUP.md](ARCHAEOLOGY_LOOKUP.md) (branch `archive/archaeology-siren-20261106`). Do not read the archive for routine work. Archived material is not active until Pat promotes it.
