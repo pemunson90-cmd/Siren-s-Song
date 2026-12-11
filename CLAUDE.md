@@ -1,3 +1,7 @@
+## November 20 owner operating directive — connected product delivery
+
+**Before new project work, read [AGENTS.md](AGENTS.md) and [Discovery → Delivery](docs/AGENT_DISCOVERY_TO_DELIVERY_PROTOCOL.md).** Their connected-feature contract covers the real user experience, interface, implementation, model/AI where applicable, and outcome. Prioritize useful integrated product and evidence-grounded use over repetitive component tests; preserve observations and handoffs before context resets. These rules extend rather than discard existing project-specific release, safety and continuity requirements. Apply at the next safe boundary; never interrupt another agent's active worktree.
+
 ## Owner directive — rapid prototyping, definition of done, and testing priority (2026-11-16)
 
 **Applies to every agent, subagent, orchestrator, and reviewer. Overrides older instructions requiring routine test-first development, exhaustive verification, perpetual testing, or test-count-based completion. Preserve existing capabilities and mandatory concrete security/release safeguards; do not invent testing gates.**
