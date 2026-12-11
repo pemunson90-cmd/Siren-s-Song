@@ -15,9 +15,9 @@ const TOPICS=[
 	]},
 	{"id":"quiet","title":"STAYING QUIET","lines":[
 		"Speed makes noise. Fast movement is heard from farther away.",
-		"GO SILENT is slower and quieter: Sirens see Quietus from 290m, or from 180m when it runs silent. GO LOUD gives the speed back. The segment names what a tap does and its small line says how things stand; tap it once to read the cost, tap again to confirm.",
+		"GO SILENT is slower and quieter: Sirens see Quietus from 290m, or from 180m when it runs silent. GO LOUD gives the speed back. Settings > BALANCE TESTS can change this: sight that follows real speed (180m at silent speed up to 290m at cruise), slower silent running (32 m/s instead of 42) and a lock card that stops offering GO SILENT. The segment names what a tap does and its small line says how things stand; tap it once to read the cost, tap again to confirm.",
 		"A Siren that hears noise goes to that spot, then searches. When one notices you, or starts to lock on, time pauses and shows its bearing and the seconds left.",
-		"Break line of sight, slow down or GO SILENT, then tap ▶ RUN.",
+		"Break line of sight, slow down or GO SILENT (unless BALANCE TESTS took it off the lock card), then tap ▶ RUN.",
 		"Cover blocks sonar, enemy sight and torpedoes. Keep rock between you and a Siren.",
 	]},
 	{"id":"drones","title":"DRONES","lines":[

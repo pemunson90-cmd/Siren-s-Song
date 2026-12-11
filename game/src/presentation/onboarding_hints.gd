@@ -12,6 +12,7 @@ const Text = preload("res://src/campaign/onboarding_text.gd")
 const Words = preload("res://src/presentation/hud_words.gd")
 const Bay = preload("res://src/simulation/drone_bay/drone_bay.gd")
 const WARNING_TIPS := ["warning", "sweep"]
+const BalanceToggles = preload("res://src/simulation/balance_toggles.gd") # Pat, 11 Dec 2026, 1:45 PM ET ("Do all 3 here", loose ends item 1)
 const SWEEP := [preload("res://src/simulation/sweeper_senses.gd").WARNING]
 const PricedHints = preload("res://src/presentation/photo_pricing/photo_pricing_hints.gd")
 const ThreatRead = preload("res://src/presentation/threat_read/threat_read.gd")
@@ -177,6 +178,8 @@ func _live_text(id: String, stopped: bool) -> String:
 	if id in WARNING_TIPS and not sim.units.is_empty():
 		if sim.units[0].get("silent", false):
 			for pair in Words.TEXT.hint_silent_swaps: text = text.replace(pair[0], pair[1])
+		elif BalanceToggles.no_lock_silent():
+			for pair in Words.TEXT.hint_no_lock_silent_swaps: text = text.replace(pair[0], pair[1])
 		var rock: Dictionary = ThreatRead.nearest_rock(sim, 0)
 		if rock.is_empty() or float(rock.gap) > ThreatRead.Table.ROCK_NEAR:
 			for pair in Words.TEXT.hint_no_rock_swaps: text = text.replace(pair[0], pair[1])
