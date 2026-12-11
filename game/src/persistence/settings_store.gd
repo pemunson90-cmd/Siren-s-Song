@@ -35,7 +35,7 @@ static func sanitize(raw: Variant) -> Dictionary:
 			if absf(s - float(scale)) < absf(best - float(scale)): best = s
 		out.text_scale = best
 	var frame_cap = raw.get("frame_cap", out.frame_cap)
-	if (frame_cap is int or frame_cap is float) and float(frame_cap) in [30.0, 60.0]: out.frame_cap = roundi(float(frame_cap))
+	if (frame_cap is int or frame_cap is float) and float(frame_cap) in [30.0, 60.0, 120.0]: out.frame_cap = roundi(float(frame_cap))
 	for key in ["haptic_strength", "drag_preset", "hold_preset"]:
 		var v = raw.get(key, out[key])
 		if (v is int or v is float) and is_finite(float(v)) and float(v) == floorf(float(v)):

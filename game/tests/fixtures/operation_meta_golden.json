@@ -52,17 +52,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -78,17 +78,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -104,17 +104,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -130,17 +130,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -156,17 +156,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -182,17 +182,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -208,17 +208,17 @@
 			"routes": {
 				"deep": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -234,17 +234,17 @@
 			"routes": {
 				"deep": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -260,17 +260,17 @@
 			"routes": {
 				"deep": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -286,17 +286,17 @@
 			"routes": {
 				"deep": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -312,17 +312,17 @@
 			"routes": {
 				"deep": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -338,17 +338,17 @@
 			"routes": {
 				"deep": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -364,17 +364,17 @@
 			"routes": {
 				"deep": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -390,17 +390,17 @@
 			"routes": {
 				"deep": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -416,17 +416,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -442,17 +442,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -468,17 +468,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -494,17 +494,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -520,17 +520,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -546,17 +546,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -572,17 +572,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -598,17 +598,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -624,17 +624,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -650,17 +650,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -676,17 +676,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -702,17 +702,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -728,17 +728,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -754,17 +754,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -780,17 +780,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -806,17 +806,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -832,17 +832,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -858,17 +858,17 @@
 			"routes": {
 				"deep": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"shelf": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				},
 				"none": {
 					"region": "iron",
-					"audio": "res://assets/audio/regions/iron.wav",
+					"audio": "res://assets/audio/regions/iron.ogg",
 					"gain_db": -17.0
 				}
 			},
@@ -884,17 +884,17 @@
 			"routes": {
 				"deep": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -910,17 +910,17 @@
 			"routes": {
 				"deep": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -936,17 +936,17 @@
 			"routes": {
 				"deep": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -962,17 +962,17 @@
 			"routes": {
 				"deep": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -988,17 +988,17 @@
 			"routes": {
 				"deep": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "calder",
-					"audio": "res://assets/audio/regions/calder.wav",
+					"audio": "res://assets/audio/regions/calder.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -1014,17 +1014,17 @@
 			"routes": {
 				"deep": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"shelf": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				},
 				"none": {
 					"region": "glass",
-					"audio": "res://assets/audio/regions/glass.wav",
+					"audio": "res://assets/audio/regions/glass.ogg",
 					"gain_db": -21.0
 				}
 			},
@@ -1040,17 +1040,17 @@
 			"routes": {
 				"deep": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "divergence_deep",
-					"audio": "res://assets/audio/regions/divergence_deep.wav",
+					"audio": "res://assets/audio/regions/divergence_deep.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -1066,17 +1066,17 @@
 			"routes": {
 				"deep": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "divergence_shelf",
-					"audio": "res://assets/audio/regions/divergence_shelf.wav",
+					"audio": "res://assets/audio/regions/divergence_shelf.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -1092,17 +1092,17 @@
 			"routes": {
 				"deep": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				},
 				"shelf": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				},
 				"none": {
 					"region": "confluence",
-					"audio": "res://assets/audio/regions/confluence.wav",
+					"audio": "res://assets/audio/regions/confluence.ogg",
 					"gain_db": -20.0
 				}
 			},
@@ -1118,17 +1118,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -1146,17 +1146,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -1172,17 +1172,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},
@@ -1198,17 +1198,17 @@
 			"routes": {
 				"deep": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"shelf": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				},
 				"none": {
 					"region": "shelf",
-					"audio": "res://assets/audio/regions/shelf.wav",
+					"audio": "res://assets/audio/regions/shelf.ogg",
 					"gain_db": -19.0
 				}
 			},

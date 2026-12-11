@@ -1,3 +1,5 @@
+@AGENTS.md
+
 ## November 20 owner operating directive — connected product delivery
 
 **Before new project work, read [AGENTS.md](AGENTS.md) and [Discovery → Delivery](docs/AGENT_DISCOVERY_TO_DELIVERY_PROTOCOL.md).** Their connected-feature contract covers the real user experience, interface, implementation, model/AI where applicable, and outcome. Prioritize useful integrated product and evidence-grounded use over repetitive component tests; preserve observations and handoffs before context resets. These rules extend rather than discard existing project-specific release, safety and continuity requirements. Apply at the next safe boundary; never interrupt another agent's active worktree.
@@ -14,7 +16,5 @@
 
 **Report completion in product terms:** what is usable, what remains unfinished against Pat's definition, and only meaningful validation. Green tests do not mean product completion.
 
-
-@AGENTS.md
 
 **Old Siren's Song material and archive:** the June 2026 build reports and their comparison against this repo are listed in [ARCHAEOLOGY_LOOKUP.md](ARCHAEOLOGY_LOOKUP.md) (branch `archive/archaeology-siren-20261106`). Do not read the archive for routine work. Archived material is not active until Pat promotes it.

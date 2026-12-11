@@ -358,7 +358,7 @@ func _display_choices() -> void:
 		b.pressed.connect(func(): _set_value("text_scale", scale); _settings_screen(), CONNECT_DEFERRED)
 	_text("FRAME RATE", 17) # WP-116: the cap row had no caption, so it read as part of the text-size row
 	var caps := _choice_row()
-	for cap in [30, 60]:
+	for cap in [30, 60, 120]:
 		var selected_cap: int = cap
 		var cap_button := _choice_button(caps, "CAP %d FPS" % selected_cap, "frame_cap_%d" % selected_cap, values.frame_cap == selected_cap)
 		cap_button.pressed.connect(func(): _set_value("frame_cap", selected_cap); _settings_screen(), CONNECT_DEFERRED)

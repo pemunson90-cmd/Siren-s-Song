@@ -2,6 +2,11 @@ name: Android validation
 
 on:
   workflow_dispatch:
+    inputs:
+      run_native_smoke:
+        description: 'Run the native Android smoke job on main'
+        type: boolean
+        default: false
   push:
     branches: ['gauntlet/production']
     paths: ['.github/native-milestone.txt']
@@ -74,7 +79,7 @@ jobs:
           retention-days: 14
 
   native-smoke:
-    if: ${{ github.ref == 'refs/heads/gauntlet/production' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ (github.ref == 'refs/heads/gauntlet/production' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) || (github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.run_native_smoke) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:
@@ -139,7 +144,7 @@ jobs:
           if grep -E 'SCRIPT ERROR:|ERROR:' "$ARTIFACT_DIR/import.log"; then exit 1; fi
           scripts/toolchain/test.sh
       - name: Build signed debug APK
-        run: scripts/toolchain/build.sh android 2>&1 | tee "$ARTIFACT_DIR/build.log"
+        run: scripts/toolchain/build.sh android-emulator 2>&1 | tee "$ARTIFACT_DIR/build.log"
       - name: Enable hosted-runner KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -238,7 +243,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: sirens-song-debug-apk
+          name: sirens-song-emulator-debug-apk
           path: |
             artifacts/*.apk
             artifacts/*.apk.sha256
