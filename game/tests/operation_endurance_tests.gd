@@ -16,7 +16,8 @@ func _initialize():
  check(s.snapshot()==before,"tactical pause freezes oxygen and battery")
  step(s,10)
  check(120-s.oxygen>3,"oxygen use is meaningful on actual operation timescale")
- check(100-s.units[1].battery>1.5,"idle electronics still consume a bounded battery reserve")
+ var idle_drain:float=100-s.units[1].battery
+ check(idle_drain>0.9 and idle_drain<1.4,"idle electronics consume the expected reserve with the expanded Shelf battery")
  var fitted=Sim.new();fitted.start(0,"endurance",{"fitted":{"quietus":"","drone_a":"drone_deep_cells","drone_b":""}});PlayerDive.launch_drones(fitted);step(fitted,10)
  check(is_equal_approx(100-s.units[1].battery,2*(100-fitted.units[1].battery)),"deep cells double the equipped drone's actual energy reserve")
  check(is_equal_approx(fitted.units[2].battery,s.units[2].battery),"one hardware item does not improve the other drone")
@@ -31,5 +32,5 @@ func _initialize():
  var world={"id":1,"launch_equipment":{"quietus":"","drone_a":"","drone_b":""},"endurance":Endurance.profile(1)}
  var idle_cost=Endurance.battery_drain(world,1,0,1)
  check(Endurance.battery_drain(world,1,40,1)>idle_cost,"counterthrust effort costs energy even at zero ground speed")
- check(world.endurance.oxygen_seconds>229 and Endurance.profile(12).oxygen_seconds>world.endurance.oxygen_seconds,"observed slow Split and longer concealed route have practical fallback time")
+ check(world.endurance.oxygen_seconds==450.0 and Endurance.profile(12).oxygen_seconds==420.0,"Split has the expanded allowance without changing the concealed campaign route")
  print("OPERATION ENDURANCE CHECKS ",checks," FAILURES ",failures);quit(1 if failures else 0)

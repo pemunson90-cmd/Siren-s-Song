@@ -19,12 +19,12 @@ const DEFAULT_HUNT_CAP=1.
 const DEFAULT_ENDURANCE={"oxygen_seconds":300.0,"drone_seconds":240.0}
 const TUTORIAL="tutorial"
 const ROWS={
- 0:{"region":"shelf","position":Vector2(0,0),"arc":"tutorial","oxygen_seconds":180.0,"drone_seconds":180.0},
- 1:{"region":"shelf","position":Vector2(0,1),"arc":"tutorial","oxygen_seconds":300.0,"drone_seconds":240.0},
- 2:{"region":"shelf","position":Vector2(0,2),"arc":"tutorial","oxygen_seconds":180.0,"drone_seconds":150.0},
- 3:{"region":"shelf","position":Vector2(0,3),"arc":"tutorial","oxygen_seconds":180.0,"drone_seconds":180.0},
- 4:{"region":"shelf","position":Vector2(0,4),"arc":"tutorial","oxygen_seconds":240.0,"drone_seconds":180.0},
- 5:{"region":"shelf","position":Vector2(0,5),"arc":"tutorial","oxygen_seconds":300.0,"drone_seconds":240.0},
+ 0:{"region":"shelf","position":Vector2(0,0),"arc":"tutorial","oxygen_seconds":300.0,"drone_seconds":300.0},
+ 1:{"region":"shelf","position":Vector2(0,1),"arc":"tutorial","oxygen_seconds":450.0,"drone_seconds":360.0},
+ 2:{"region":"shelf","position":Vector2(0,2),"arc":"tutorial","oxygen_seconds":290.0,"drone_seconds":240.0},
+ 3:{"region":"shelf","position":Vector2(0,3),"arc":"tutorial","oxygen_seconds":300.0,"drone_seconds":300.0},
+ 4:{"region":"shelf","position":Vector2(0,4),"arc":"tutorial","oxygen_seconds":400.0,"drone_seconds":300.0},
+ 5:{"region":"shelf","position":Vector2(0,5),"arc":"tutorial","oxygen_seconds":510.0,"drone_seconds":410.0},
  6:{"region":"divergence_deep","route_regions":{"shelf":"divergence_shelf"},"position":Vector2(1,5),"after":"tutorial","oxygen_seconds":90.0,"drone_seconds":240.0},
  7:{"region":"divergence_deep","position":Vector2(2,4),"oxygen_seconds":120.0,"drone_seconds":240.0},  # Pat, 10 Dec 2026, 9:50 PM ET: "Make it 120" (was 88)
  8:{"region":"divergence_shelf","position":Vector2(2,6),"oxygen_seconds":300.0,"drone_seconds":240.0},

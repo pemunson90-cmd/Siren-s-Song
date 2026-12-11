@@ -60,9 +60,12 @@ func run():
   var extraction=g.sim.mission.extraction;var label_origin=extraction+Vector2(-120,-66)
   check(g.ocean.world_label_position(label_origin,"EXTRACTION",18).is_finite(),"crowded recovery keeps its world label with safe relocated placement")
   await capture(name+"-water")
-  g._focus_craft();await settle()
+  # This fixture is for the command surface, not the first-dive note.
+  # A hull could also be at a viewport edge after Fold-sized shelf scaling;
+  # use the actual exposed craft target, not a raw world coordinate.
+  h.hints.dismiss();g._focus_craft();await settle()
   var before=g.sim.snapshot();var ship=g.ocean.global_position+g.ocean.screen_position(g.sim.units[0].pos)
-  await tap(ship)
+  await tap(h.fleet.buttons[0].get_global_rect().get_center())
   check(g.advanced_orders and g.sim.snapshot()==before,"tap craft opens contextual projection without route or spend")
   if not g.advanced_orders:g.queue_free();await settle();continue
   check(h.page=="craft" and h.ring_buttons.size()==9 and h.ring_buttons[3]==h.extra.deploy and h.ring_buttons[4]==g.order_buttons.program,"craft menu presents nine labelled choices while a drone is aboard: DEPLOY, then PLAN ROUTE one tap from the root (WP-35, WP-52, WP-130)")
@@ -138,7 +141,9 @@ func run():
   for edge_page in ["craft","object"]:
    h.open(edge_page,{"kind":"craft" if edge_page=="craft" else "objective","unit":g.sim.selected,"index":0,"name":"SITE","pos":g.ocean.map_position(Vector2.ZERO)});await settle()
    var radius=h.ring_radius+h.touch_height*.6;var annulus=Rect2(h.global_position+h.center-Vector2.ONE*radius,Vector2.ONE*radius*2)
-   check(h.ring_buttons.all(func(b):return not b.get_global_rect().intersects(g.pause_button.get_global_rect())) and not annulus.intersects(g.pause_button.get_global_rect()),"top-edge craft/object projection keeps labels and full annulus clear of PAUSE")
+   var pause:Rect2=g.pause_button.get_global_rect()
+   var clear:bool=not h.order_dock.get_global_rect().intersects(pause) if h.order_dock.visible else not annulus.intersects(pause) and h.ring_buttons.all(func(b):return not b.get_global_rect().intersects(pause))
+   check(clear,"top-edge craft/object surface keeps its visible panel or annulus clear of PAUSE")
   # WP-36: a long single line wraps to the chord at its own height instead of being cut at the disc edge.
   h.open("object",{"kind":"objective","unit":g.sim.selected,"index":0,"name":"UNKNOWN SIGNAL SOURCE AREA BEYOND THE SOUTHERN SHELF","pos":g.ocean.map_position(h.size*.5)});await settle()
   check(not h.caption_rects.is_empty() and h.caption_rects.all(func(r):return disc_holds(h,r)),"a long site name stays inside the wheel centre disc")
@@ -147,8 +152,11 @@ func run():
   var margin=h.edge_margin(h.touch_height)
   for spot in [Vector2(0,.5),Vector2(1,.5),Vector2(.5,0),Vector2(.5,1),Vector2(0,0),Vector2(1,1)]:
    h.open("craft",{"kind":"craft","unit":g.sim.selected,"pos":g.ocean.map_position(h.size*spot)});await settle()
+   # A crowded legacy surface may use its scrollable dock instead of the
+   # wheel. In that case its frame, not every offscreen scrolled row, is visible.
    var safe=Rect2(Vector2.ZERO,h.size).grow(-margin+.5)
-   check(h.ring_buttons.all(func(b):return safe.encloses(b.get_rect())),"outer labels keep the edge margin with the craft at "+str(spot)+" "+name)
+   var fits:bool=safe.encloses(h.order_dock.get_rect()) if h.order_dock.visible else h.ring_buttons.all(func(b):return safe.encloses(b.get_rect()))
+   check(fits,"outer labels keep the edge margin with the craft at "+str(spot)+" "+name)
   # WP-108: a greyed PING SONAR states its reason in the wheel centre before any tap, and the reason is not shown twice after one.
   g.sim.ping_time=2.0;g._refresh();h.open("acoustics");g._refresh();await settle()
   check(h.caption_texts.any(func(t):return "Sonar recharging" in str(t)),"greyed PING SONAR shows its reason in the wheel centre without a tap")
@@ -171,6 +179,22 @@ func fixed_dock(g,h):
  check(absf(bounds.size.x-g.size.x)<.1 and absf(bounds.end.y-row.position.y)<.1,"chart spans the full width between fixed rails")
  var world:=Rect2(g.ocean.world_offset,g.ocean.world_size()*g.ocean.world_scale)
  check(world.grow(.1).encloses(bounds),"tactical chart covers the Fold play area")
+ var optics=g.ocean.optical_feed
+ var folded=optics.compact;var shown=optics.visible
+ optics.visible=true;optics.compact=true;g.ocean._sync_camera()
+ check(is_zero_approx(g.ocean.chart_camera.follow_reserve),"folded optics reserve no map width")
+ optics.compact=false;g.ocean._sync_camera()
+ check(g.ocean.chart_camera.follow_reserve>0.,"open viewfinder reserves only its active width")
+ optics.visible=shown;optics.compact=folded;g.ocean._sync_camera()
+ var pivot:Vector2=bounds.get_center()
+ var point:Vector2=g.ocean.chart_camera.to_world(pivot)
+ g.ocean.zoom_at(1.25,pivot)
+ check(g.ocean.chart_camera.mode=="free" and g.ocean.chart_camera.to_world(pivot).distance_to(point)<.1,"pinch zoom keeps the chart point under the gesture anchor")
+ g.ocean.pan_chart(Vector2(-40,10))
+ g.ocean._sync_camera()
+ check(g.ocean.chart_camera.mode=="free" and Rect2(g.ocean.world_offset,g.ocean.world_size()*g.ocean.world_scale).grow(.1).encloses(bounds),"free pan remains bounded with no letterbox")
+ g.ocean.focus_craft();g._refresh();await settle()
+
  var state=g.sim.snapshot()
  await click(row.get_node("dock_tools"))
  check(g.advanced_orders and h.page=="tools" and h.order_dock.visible and h.caption_rects.is_empty(),"tools open as a fixed drawer without a radial")

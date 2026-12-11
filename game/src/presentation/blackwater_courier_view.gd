@@ -11,9 +11,10 @@ static func draw(view,sim=null)->void:
  # Recovered route instructions are authored knowledge, never a live tracker.
  if sim.mission.objectives[0].captured and not sim.mission.objectives[1].captured:
   var tint=Color(0.73,0.64,0.40,0.30)
-  for i in range(1,Courier.POINTS.size()):view._dash(Courier.POINTS[i-1],Courier.POINTS[i],tint,1.0/view.world_scale)
-  view._label(Vector2(440,826),"ANNOUNCED ARCHIVE CORRIDOR",Color(0.73,0.64,0.40,0.75),14)
-  view.draw_arc(Courier.POINTS[-1],12,0,TAU,16,tint,1.2/view.world_scale)
+  var route=Courier.points(sim.mission)
+  for i in range(1,route.size()):view._dash(route[i-1],route[i],tint,1.0/view.world_scale)
+  view._label(Courier.ShelfMap.world_point(sim.mission,Vector2(440,826)),"ANNOUNCED ARCHIVE CORRIDOR",Color(0.73,0.64,0.40,0.75),14)
+  view.draw_arc(route[-1],12,0,TAU,16,tint,1.2/view.world_scale)
  var report=sim.courier_feedback()
  if report.is_empty():return
  var points=PackedVector2Array()

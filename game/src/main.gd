@@ -773,7 +773,7 @@ func _report_targets() -> void:
 				ReleaseControls.debug_print(["SS_TARGET role_decoy center=",roundi(mapped.x),",",roundi(mapped.y)," viewport=",roundi(get_viewport_rect().size.x),",",roundi(get_viewport_rect().size.y)])
 		if mission_index==4:
 			for action in {"role_observer":Vector2(640,850),"role_home":Vector2(140,800)}:
-				var world:Vector2={"role_observer":Vector2(640,850),"role_home":Vector2(140,800)}[action]
+				var world:Vector2=preload("res://src/campaign/shelf_map.gd").world_point(sim.mission,{"role_observer":Vector2(640,850),"role_home":Vector2(140,800)}[action])
 				var mapped=ocean.global_position+ocean.world_offset+world*ocean.world_scale
 				ReleaseControls.debug_print(["SS_TARGET ",action," center=",roundi(mapped.x),",",roundi(mapped.y)," viewport=",roundi(get_viewport_rect().size.x),",",roundi(get_viewport_rect().size.y)])
 
