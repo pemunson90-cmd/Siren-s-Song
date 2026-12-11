@@ -1,5 +1,6 @@
 extends RefCounted
 const Names=preload("res://src/names.gd")
+const BalanceToggles=preload("res://src/simulation/balance_toggles.gd") # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7)
 const ROLES=[Names.ROLE_INTERCEPTOR,Names.ROLE_WARDEN]
 const WINDUP_CUE_RADIUS=650. # Covers the full500m clear-water engagement.
 static func initial()->Dictionary:return {"phase":"idle","remaining":0.,"cooldown":0.,"aim":Vector2.ZERO,"band":1,"patches":[],"hit":[]}
@@ -11,7 +12,7 @@ static func evidence(sim,e:Dictionary)->Dictionary:
  var load=sim.Choir.body(sim)
  if not load.is_empty():candidates.append(load)
  for u in candidates:
-  if not u.get("alive",false) or e.pos.distance_to(u.pos)>=(180. if u.silent else 290.):continue
+  if not u.get("alive",false) or e.pos.distance_to(u.pos)>=BalanceToggles.sight(u,sim.propulsion_speed(u)):continue # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): sight may follow real speed
   # Sight earns a point in a shared clear volume, including an incoming band.
   for band in sim.Depth.occupied(e):
    if band in sim.Depth.occupied(u) and sim.Depth.clear(sim,e.pos,u.pos,band):return {"pos":u.pos,"band":band,"vel":u.vel}

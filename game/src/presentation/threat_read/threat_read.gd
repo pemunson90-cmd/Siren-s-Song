@@ -141,7 +141,8 @@ static func counter_moves(sim,craft:int,siren_pos:Vector2,siren_id:int=-1)->Stri
 # The lock card's buttons (lock_warning.gd) and the line above both read this, so they never disagree.
 static func move_list(sim,craft:int,siren_pos:Vector2,siren_id:int=-1)->Array:
 	var u=sim.units[craft];var moves:Array=[]
-	if not u.get("silent",false):moves.append({"order":"silent","label":HudWords.TEXT.silent_off if craft==0 else HudWords.TEXT.profile_low})
+	# Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): the "no GO SILENT on the lock card" toggle drops this move for Quietus.
+	if not u.get("silent",false) and not (craft==0 and preload("res://src/simulation/balance_toggles.gd").no_lock_silent()):moves.append({"order":"silent","label":HudWords.TEXT.silent_off if craft==0 else HudWords.TEXT.profile_low})
 	var decoys:int=_charges(sim,craft,"decoy")
 	# WP-137 (Pat, 15 Nov 2026): offered only when a drop point in reach would draw the locking Siren off (siren_id from the row).
 	if decoys>0 and (siren_id<0 or sim.decoy_lock_point(craft,siren_id)!=Vector2.INF):moves.append({"order":"decoy","label":Table.TEXT.move_count%[_tool_word("decoy"),decoys]})

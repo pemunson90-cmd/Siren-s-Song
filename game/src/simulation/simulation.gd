@@ -1,5 +1,6 @@
 extends RefCounted
 const Names=preload("res://src/names.gd")
+const BalanceToggles=preload("res://src/simulation/balance_toggles.gd") # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): balance test toggles, default off
 const TrialRules=preload("res://src/trial_rules.gd")
 const HudWords=preload("res://src/presentation/hud_words.gd") # WP-161
 # Read-only D1 presentation seam. Existing acquisition decides when to publish.
@@ -972,7 +973,7 @@ func _tick(dt: float) -> void:
 			holding=false
 			for j in [1,2]:
 				if units[j].alive and not units[j].route.is_empty(): holding=true
-		_move(u,dt,(42.0 if u.silent else 78.0) if i==0 else 96.0,holding,true,true)
+		_move(u,dt,(BalanceToggles.silent_speed() if u.silent else 78.0) if i==0 else 96.0,holding,true,true) # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): slower silent running toggle
 		if i>0:
 			u.battery=maxf(0,u.battery-Endurance.battery_drain(mission,i,propulsion_speed(u),dt))
 			if u.battery<=0: u.alive=false; events.append({"type":"loss","pos":u.pos}); message=("%s battery exhausted · Quietus can SAMPLE either relay." if mission.get("blackwater_revision",0)==1 else "%s battery exhausted. Quietus camera remains available.")%u.name
@@ -1287,7 +1288,7 @@ func contact_visible(enemy:Dictionary)->bool:
 	var target=int(enemy.get("target",-1))
 	if enemy.get("lock",0)>0 and enemy.get("stun",0)<=0 and target>=0 and target<units.size():
 		var craft=units[target]
-		return craft.alive and craft.pos.distance_to(enemy.pos)<(180.0 if craft.silent else 290.0)*HuntPressure.sight(mission,enemy,Recon.readiness(enemy)) and Depth.sight(self,craft,enemy)
+		return craft.alive and craft.pos.distance_to(enemy.pos)<BalanceToggles.sight(craft,propulsion_speed(craft))*HuntPressure.sight(mission,enemy,Recon.readiness(enemy)) and Depth.sight(self,craft,enemy) # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): sight may follow real speed
 	return false
 func visible(p: Vector2,band:int=1) -> bool:
 	if WorldRegion.survey_visible(self,p): return true
@@ -1359,7 +1360,7 @@ func _threats(dt: float) -> bool:
 			var u=units[i]
 			if not u.alive: continue
 			var dist=s.pos.distance_to(u.pos)
-			var radius=(180.0 if u.silent else 290.0)*HuntPressure.sight(mission,s,Recon.readiness(s))
+			var radius=BalanceToggles.sight(u,propulsion_speed(u))*HuntPressure.sight(mission,s,Recon.readiness(s)) # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): sight may follow real speed
 			if dist<radius and drawn<=0.0 and Depth.sight(self,s,u) and not DroneStealth.ignores(self,s,i): detected=i; break
 			if mission.get("acoustic_revision",0)!=1 and propulsion_speed(u)>50 and dist<430*Recon.readiness(s)*Sweeper.ear(s)*Depth.transmission(s,u)*DroneStealth.noise(self,i) and Depth.clear(self,s.pos,u.pos,s.band):
 				s.goal=u.pos; heard=true; craft_heard=true; distraction=i>0; s.mode="INVESTIGATE"; s.suspicion=maxf(s.suspicion,0.3)

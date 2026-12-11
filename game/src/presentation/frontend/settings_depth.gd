@@ -3,8 +3,15 @@ extends RefCounted
 # Seams: SettingsStore.sanitize (new keys), FrontendSettings.apply/vibrate, Frontend._settings_screen,
 # Soundscape.play (bus category), CueObserver._emit (haptic coverage), MapGesture and ToolHelp (presets).
 # AI-DESIGNED numbers below are tunable; the owner ratifies them.
-const PAGES := ["audio", "display", "controls"]
-const PAGE_LABELS := {"audio": "AUDIO", "display": "DISPLAY", "controls": "CONTROLS"}
+const PAGES := ["audio", "display", "controls", "balance"] # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): BALANCE TESTS page
+const PAGE_LABELS := {"audio": "AUDIO", "display": "DISPLAY", "controls": "CONTROLS", "balance": "BALANCE TESTS"}
+# Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): balance test toggles, each [settings key, label, one-line hint]. All off is today's game.
+const BALANCE_NOTE := "Trial changes to silent running. All off is the normal game."
+const BALANCE_TOGGLES := [
+	["test_sight_by_speed", "SIREN SIGHT FOLLOWS REAL SPEED", "Seen from 180 m when slow up to 290 m at cruise, not by the silent button."],
+	["test_slow_silent", "SLOWER SILENT RUNNING", "Silent running moves at 32 m/s instead of 42 m/s."],
+	["test_no_lock_silent", "NO GO SILENT ON THE LOCK CARD", "The lock card stops offering GO SILENT as a way out."],
+]
 # Mixer rows: key, label, slider id suffix. "music" keeps its key (ambience and tension bed) so old files load.
 const MIXER := [["master", "MASTER VOLUME"], ["music", "AMBIENCE VOLUME"], ["alerts", "ALERTS AND THREAT CUES VOLUME"],
 	["effects", "EFFECTS AND EQUIPMENT VOLUME"], ["messages", "MESSAGES AND VOICE VOLUME"]]

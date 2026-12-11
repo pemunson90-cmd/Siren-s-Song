@@ -118,6 +118,7 @@ func _drone_moment() -> bool:
 func _moment_open(id: String) -> bool:
 	var sim = host.sim
 	match id:
+		"ping": return sim.ping_time <= 0.0 and sim.elapsed < Text.PAUSE_MOMENT  # Pat, 10 Dec 2026 ("Yes to all", side by side item 3)
 		"move": return not sim.units.any(func(u): return not u.route.is_empty())
 		"pause": return sim.elapsed < Text.PAUSE_MOMENT
 		"drone": return _drone_moment()
@@ -156,9 +157,13 @@ func _wanted(warning: bool = false) -> String:
 	for id in pending_first_use:
 		if not seen(id) and Text.applies(id, op): return id
 	if op > Text.MAX_OPERATION: return ""
+	# Pat, 10 Dec 2026 ("Yes to all", side by side item 3): op 01 teaches PING SONAR before anything else.
+	if not seen("ping") and Text.applies("ping", op) and _moment_open("ping"): return "ping"
 	if not seen("noise") and Text.applies("noise", op) and _moment_open("noise"): return "noise"
 	var any_route: bool = sim.units.any(func(u): return not u.route.is_empty())
-	if not seen("move") and Text.applies("move", op) and sim.elapsed < 1.0 and not any_route: return "move"
+	# Pat, 10 Dec 2026 ("Yes to all", side by side item 3): after the ping card the route card keeps its moment through the opening seconds.
+	var opening: bool = sim.elapsed < 1.0 or (seen("ping") and sim.elapsed < Text.PAUSE_MOMENT)
+	if not seen("move") and Text.applies("move", op) and opening and not any_route: return "move"
 	if not seen("pause") and Text.applies("pause", op) and not sim.paused and sim.elapsed > 0.5 and _moment_open("pause"): return "pause"
 	if not seen("drone") and Text.applies("drone", op) and seen("move") and seen("pause") and sim.elapsed > 4.0 and _drone_moment() and not sim.paused: return "drone"
 	return PricedHints.wanted(sim, op, seen)
@@ -193,6 +198,7 @@ func refresh(bounds: Vector2, h: float, font: int, top: float, avoid: Array = []
 	touch = h
 	# A step the player has already taken, or a moment that has passed, retires its own prompt.
 	if current == "move" and sim.units.any(func(u): return not u.route.is_empty()): dismiss()
+	if current == "ping" and sim.ping_time > 0.0: dismiss()  # Pat, 10 Dec 2026 ("Yes to all", side by side item 3): a ping sent retires its card
 	if current == "drone" and not _drone_moment(): dismiss()
 	if current.begins_with("priced_") and PricedHints.stale(sim, current): dismiss()
 	var warning: bool = host.ocean.warning_showing()

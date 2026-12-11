@@ -7,7 +7,7 @@ const TEXT = {
  "decoy":"DECOY: This craft carries charges; place a noise source to draw Sirens away, even one that is locking.",
  "emp":"EMP: This craft carries charges; a pulse briefly interrupts every Siren in range. No target needed.",
  "recon":"SURVEY: This craft carries charges; inspect its local area.",
- "sonar_emit":"PING SONAR: spend reserve on a sonar ping that Sirens can hear.",
+ "sonar_emit":"PING SONAR: a sonar ping that Sirens can hear. Quietus pings for free; a drone's ping spends its battery.",  # Pat, 10 Dec 2026 ("Yes to all", side by side item 8b)
  "sonar_sector":"SECTOR: choose all-around or forward sonar coverage.",
  "sonar_power":"POWER: choose low or high sonar pulse power.",
  "sonar_history":"PAST PINGS: read the sonar signals this craft has received.",

@@ -12,6 +12,7 @@ extends RefCounted
 const Words=preload("res://src/presentation/hud_words.gd")
 const Pricing=preload("res://src/simulation/photo_pricing/photo_pricing_table.gd")
 const HuntPressure=preload("res://src/simulation/hunt_pressure/hunt_pressure.gd")
+const BalanceToggles=preload("res://src/simulation/balance_toggles.gd") # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7)
 # Seconds from the tap until the move takes effect, by order. A move not listed never ends a lock.
 const DELAY={"silent": 0.0, "emp": 0.0, "decoy": 0.0}
 # The moves worth offering against a lock that is running: a move not in DELAY cannot end it, so the card does not list it.
@@ -28,5 +29,9 @@ static func read(sim,row:Dictionary,move:Dictionary)->Dictionary:
 		if sim.units[int(row.craft)].pos.distance_to(row.siren_pos)<near:
 			return {"line":Words.TEXT.move_close%roundi(near),"in_time":false}
 	var delay:float=float(DELAY[order])
+	# Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): with sight following real speed, silent only shrinks sight as the hull slows
+	# from its present speed to silent speed (simulation.gd brakes at 42 m/s per second, AllStop.decel).
+	if order=="silent" and BalanceToggles.on(BalanceToggles.SIGHT_BY_SPEED) and int(row.craft)==0:
+		delay=maxf(0.0,sim.propulsion_speed(sim.units[0])-BalanceToggles.SILENT_SPEED)/42.0
 	if delay>=float(row.remaining):return {"line":Words.TEXT.move_after%delay,"in_time":false}
 	return {"line":Words.TEXT.move_now if delay<=0.0 else Words.TEXT.move_after%delay,"in_time":true}

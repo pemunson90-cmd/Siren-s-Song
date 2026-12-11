@@ -174,7 +174,7 @@ static func _compute(sim,uid:int,o:Dictionary,cfg:Dictionary)->Dictionary:
 	lines.append({"text":heard,"warn":true})
 	return out
 static func _sight(sim,u)->float:
-	return Table.SIREN_SIGHT_SILENT if u.silent else Table.SIREN_SIGHT
+	return preload("res://src/simulation/balance_toggles.gd").sight(u,sim.propulsion_speed(u)) # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): sight may follow real speed
 # Known Sirens only: contacts the player holds. A contact is a stale fix, never live truth.
 static func _heard(sim,u,ring:float)->String:
 	var text:String=Table.TEXT.heard%roundi(ring)

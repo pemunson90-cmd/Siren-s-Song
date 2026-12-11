@@ -97,6 +97,7 @@ const TEXT={
 	"queued_taps": "%s · next taps add points · TAPS on the ROUTE page switches back",
 	"ping": "PING SONAR\nuses %s reserve",
 	"ping_free": "PING SONAR\nuses no reserve",
+	"ping_battery": "PING SONAR\nuses %s%% battery",	# Pat, 10 Dec 2026 ("Yes to all", side by side item 8b): a drone's ping spends its battery, not reserve
 	"ping_caption": "Sirens hear every ping",
 	"ping_arc": "PING ARC\n%s",	# two lines: one long line ran past the wheel's rim
 	"ping_power": "PING POWER\n%s",
@@ -274,7 +275,7 @@ static func sights()->Dictionary:
 # Quietus silent and cruise speed for the fitted hull and drive, as the simulation computes them.
 static func speeds(sim)->Dictionary:
 	var fitted:Dictionary=sim.mission.get("launch_equipment",{})
-	return {"silent": CraftUpgrades.frame_speed(fitted,0,RuleTable.CRAFT_SPEED.silent), "cruise": CraftUpgrades.cruise_speed(fitted)}
+	return {"silent": CraftUpgrades.frame_speed(fitted,0,preload("res://src/simulation/balance_toggles.gd").silent_speed()), "cruise": CraftUpgrades.cruise_speed(fitted)} # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): slower silent running toggle
 
 # The pause plate (WP-94): what a tap does first, then the state, then the oxygen reading when it fits.
 # paused: the player or an automatic pause stopped the dive (it stays stopped until resumed). held: an open menu
@@ -350,7 +351,9 @@ static func choose_prompt(choices:Array)->String:
 	return TEXT.choose_craft if not choices.is_empty() and choices.all(func(c):return c.get("kind","")=="craft") else TEXT.choose_any
 
 # Sonar page segments.
-static func ping_label(cost:float)->String:
+# Pat, 10 Dec 2026 ("Yes to all", side by side item 8b): drone=true words a drone's cost as battery (advanced_sonar.gd pulse_cost).
+static func ping_label(cost:float,drone:bool=false)->String:
+	if cost>0.0 and drone:return TEXT.ping_battery%String.num(snappedf(cost,0.01))
 	return TEXT.ping%String.num(snappedf(cost,0.01)) if cost>0.0 else TEXT.ping_free
 static func arc_label(sector:String)->String:
 	return TEXT.ping_arc%(TEXT.arc_all if sector=="all" else TEXT.arc_forward)

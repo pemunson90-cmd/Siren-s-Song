@@ -25,6 +25,7 @@ const ReleaseControls=preload("res://src/presentation/release_controls.gd")
 const LifeChip=preload("res://src/presentation/life_support_chip.gd")
 const AirChip=preload("res://src/presentation/air_chip.gd")  # WP-149
 const MenuChip=preload("res://src/presentation/menu_chip.gd")  # WP-158
+const QuickOrders=preload("res://src/presentation/quick_orders.gd")  # Pat, 10 Dec 2026 ("Yes to all", side by side items 1 and 4)
 const VoiceFeed=preload("res://src/presentation/archive/voice_feed.gd")
 const UiStyle=preload("res://src/presentation/ui_style.gd")
 const Palette=preload("res://src/presentation/accessibility/palette.gd")
@@ -208,6 +209,7 @@ func setup(owner):
  recovery_box=VBoxContainer.new();recovery_box.add_theme_constant_override("separation",8);body.add_child(recovery_box);recovery_box.hide()
  AirChip.make(self)  # WP-149: always-on time left on air, in the header lane
  MenuChip.make(self)  # WP-158: while paused, a MENU plate beside the air chip
+ QuickOrders.make(self)  # Pat, 10 Dec 2026 ("Yes to all", side by side items 1 and 4): PING SONAR, GO SILENT and PHOTO above the strip
  alarm=host._label(self,"",18);alarm.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;alarm.mouse_filter=Control.MOUSE_FILTER_IGNORE
  var alert_style=StyleBoxFlat.new();alert_style.bg_color=Color(.12,.025,.015,.94);alert_style.border_color=Color("b26b52");alert_style.set_border_width_all(1);alert_style.content_margin_left=10;alert_style.content_margin_right=10;alarm.add_theme_stylebox_override("normal",alert_style)
  warning_style=alert_style
@@ -655,6 +657,12 @@ func _tidy_strip()->void:
   while kept.size()>(2 if has_standing else 1) and font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,wide,font_size).y>line_h*UiStyle.STRIP_MAX_LINES_LARGE+1.:
    kept.remove_at(kept.size()-(2 if has_standing else 1));text="\n".join(kept)
  if text!=intent.text:intent.text=text
+# Pat, 10 Dec 2026 ("Yes to all", side by side item 4): the lowest a floating card may reach: the strip's top, or the quick row's top.
+func card_floor()->float:
+ var floor_y:float=intent.position.y if intent.visible else size.y
+ var row:=QuickOrders.rect(self)
+ if row.has_area():floor_y=minf(floor_y,row.position.y)
+ return floor_y
 func _schedule_intent_fit():
  if intent_fit_pending:return
  intent_fit_pending=true;call_deferred("_resolved_intent_fit")
@@ -786,7 +794,7 @@ func refresh():
  extra.depth_down.text="↓ "+sim.Depth.NAMES[mini(2,u.band+1)];extra.depth_down.disabled=u.band==2 or not transition.is_empty()
  extra.sonar_sector.text=Words.arc_label(sim.sonar.sector)
  extra.sonar_power.text=Words.power_label(sim.sonar.power)
- extra.sonar_emit.text=Words.ping_label(sim.Sonar.pulse_cost(sim,sim.selected));extra.sonar_emit.disabled=sim.ping_time>0 or not transition.is_empty()
+ extra.sonar_emit.text=Words.ping_label(sim.Sonar.pulse_cost(sim,sim.selected),sim.selected>0);extra.sonar_emit.disabled=sim.ping_time>0 or not transition.is_empty()  # Pat, 10 Dec 2026 ("Yes to all", side by side item 8b): a drone's cost reads as battery
  # WP-52: a greyed ping says why in the centre when tapped (the reason is read by truthful_commands.gd).
  subject=Concealed.refresh_subject(sim,Recipient.refresh_subject(sim,Rendezvous.refresh_subject(sim,subject)))
  var time_held=sim.paused or host._time_held()
@@ -950,11 +958,13 @@ func refresh():
    if strip_font.get_multiline_string_size(shorter,HORIZONTAL_ALIGNMENT_LEFT,maxf(1.,host.ocean.chart_width()-32)-8.,strip_size).y<=strip_font.get_height(strip_size)*2.+1.:
     intent.text=shorter;break
  _fit_intent()
+ QuickOrders.sync(self)  # Pat, 10 Dec 2026 ("Yes to all", side by side items 1 and 4): the row sits on the fitted strip
  var aid_font=maxi(14,roundi(touch_height*.26*text_scale))
- guard.refresh(Vector2(host.ocean.chart_width(),size.y),touch_height,aid_font,intent.position.y if intent.visible else size.y)
- chart_choice.refresh(Vector2(host.ocean.chart_width(),size.y),touch_height,aid_font,intent.position.y if intent.visible else size.y,not guard.panel.visible and not guard.undo_button.visible)
- contact_card.refresh(Vector2(host.ocean.chart_width(),size.y),touch_height,aid_font,intent.position.y if intent.visible else size.y)
- hints.refresh(size,touch_height,aid_font,threat_floor(),_tip_avoid(),intent.position.y if intent.visible else size.y)  # WP-115: the tip card keeps off the craft, their labels and the Hunt chip
+ # Pat, 10 Dec 2026 ("Yes to all", side by side item 4): the cards below take card_floor(), the strip's top or the quick row's top
+ guard.refresh(Vector2(host.ocean.chart_width(),size.y),touch_height,aid_font,card_floor())
+ chart_choice.refresh(Vector2(host.ocean.chart_width(),size.y),touch_height,aid_font,card_floor(),not guard.panel.visible and not guard.undo_button.visible)
+ contact_card.refresh(Vector2(host.ocean.chart_width(),size.y),touch_height,aid_font,card_floor())
+ hints.refresh(size,touch_height,aid_font,threat_floor(),_tip_avoid(),card_floor())  # WP-115: the tip card keeps off the craft, their labels and the Hunt chip
  # A first-notice tutorial must not cover the very warning it explains.
  if hints.panel.visible and (not Rect2(Vector2.ZERO,size).encloses(hints.panel.get_rect()) or threat_rects().any(func(r):return r.intersects(hints.panel.get_rect())) or (order_dock.visible and hints.panel.get_rect().intersects(order_dock.get_rect()))):hints.panel.hide()
  # A tip card never sits over the order dialog or UNDO, where it would take their taps.
@@ -1063,6 +1073,8 @@ func goal_avoid_rects()->Array:
   if is_instance_valid(control) and control.is_visible_in_tree():result.append(Rect2(control.global_position-global_position,control.size))
  var slot:=MenuChip.slot(self)
  if slot.has_area():result.append(slot)
+ var row:=QuickOrders.rect(self)  # Pat, 10 Dec 2026 ("Yes to all", side by side item 4)
+ if row.has_area():result.append(row)
  result.append_array(_depth_chip_rects())
  return result
 # WP-167: the CHART: <depth> chip is itself a thing chart labels keep off (it sat over OWN SHUTTER). Not in _card_rects, which the chip avoids.
@@ -1074,6 +1086,8 @@ func _card_rects()->Array:
  var chip=get_meta(HuntMeter.CHIP) if has_meta(HuntMeter.CHIP) else null
  for aid in [guard.panel,guard.undo_button,hints.panel,chart_choice.panel,contact_card.panel,chip]:
   if is_instance_valid(aid) and aid.is_visible_in_tree():result.append(Rect2(aid.global_position-host.ocean.global_position,aid.size))
+ var row=QuickOrders.node(self)  # Pat, 10 Dec 2026 ("Yes to all", side by side item 4): chart labels keep off the quick row
+ if row!=null and row.is_visible_in_tree():result.append(Rect2(row.global_position-host.ocean.global_position,row.size))
  return result
 # WP-115: what a tip card must not cover: every craft, every craft's label, and the Hunt chip (rects in this control's coordinates).
 func _tip_avoid()->Array:
@@ -1085,6 +1099,8 @@ func _tip_avoid()->Array:
  # WP-145: the viewfinder panel takes touches first (its footer scrolls), so a tip card over it lost its GOT IT taps
  var feed=host.ocean.optical_feed
  if feed!=null and feed.visible:result.append(Rect2(feed.global_position-global_position,feed.size))
+ var row:=QuickOrders.rect(self)  # Pat, 10 Dec 2026 ("Yes to all", side by side item 4): a tip card keeps off the quick row
+ if row.has_area():result.append(row)
  return result
 # WP-115: one rule for "a card or prompt just closed": the chart ignores taps for UiStyle.TAP_AFTER_CLOSE_MS afterwards.
 # A card or prompt is one of the panels below, or the lock card; the time is noted when one that was up is gone.

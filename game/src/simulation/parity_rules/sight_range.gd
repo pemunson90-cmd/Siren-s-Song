@@ -41,7 +41,7 @@ static func rows(sim)->Array:
  var types=known_types(sim)
  if types.is_empty():return result
  var craft=sim.units[clampi(sim.selected,0,sim.units.size()-1)]
- var base=SILENT if craft.get("silent",false) else MOVING
+ var base=preload("res://src/simulation/balance_toggles.gd").sight(craft,sim.propulsion_speed(craft)) # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): sight may follow real speed (off: SILENT or MOVING by the button)
  var scale=float(Hunt.view(sim).scale)
  for id in sim.contacts:
   if not id is int or id<0 or id>=sim.sirens.size() or not Identity.known(sim,id):continue

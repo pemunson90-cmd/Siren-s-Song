@@ -19,6 +19,8 @@ const GOALS := {
 	5: "GOAL: photograph the crown and wakes, then LISTEN at the lee receiver and return home.\nDANGER: Quietus must collect the six-second listening record. Use the southern rocks for cover."
 }
 const HINTS := {
+	# Pat, 10 Dec 2026 ("Yes to all", side by side item 3): op 01's first tip card is the ping (PING SONAR on the row above the status line).
+	"ping": {"text": "Tap PING SONAR, above the status line, to send one sonar pulse. Its echoes show the rock and any Siren in reach. Sirens hear every ping.", "ops": [0]},
 	"move": {"text": "Tap QUIETUS or a drone, then tap open water to plan a route: that water tap also closes the order wheel. Time starts stopped. Tap ▶ RUN (top left) to let it run, and || PAUSE to stop it again whenever you like.", "ops": [0]},
 	"pause": {"text": "The control in the top left corner (top right when the HUD is mirrored) shows || PAUSE while time runs: tap it to stop time, then plan, inspect and change orders for as long as you like.", "ops": [0]},
 	"drone": {"text": "Send a drone ahead to look. Drones are expendable. Quietus is not.", "ops": [0]},
@@ -30,7 +32,8 @@ const HINTS := {
 	"priced_window": Priced.HINTS.priced_window,
 	"priced_film": Priced.HINTS.priced_film,
 	"first_depth": {"text": "Depth changes hold the craft still and expose it in both bands. A normal crossing takes four seconds; the pressure sleeve shortens it.", "ops": []},
-	"first_emit": {"text": "PING SONAR spends reserve and makes noise. Returns take time; PING ARC and PING POWER set the next ping's coverage and reach.", "ops": []},
+	# Pat, 10 Dec 2026 ("Yes to all", side by side item 8b): Quietus's ping is free (advanced_sonar.gd pulse_cost); a drone's spends battery.
+	"first_emit": {"text": "PING SONAR from Quietus uses no reserve; a drone's ping spends its battery. Every ping makes noise. Returns take time; PING ARC and PING POWER set the next ping's coverage and reach.", "ops": []},
 	"first_research": {"text": "Recovered material and its regional account unlock research. Check RESEARCH or SUPPLIES for the project and its cost before choosing it.", "ops": []},
 	"first_field_tool": {"text": "Field tools spend finite stock. Hold a tool button for its rules; SUPPLIES prepares the next launch, while RESUME keeps this dive's stock.", "ops": []}
 }
@@ -41,7 +44,8 @@ static var SAVED_HINT_IDS=HINTS.keys()+["priced_gone",HUNT_METER_HINT]
 static func goal(index: int) -> String:
 	return GOALS.get(index, "")
 # Operation 01 only, until it is recovered: what the opening briefing leaves out (drones, silent running, what kills you).
-const PRIMER := "Quietus is slow and quiet when SILENT is on, fast and loud when it is off.\nDrones scout ahead for you. Once deployed they stay out.\nWhen a Siren notices you, time pauses: stop, or put rock between you."
+# Pat, 10 Dec 2026 ("Yes to all", side by side item 3): the primer names PING SONAR first.
+const PRIMER := "PING SONAR shows the water around you. Sirens hear every ping.\nQuietus is slow and quiet when SILENT is on, fast and loud when it is off.\nDrones scout ahead for you. Once deployed they stay out.\nWhen a Siren notices you, time pauses: stop, or put rock between you."
 static func primer(index: int, completed: Array) -> String:
 	return PRIMER if index == 0 and not 0 in completed else ""
 static func hint_text(id: String) -> String:
