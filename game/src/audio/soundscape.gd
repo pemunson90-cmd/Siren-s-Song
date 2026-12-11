@@ -86,11 +86,12 @@ const RECORDINGS := {
 }
 static func samples(cue: String) -> PackedFloat32Array:
 	# Compatibility/inspection API. Runtime players share imported resources directly.
-	var wav=stream(cue)
+	var wav=stream(cue) as AudioStreamWAV
+	if wav==null: return PackedFloat32Array()
 	var result=PackedFloat32Array(); result.resize(wav.data.size()/2)
 	for n in result.size(): result[n]=float(wav.data.decode_s16(n*2))/32768.0
 	return result
-static func stream(cue: String) -> AudioStreamWAV:
+static func stream(cue: String) -> AudioStream:
 	return RECORDINGS.get(cue,RECORDINGS.alert)
 func _bus(name: String,send_to: String="Master") -> int:
 	var index=AudioServer.get_bus_index(name)

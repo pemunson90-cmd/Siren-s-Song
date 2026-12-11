@@ -1,1 +1,1 @@
-extends "res://src/persistence/profiles/profile_ui_tests.gd"
+extends "res://tests/unit/profile_ui_tests.gd"

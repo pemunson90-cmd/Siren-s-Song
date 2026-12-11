@@ -53,3 +53,6 @@ scripts/toolchain/signing/private/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Historical Fable material is kept on the pre-remediation archive tag.
+/.fable/

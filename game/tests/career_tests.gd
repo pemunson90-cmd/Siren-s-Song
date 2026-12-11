@@ -1,1 +1,1 @@
-extends "res://src/campaign/career/career_tests.gd"
+extends "res://tests/unit/career_tests.gd"

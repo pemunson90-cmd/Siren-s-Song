@@ -1,4 +1,4 @@
-"""Rebuild the seven original regional beds; Python standard library only.
+"""Rebuild the seven original regional beds; Python and FFmpeg with libvorbis.
 
 Run from any directory. No downloaded/source recordings or runtime synthesis.
 Integer Fourier bins make 12-second loops periodic without boundary transients.
@@ -6,9 +6,11 @@ Broad, slow textures deliberately avoid sonar chirps, warning pulses and impacts
 """
 from pathlib import Path
 import hashlib
+import io
 import math
 import random
 import struct
+import subprocess
 import wave
 
 RATE = 22050
@@ -49,22 +51,30 @@ def build(name, seed, centre, width, air, swell):
     dc = sum(values) / FRAMES
     peak = max(abs(value-dc) for value in values)
     pcm = b"".join(struct.pack("<h", round((value-dc)/peak*.42*32767)) for value in values)
-    path = DEST / f"{name}.wav"
-    with wave.open(str(path), "wb") as output:
+    path = DEST / f"{name}.ogg"
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as output:
         output.setnchannels(1)
         output.setsampwidth(2)
         output.setframerate(RATE)
         output.writeframes(pcm)
-    resource = f"res://assets/audio/regions/{name}.wav"
-    imported = f"res://.godot/imported/{name}.wav-{hashlib.md5(resource.encode()).hexdigest()}.sample"
-    Path(str(path)+".import").write_text(
-        f'[remap]\n\nimporter="wav"\ntype="AudioStreamWAV"\npath="{imported}"\n\n'
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                    "-f", "wav", "-i", "pipe:0", "-c:a", "libvorbis",
+                    "-q:a", "7", str(path)], input=buffer.getvalue(), check=True)
+    resource = f"res://assets/audio/regions/{name}.ogg"
+    imported = f"res://.godot/imported/{name}.ogg-{hashlib.md5(resource.encode()).hexdigest()}.oggvorbisstr"
+    sidecar = Path(str(path)+".import")
+    # Preserve the resource UID on existing beds. Godot assigns it for new beds.
+    uid = ""
+    if sidecar.exists():
+        uid = next((line+"\n" for line in sidecar.read_text(encoding="utf-8").splitlines()
+                    if line.startswith("uid=")), "")
+    sidecar.write_text(
+        f'[remap]\n\nimporter="oggvorbisstr"\ntype="AudioStreamOggVorbis"\n{uid}path="{imported}"\n\n'
         f'[deps]\n\nsource_file="{resource}"\ndest_files=["{imported}"]\n\n'
-        '[params]\n\nforce/8_bit=false\nforce/mono=true\nforce/max_rate=false\n'
-        'force/max_rate_hz=22050\nedit/trim=false\nedit/normalize=false\n'
-        f'edit/loop_mode=2\nedit/loop_begin=0\nedit/loop_end={FRAMES-1}\ncompress/mode=0\n',
+        '[params]\n\nloop=true\nloop_offset=0\nbpm=0\nbeat_count=0\nbar_beats=4\n',
         encoding="utf-8")
-    print(f"{name}: {FRAMES} frames, {len(pcm)} PCM bytes, sha256 {hashlib.sha256(path.read_bytes()).hexdigest()}")
+    print(f"{name}: {FRAMES} frames, {path.stat().st_size} Ogg bytes, sha256 {hashlib.sha256(path.read_bytes()).hexdigest()}")
 
 
 if __name__ == "__main__":

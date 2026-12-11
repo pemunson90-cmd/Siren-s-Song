@@ -1,5 +1,5 @@
 extends SceneTree
-const Transport=preload("res://src/diagnostics/metrics_transport.gd")
+const Transport=preload("res://src/debug/metrics_transport.gd")
 const PlayerDive=preload("res://tests/fixtures/player_dive.gd")
 var checks=0
 var failures=0

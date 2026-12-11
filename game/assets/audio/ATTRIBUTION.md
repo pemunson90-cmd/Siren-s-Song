@@ -73,7 +73,7 @@ endpoints returned HTTP403 during this session. Canonical license URLs above gov
 
 ## Original regional beds (053)
 
-`regions/{shelf,divergence_deep,divergence_shelf,confluence,glass,iron,calder}.wav`
+`regions/{shelf,divergence_deep,divergence_shelf,confluence,glass,iron,calder}.ogg`
 are original offline synthesis by the Siren's Song implementation lane, dedicated
 under CC0 1.0 (see CC0-1.0.txt). No external recordings, samples or model outputs
 were used. Rebuild with `python scripts/generate_region_audio.py` from the repo.
