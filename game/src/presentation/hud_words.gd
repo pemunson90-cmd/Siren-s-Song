@@ -139,6 +139,8 @@ const TEXT={
 	"ramming": "RAMMING SPEED",
 	# WP-131: tip sentences that name a state that does not hold (onboarding_hints.gd): [old, new] pairs.
 	"hint_silent_swaps": [["Slow down or tap GO SILENT", "Slow down (you are already silent)"], ["slow down or GO SILENT.", "slow down (you are already silent)."]],
+	# Pat, 11 Dec 2026, 1:45 PM ET ("Do all 3 here", loose ends item 1): with the Balance Tests toggle that takes GO SILENT off the lock card, a tip stops pointing at it.
+	"hint_no_lock_silent_swaps": [["Slow down or tap GO SILENT", "Slow down"], ["Break line of sight, slow down or GO SILENT.", "Break line of sight or slow down."]],
 	"hint_no_rock_swaps": [[", and keep rock between you and it.", ". No rock is near to hide behind."]],
 	# WP-137: the message when a decoy breaks a lock: "S2 LOCK BROKEN · drawn to the decoy" (several: "S1, S2 LOCK BROKEN ...").
 	"lock_broken": "%s LOCK BROKEN · drawn to the decoy",
