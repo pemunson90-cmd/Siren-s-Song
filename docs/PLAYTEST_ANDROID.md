@@ -1,8 +1,22 @@
 # Siren's Song — Android / Galaxy Z Fold7 playtest
 
-## Get the correct build
+## When a package is built
 
-Start from [current production status](CONTINUATION.md). Open the [production Android workflow runs](https://github.com/pemunson90-cmd/Siren-s-Song/actions/workflows/android-validation.yml?query=branch%3Agauntlet%2Fproduction), selecting the accepted milestone/run named by the current continuation rather than assuming the newest run passed. Download its `sirens-song-debug-apk` artifact, extract `sirens-song-debug.apk` with My Files, and install/launch in landscape.
+Pat ruled on 1 November 2026 that a debug package may be built when it helps
+testing, signed only with the tracked development key (the ruling is verbatim in
+[USER_DIRECTIVES](USER_DIRECTIVES.md)). Earlier text that prohibited APK builds
+is superseded. Pat decides when he plays; a build is never a request to test and
+development never waits on it. Current state is in [STATUS](STATUS.md).
+
+## Select a build
+
+Build a debug package of any branch with
+`gh workflow run android-validation.yml --ref <branch>` (the `debug-apk` job,
+item 147). Record the source SHA and the exact workflow run in STATUS or the
+pull request. Select that run on the
+[Android workflow page](https://github.com/pemunson90-cmd/Siren-s-Song/actions/workflows/android-validation.yml),
+verify its branch and source SHA, and download its `sirens-song-debug-apk`
+artifact. The newest run alone is insufficient.
 
 For an update without losing saves, require the same development signing certificate SHA256: `32bcb2287acd01c1f58c26997c7639f3072c74c6b03ab2a24656dc7cd1c7dc3c`. Compare the artifact's `apk-signature.txt`. If the update fails, record the Android error before uninstalling; uninstall can delete local campaign state. The stable debug signing identity is documented in `scripts/toolchain/signing/README.md`.
 

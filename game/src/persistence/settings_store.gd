@@ -1,0 +1,71 @@
+extends RefCounted
+# Player settings, stored apart from campaign archives so a damaged or replaced
+# campaign never resets accessibility or audio choices, and vice versa.
+const VERSION := 1
+const TEXT_SCALES := [1.0, 1.15, 1.3, 1.5]
+const DEFAULTS := {
+	"version": VERSION, "master": 1.0, "music": 0.5, "effects": 0.8, "text_scale": 1.0, "frame_cap": 60,
+	"high_contrast": false, "reduced_motion": false, "haptics": true, "safe_palette": false, "audio_captions": false,
+	"night_mode": false,
+	"auto_pause_notice": false, "auto_pause_lock": false, "mirrored_hud": false,
+	"auto_pause_loss": false, # THREAT READ: optional pause when a craft is lost; off by default.
+	"quality": "STANDARD", # QUALITY: optional draw-only tier; legacy settings retain all effects.
+	# SETDEPTH: optional keys. Absent or invalid values load as these defaults (today's mix and feel).
+	"alerts": 0.8, "messages": 0.8, "haptic_strength": 2, "drag_preset": 1, "hold_preset": 1,
+}
+var path := "user://settings.json"
+var warning := ""
+static func sanitize(raw: Variant) -> Dictionary:
+	var out := DEFAULTS.duplicate()
+	if not raw is Dictionary: return out
+	out.quality = preload("res://src/presentation/quality/quality_table.gd").normalize(raw.get("quality"))
+	for key in ["master", "music", "effects", "alerts", "messages"]:
+		var v = raw.get(key, out[key])
+		if (v is float or v is int) and is_finite(float(v)): out[key] = clampf(float(v), 0.0, 1.0)
+	# Before split buses, these cues inherited Effects. Seed absent keys from the
+	# sanitized legacy gain once; persisted split values remain independent.
+	for key in ["alerts", "messages"]:
+		if not raw.has(key): out[key] = out.effects
+	var scale = raw.get("text_scale", 1.0)
+	if scale is float or scale is int:
+		var best := 1.0
+		for s in TEXT_SCALES:
+			if absf(s - float(scale)) < absf(best - float(scale)): best = s
+		out.text_scale = best
+	var frame_cap = raw.get("frame_cap", out.frame_cap)
+	if (frame_cap is int or frame_cap is float) and float(frame_cap) in [30.0, 60.0]: out.frame_cap = roundi(float(frame_cap))
+	for key in ["haptic_strength", "drag_preset", "hold_preset"]:
+		var v = raw.get(key, out[key])
+		if (v is int or v is float) and is_finite(float(v)) and float(v) == floorf(float(v)):
+			var lo := 1 if key == "haptic_strength" else 0
+			var hi := 3 if key == "haptic_strength" else 2
+			if int(v) >= lo and int(v) <= hi: out[key] = int(v)
+	for key in ["high_contrast", "reduced_motion", "haptics", "safe_palette", "audio_captions", "night_mode", "auto_pause_notice", "auto_pause_lock", "mirrored_hud", "auto_pause_loss"]:
+		if raw.get(key) is bool: out[key] = raw[key]
+	return out
+func load_settings() -> Dictionary:
+	warning = ""
+	if not FileAccess.file_exists(path): return DEFAULTS.duplicate()
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_length() > 65536:
+		warning = "Settings file could not be read. Defaults are in use."
+		return DEFAULTS.duplicate()
+	var json := JSON.new()
+	var parsed = json.data if json.parse(f.get_as_text()) == OK else null
+	if not parsed is Dictionary:
+		warning = "Settings file was damaged. Defaults are in use; your campaign is unaffected."
+		return DEFAULTS.duplicate()
+	return sanitize(parsed)
+func save_settings(values: Dictionary) -> bool:
+	var clean := sanitize(values)
+	var f := FileAccess.open(path + ".tmp", FileAccess.WRITE)
+	if f == null:
+		warning = "Settings could not be saved. Check device storage."
+		return false
+	f.store_string(JSON.stringify(clean)); f.flush(); f.close()
+	if FileAccess.file_exists(path): DirAccess.remove_absolute(path)
+	if DirAccess.rename_absolute(path + ".tmp", path) != OK:
+		warning = "Settings could not be committed."
+		return false
+	warning = ""
+	return true

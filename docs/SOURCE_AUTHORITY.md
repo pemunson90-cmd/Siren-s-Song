@@ -1,3 +1,5 @@
+> Governing rules: [AGENTS.md](../AGENTS.md). Pat's rulings: [USER_DIRECTIVES.md](USER_DIRECTIVES.md). Current status: [STATUS.md](STATUS.md).
+
 # Source authority and provenance
 
 > **Current living intended spec (2026-10-19):** `docs/CURRENT_GAME_SPEC.md` governs current game requirements, interpreted under the user's latest explicit decisions and ratified design bible. `docs/V7_TO_GODOT_PARITY.md` tracks operational historical mechanics, accepted deviations and missing adaptations. The archival [historical functional specification](https://github.com/pemunson90-cmd/Siren-s-Song/blob/archive/gauntlet-evidence-2026-10-19/archive/prototypes/SIRENS_SONG_functional_spec.md) and related original specifications are **deprecated as current specifications**, preserved unchanged as provenance. The playable v7 implementation outranks an older archival assertion that a mechanic was 'unbuilt' when actual code proves it working. Never freeze the living spec into a terminal checklist; each Gauntlet cycle reevaluates player-facing quality against ambitious, continually improving AAA-caliber content/execution, without undertaking publishing administration.
@@ -21,6 +23,10 @@ The **functional status** of historical mechanics is established by the actual e
 A newer proposal does not silently supersede an established decision. When documents disagree, record the discrepancy and seek a decision only if it materially affects the game's identity or production.
 
 **Authority reconciliation (2026-10-19):** The design bible v1's original internal authority ordering, and the visual plan v3's original approval/pending-generation language, are historical descriptions from their authored dates. The explicit current user direction and the living hierarchy above control production. The concept-selection ledger and portable package handoff contain later accepted visual exploration and supersede the plan's pending-generation status; preserve the plan as a comparative art reference. At every completed task agents audit the active handoff against the latest ratifications and automatically repair routine stale current-state wording through reviewed updates rather than asking the user to reconcile documents.
+
+## Operational authority
+
+Development integration is `claude/integration`; `gauntlet/production` is frozen and `main` is the protected accepted baseline and the only promotion target (Pat, 31 October 2026). [STATUS.md](STATUS.md) is the sole operational status file. Live Git refs and PR/check state establish what is actually published or merged. A dated snapshot may lag a live ref without changing design authority. Reconcile substantive differences at existing boundaries; an unexplained newer SHA alone is not a reason to rewrite a handoff. Session ledgers and earlier status blocks are historical evidence.
 
 ## Visual guidance
 

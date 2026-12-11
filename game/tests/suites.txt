@@ -1,0 +1,150 @@
+# suite|summary prefix (empty for core)|local order|CI order[|render]
+# A dash excludes a profile. Keep existing ranks stable; append new suites.
+# Local profile = the everyday set (39 suites, run before any merge of size). Other suites are guards: run when their module changes.
+run_tests||1|1
+runtime_tests|RUNTIME|24|2
+loadout_ui_tests|LOADOUT|38|144
+operation_endurance_tests|OPERATION ENDURANCE|-|150
+beam_emission_tests|BEAM EMISSION|-|97
+recon_consequences_tests|RECON CONSEQUENCES|-|162
+craft_upgrades_tests|CRAFT UPGRADES|-|116
+divergence_save_tests|DIVERGENCE SAVE|-|124
+campaign_consequence_tests|CAMPAIGN CONSEQUENCES|-|48
+campaign_equipment_save_tests|CAMPAIGN EQUIPMENT SAVE|15|49
+depth_sonar_tests|DEPTH SONAR|-|20
+survivor_ascent_tests|SURVIVOR ASCENT|-|841
+sweeper_tests|SWEEPER|-|22
+role_senses_tests|ROLE SENSES|-|844
+depth_sonar_ui_tests|DEPTH SONAR UI|-|24
+depth_policy_ui_tests|DEPTH POLICY UI|-|25
+opening_depth_tests|OPENING DEPTH|-|26
+opening_depth_journeys|OPENING JOURNEY|25|27
+opening_depth_policy_ui_tests|OPENING POLICY UI|-|-
+glass_network_tests|GLASS NETWORK|-|31
+glass_reach_journeys|GLASS JOURNEY|26|34
+choir_fork_tests|CHOIR FORK|-|848
+industrial_jobs_tests|INDUSTRIAL JOBS|-|37
+industrial_threats_tests|INDUSTRIAL THREATS|-|38
+iron_choir_journeys|IRON JOURNEY|27|42
+carry_tests|CARRY|-|650
+wake_crossing_tests|WAKE CROSSING|-|16
+wake_crossing_ui_tests|WAKE CROSSING UI|-|18
+warning_chain_tests|WARNING CHAIN|-|74
+shelf_habitat_journey_tests|SHELF HABITAT JOURNEY|-|14
+rendezvous_transport_tests|RENDEZVOUS TRANSPORT|-|70
+rendezvous_ui_tests|RENDEZVOUS UI|-|71
+module_recovery_tests|MODULE RECOVERY|-|66
+drone_drive_tests|DRONE DRIVE|14|126
+drone_operations_tests|DRONE OPERATIONS|-|128
+contact_reports_tests|CONTACT REPORT|-|46
+siren_radio_tests|SIREN RADIO|-|855
+concealed_harbour_tests|CONCEALED HARBOUR|-|10
+concealed_harbour_ui_tests|CONCEALED HARBOUR UI|-|12
+witness_evacuation_journey_tests|WITNESS EVACUATION JOURNEY|-|51
+blackwater_delivery_ui_tests|BLACKWATER DELIVERY UI|-|61
+playfield_hud_tests|PLAYFIELD HUD|30|157
+fleet_ring_ui_tests|FLEET RING UI|-|6
+module_recovery_ui_tests|MODULE RECOVERY UI|-|67
+radial_hud_tests|RADIAL HUD|31|160
+acoustic_path_affected_tests|AFFECTED ACOUSTIC|-|92
+decoy_deployment_tests|DECOY DEPLOYMENT|-|120
+torpedo_aim_ui_tests|TORPEDO AIM|-|178
+thermal_lee_tests|THERMAL LEE|-|175
+thermal_transmission_tests|THERMAL TRANSMISSION|-|176
+thermal_band_tests|THERMAL BAND|-|853
+onboarding_tests|ONBOARDING|-|3
+combat_rules_tests|COMBAT RULES|10|39
+collision_boundaries_tests|COLLISION BOUNDARIES|-|40
+ordinary_beam_industrial_tests|ORDINARY BEAM INDUSTRIAL|-|56
+photo_capture_tests|PHOTO CAPTURE|-|79
+photo_capture_ui_tests|PHOTO CAPTURE UI|-|80
+photo_pricing_tests|PHOTO PRICING|-|83
+photo_depth_tests|PHOTO DEPTH|-|85
+photo_rules_tests|PHOTO RULES|-|86
+all_stop_tests|ALL STOP|-|88
+challenges_journey_tests|CHALLENGES JOURNEY|-|107
+challenges_tests|CHALLENGES|20|108
+challenges_ui_tests|CHALLENGES UI|21|109
+truthful_commands_tests|TRUTHFUL COMMANDS|34|866
+nav_clearance_ui_tests|NAV CLEARANCE UI|-|187
+audit_photo_integrity_tests|AUDIT PHOTO INTEGRITY|-|193
+audit_photo_evidence_tests|AUDIT PHOTO EVIDENCE|-|857
+grade_on_secure_tests|GRADE ON SECURE|-|197
+fix2_save_tests|FIX2 SAVE|-|198
+endings_photo_tests|PHOTO ENDINGS|-|219
+final_pair_journey_tests|FINAL PAIR JOURNEY|29|221
+consequence_lines_tests|CONSEQUENCE LINES|-|229
+save_profiles_tests|SAVE PROFILES|11|224
+save_profiles_ui_tests|SAVE PROFILES UI|-|225|render
+save_profiles_transfer_tests|SAVE PROFILES TRANSFER|12|820
+back_exit_tests|BACK EXIT|-|226
+sonar_identity_tests|SONAR IDENTITY|-|846
+presentation_pass_tests|PRESENTATION PASS|-|849
+photo_window_rules_tests|PHOTO WINDOW RULES|-|247
+# Keep the full local matrix; bound each CI native-render process by display shape.
+voices_tests|VOICES|-|630
+menu_reach_ui_tests|MENU REACH UI|37|261
+debug_console_tests|DEBUG CONSOLE|36|821
+tactical_aids_tests|TACTICAL AIDS|35|850
+finale_provisional_tests|FINALE|-|263
+ledger_tests|LEDGER|-|660
+save2_storage_tests|SAVE2 STORAGE|-|265
+save2_fork_tests|SAVE2 FORKS|-|266
+save2_ui_tests|SAVE2 UI|-|267|render
+ironman_integrity_tests|IRONMAN INTEGRITY|-|670
+ironman_losses_tests|IRONMAN LOSSES|-|842
+death_cause_tests|DEATH CAUSE|-|253
+challenges_completions_opening_tests|CHALLENGES COMPLETIONS OPENING|-|257
+challenges_completions_reach_tests|CHALLENGES COMPLETIONS REACH|-|258
+challenges_completions_iron_tests|CHALLENGES COMPLETIONS IRON|-|259
+# CI partitions retain the complete source table and both native Fold shapes.
+stable_board_ui_tests|STABLE BOARD UI|-|868|render
+
+hunt_pressure_tests|HUNT PRESSURE|-|284
+hunt_cap_coverage_tests|HUNT CAP COVERAGE|-|847
+hunt_pressure_integration_tests|HUNT INTEGRATION|-|285
+calder_trench_journey_tests|CALDER TRENCH JOURNEY|28|400
+calder_silent_journey_tests|CALDER SILENT|-|415
+optional_thread_journey_tests|OPTIONAL THREAD JOURNEY|-|402
+sorley_rescue_tests|SORLEY RESCUE|-|840
+sorley_pilotage_tests|SORLEY PILOTAGE|-|845
+optional_cache_tests|OPTIONAL CACHE|-|404
+economy_save_tests|ECONOMY SAVE|-|451
+economy_campaign_sim_tests|ECONOMY CAMPAIGN|-|452
+field_tools_tests|FIELD TOOLS|-|460
+expedition_runs_tests|EXPEDITION RUNS|17|470
+seeded_siren_patrol_tests|SEEDED SIREN PATROL|-|472
+run_records_tests|RUN RECORDS|19|411
+mode_resume_tests|MODE RESUME|13|418
+runs_offer_tests|RUNS OFFER|-|408
+expedition_session_tests|EXPEDITION SESSION|18|471
+career_tests|CAREER|16|480
+rider_tests|RIDER|22|413
+release_controls_tests|RELEASE CONTROLS|33|1291
+crash_possible_tests|CRASH|7|1292
+hand_pilot_journeys|HANDPILOT|23|1293
+protected_rules_tests|PROTECTED RULES|2|1290
+control_mix_tests|CONTROL MIX|6|1295
+bare_contact_tests|BARE CONTACT|-|1390
+release_build_gate_tests|RELEASE BUILD GATE|-|1404
+planning_order_flow_ui_tests|PLANNING ORDER FLOW UI|32|1409
+photo_shutter_ui_tests|PHOTO SHUTTER UI|-|1411
+launch_clearance_tests|LAUNCH CLEARANCE|-|1414
+drone_bay_tests|DRONE BAY|5|1420
+parity_rules_tests|PARITY RULES|4|1421
+tap_ownership_ui_tests|TAP OWNERSHIP UI|-|1425
+trial_rules_tests|TRIAL RULES|-|1427
+career_record_tests|CAREER RECORD|-|1450
+stuck_craft_tests|STUCK CRAFT|-|1453
+dive_time_honesty_ui_tests|DIVE TIME HONESTY UI|-|2263|render
+wheel_water_tap_ui_tests|WHEEL WATER TAP UI|-|2264|render
+rock_warning_tests|ROCK WARNING|-|2291
+emp_lock_grace_tests|EMP LOCK GRACE|-|2292
+time_speed_tests|TIME SPEED|-|2320|render
+play_api_tests|PLAY API|-|2330
+play_api_modes_tests|PLAY API MODES|-|2331
+route_tap_flow_ui_tests|ROUTE TAP FLOW UI|-|2340|render
+told_rock_chart_tests|TOLD ROCK|-|2350
+blocker_candidates_tests|BLOCKER CANDIDATES|-|2360
+required_work_step_tests|REQUIRED WORK|-|2370
+chart_stop_card_tests|CHART STOP CARD|-|2380|render

@@ -11,7 +11,7 @@ static func run(t) -> void:
 			s.paused=false # Restoring a dive intentionally enters tactical pause.
 		for siren in s.sirens:
 			var points=siren.get("patrol_points",[])
-			t.check(points.size()>=3,"mission %d has an authored legible circulation route"%mission)
+			t.check(siren.get("type","")=="sweeper" or points.size()>=3,"mission %d has authored mobile circulation or a stationary sweeper"%mission)
 			for point in points:
 				t.check(not s.blocked(point,24) and (siren.pos.distance_to(point)<35 or not s.path(siren.pos,point).is_empty()),"authored patrol waypoint has physical clearance and reachable terrain")
 		var travel=[]; var last=[]
@@ -24,6 +24,9 @@ static func run(t) -> void:
 		for id in s.sirens.size():
 			if s.sirens[id].get("type","patroller")=="patroller":
 				t.check(travel[id]>75,"mission %d patroller %d circulates without player noise"%[mission,id])
+			elif s.sirens[id].get("type","")=="sweeper" and not s.sirens[id].get("patrol_points",[]).is_empty():
+				# Sweepers whose operation authors a circuit (sweeper_patrols.gd) walk it.
+				t.check(travel[id]>75,"mission %d sweeper %d walks its authored circuit without player noise"%[mission,id])
 			else:
 				t.check(travel[id]<1 and s.sirens[id].pos.distance_to(s.sirens[id].home)<1,"mission %d station role %d deliberately guards its home without a stimulus"%[mission,id])
 			var siren=s.sirens[id]

@@ -1,10 +1,11 @@
 extends RefCounted
+const HandLegs=preload("res://tests/hand_legs.gd") # 127: journeys place their own straight legs.
 const Simulation=preload("res://src/simulation/simulation.gd")
 # Ordinary finite commands, no target knowledge beyond authored chart/objectives
 # and observed contacts. Retains conservative silent and exposed-leg cruise variants.
 static func travel(s,point: Vector2) -> bool:
 	s.command("select",{"unit":0})
-	if not s.command("route",{"point":point}): return false
+	if not HandLegs.route(s,point): return false
 	s.paused=false
 	var last_pulse=-1.0
 	for n in 2600:
@@ -28,7 +29,7 @@ static func play(diversion: bool=true,cruise: bool=false,existing=null):
 		if not travel(s,point): return s
 		if id==1 and cruise: s.command("silent")
 		if not s.command("camera"): return s
-		for n in 45: s.advance(0.1)
+		for n in 80: s.advance(0.1)
 		if not s.mission.objectives[id].captured: return s
 	travel(s,s.mission.extraction)
 	return s

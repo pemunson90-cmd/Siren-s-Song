@@ -1,4 +1,6 @@
 extends PanelContainer
+const Words=preload("res://src/presentation/hud_words.gd")
+const Compass=preload("res://src/presentation/compass.gd")
 var host
 var selected_goal=0
 var preview
@@ -40,14 +42,12 @@ func rebuild():
  var crafts=row(body)
  for n in 3:
   var id=n;var b=button(crafts,host.sim.units[n].name,"craft"+str(n),func():host._order("select",{"unit":id});selected_goal=0;error_text="";rebuild())
-  b.disabled=not host.sim.units[n].alive;b.modulate=Color("80d9cf") if n==host.sim.selected else Color.WHITE
+  b.disabled=host.sim.DroneBay.lost(host.sim.units[n]);b.modulate=Color("80d9cf") if n==host.sim.selected else Color.WHITE
  info=label(body,"")
  content=BoxContainer.new();content.add_theme_constant_override("separation",8);content.size_flags_vertical=Control.SIZE_EXPAND_FILL;body.add_child(content)
  preview=preload("res://src/presentation/route_program_preview.gd").new();preview.sim=host.sim;preview.custom_minimum_size=Vector2(160,70);preview.size_flags_vertical=Control.SIZE_EXPAND_FILL;preview.size_flags_horizontal=Control.SIZE_EXPAND_FILL;preview.size_flags_stretch_ratio=1.5;content.add_child(preview)
  preview.view_changed.connect(host._report_targets,CONNECT_DEFERRED)
- preview.point_chosen.connect(func(p):
-  var count=host.sim.route_goals().size()
-  apply("route_insert" if count==0 else "route_edit",{"index":0 if count==0 else selected_goal,"point":p}))
+ preview.point_chosen.connect(choose_point)
  editor=BoxContainer.new();editor.vertical=true;editor.size_flags_horizontal=Control.SIZE_EXPAND_FILL;editor.add_theme_constant_override("separation",8);content.add_child(editor)
  row_scroll=ScrollContainer.new();row_scroll.custom_minimum_size.y=touch_height;row_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;row_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;editor.add_child(row_scroll)
  rows=VBoxContainer.new();rows.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row_scroll.add_child(rows)
@@ -57,6 +57,20 @@ func rebuild():
  var modes=row(edit_controls);mode_button=button(modes,"","propulsion",cycle_mode);arrival_button=button(modes,"","arrival",toggle_arrival)
  var edits=row(edit_controls);button(edits,"INSERT","insert",insert_after);delete_button=button(edits,"DELETE","delete",func():apply("route_delete",{"index":selected_goal}));undo_button=button(edits,"UNDO","undo",func():apply("route_undo",{}))
  configure(host.size,host.ui_touch_height);refresh()
+# WP-52: a tapped point whose leg from the previous point (or the craft) crosses charted rock waits for a second tap
+# on the same point; the status line says so and nothing is ordered before. Open water elsewhere moves the marker.
+func choose_point(p:Vector2):
+ var goals=host.sim.route_goals();var count=goals.size()
+ var index=0 if count==0 else selected_goal
+ var u=host.sim.units[host.sim.selected]
+ var origin:Vector2=u.pos if index<=0 else goals[index-1].pos
+ var rock=preview.leg_rock_point(origin,p) # WP-110: where the rock is, so the chart can mark it
+ var crossing=rock!=null
+ var again=preview.pending_point!=null and preview.screen_position(p).distance_to(preview.screen_position(preview.pending_point))<=touch_height
+ if crossing and not again:
+  preview.pending_point=p;preview.pending_rock=rock;error_text=Words.TEXT.rock_route;preview.queue_redraw();refresh();return
+ preview.pending_point=null;preview.pending_rock=null
+ apply("route_insert" if count==0 else "route_edit",{"index":index,"point":p})
 func configure(bounds:Vector2,h:float):
  if preview!=null and bounds!=layout_bounds:
   # BoxContainer changes can produce several intermediate preview sizes. Retain
@@ -88,20 +102,25 @@ func restore_reflow_view(revision:int):
 func refresh():
  var goals=host.sim.route_goals();selected_goal=clampi(selected_goal,0,maxi(0,goals.size()-1))
  var legacy=goals.any(func(goal):return goal.get("legacy",false))
- var fixed=host.sim.selected>0
- info.text=host.sim.units[host.sim.selected].name+(" · propulsion is FIXED96. STOP settles, then continues." if fixed else " · TO sets incoming propulsion. INHERIT keeps manual. STOP settles, then continues.")+("\nLegacy course retained; editing rebuilds to its final goal." if legacy else "")
+ var drone=host.sim.selected>0;var unit=host.sim.units[host.sim.selected]
+ # WP-110: the help line says SAME like the button does, and says what AT does (it used to explain only TO).
+ info.text=unit.name+(" · DRIVE %s · %s PROFILE\n"%["QUIET42" if unit.get("drone_drive","transit")=="quiet" else "TRANSIT96","LOW" if unit.silent else "OPEN"]+Words.PROGRAM_HELP%"the drone" if drone else " · "+Words.PROGRAM_HELP%"the craft")+("\nLegacy course retained; editing rebuilds to its final goal." if legacy else "")
  for c in rows.get_children():rows.remove_child(c);c.queue_free()
  selected_row=null
  for n in goals.size():
-  var id=n;var goal=goals[n];var text="%d · %s · %s · %.0f, %.0f"%[n+1,("FIXED96" if fixed else goal.mode.to_upper()),"STOP" if goal.stop else "PASS",goal.pos.x,goal.pos.y]
+  # WP-110: distance and bearing from the point before (the craft for the first), not raw map coordinates.
+  var id=n;var goal=goals[n];var from:Vector2=unit.pos if n==0 else goals[n-1].pos
+  var text=Words.PROGRAM_ROW%[n+1,mode_label(goal.mode,drone),"STOP" if goal.stop else "PASS",roundi(from.distance_to(goal.pos)),Compass.bearing(goal.pos-from)]
   var b=button(rows,text,"goal"+str(n),func():selected_goal=id;refresh());b.mouse_filter=Control.MOUSE_FILTER_PASS;b.modulate=Color("80d9cf") if n==selected_goal else Color.WHITE
   if n==selected_goal:selected_row=b
- var empty=goals.is_empty();mode_button.disabled=empty or fixed;arrival_button.disabled=empty;delete_button.disabled=empty
- mode_button.text="FIXED96" if fixed else "TO: "+("—" if empty else goals[selected_goal].mode.to_upper())
- arrival_button.text="AT: "+("—" if empty else ("STOP" if goals[selected_goal].stop else "PASS"))
+ var empty=goals.is_empty();mode_button.disabled=empty;arrival_button.disabled=empty;delete_button.disabled=empty
+ mode_button.text="TO: "+("-" if empty else mode_label(goals[selected_goal].mode,drone))
+ arrival_button.text="AT: "+("-" if empty else ("STOP" if goals[selected_goal].stop else "PASS"))
  undo_button.disabled=host.sim.units[host.sim.selected].get("route_undo",[]).is_empty()
  point_info.text=error_text if not error_text.is_empty() else ("Tap preview to add the first destination." if empty else "POINT %d / %d · tap preview to move"%[selected_goal+1,goals.size()])
  preview.selected_goal=selected_goal;preview.queue_redraw();call_deferred("configure",host.size,host.ui_touch_height);call_deferred("show_selected_row")
+func mode_label(mode:String,drone:bool) -> String:
+ return Words.program_mode(mode,drone) # WP-110: "inherit" reads SAME everywhere, for Quietus too
 func show_selected_row():
  if is_instance_valid(selected_row):row_scroll.ensure_control_visible(selected_row)
 func apply(order:String,args:Dictionary):
@@ -116,7 +135,10 @@ func toggle_arrival():
 func insert_after():
  var goals=host.sim.route_goals();var index=0 if goals.is_empty() else selected_goal+1
  var a:Vector2=host.sim.units[host.sim.selected].pos if goals.is_empty() else goals[selected_goal].pos
- var p:Vector2=a+Vector2(80,0) if index>=goals.size() else a.lerp(goals[index].pos,0.5)
+ # Only the preceding accepted position is guaranteed measured/valid. An
+ # invented80m step or chord midpoint may be rock in this operating band.
+ # Insert there, select it, then the operator places the new goal on the chart.
+ var p:Vector2=a
  var before=goals.size();apply("route_insert",{"index":index,"point":p})
  if host.sim.route_goals().size()>before:selected_goal=index;refresh()
 func close():

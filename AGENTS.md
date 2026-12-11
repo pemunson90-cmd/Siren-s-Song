@@ -10,48 +10,128 @@
 
 **Before coding**, identify the actual most recent owner-accepted/installed usable baseline and the current authoritative development/integration branch; verify commit ancestry and inspect existing successful implementations, including playable prototypes, simulators and branches that the new work replaces. Neither `main` nor the newest-looking version number alone establishes the full feature set. For replacements or substantial refactors, account for each relevant existing capability and preserve behavior or explicitly approved improvements; check meaningful parity/regressions against the old working path. Recheck on the final integration head. If preservation and the requested change conflict, retain the old working functionality and seek Pat's explicit ruling on that **specific** loss; continue independent non-destructive work. Do not substitute extra paperwork or indiscriminate test campaigns for actual continuity checks. Apply updated guidance at the next safe work boundary without disrupting active writers.
 
-Milestone = a complete playable game. Each cycle: a fresh critic plays it with no build notes, the audit ranks its biggest weakness, the next version fixes it, repeat. The user's playtest gates nothing. The loop ends only when the user ends it or usage runs out, in which case write PAUSED, RESUME REQUIRED with the exact next command.
+# Siren's Song: instructions for every agent
 
-# Siren's Song — Gauntlet operating instructions
+This is the single governing file for agents working in this repository. `CLAUDE.md` only imports it. The table in [docs/GOVERNANCE_MIGRATION.md](docs/GOVERNANCE_MIGRATION.md) shows where every rule of the earlier governing files went.
 
-## The objective
-**Continually evaluate the whole playable game; identify its most consequential weakness or opportunity; improve it; evaluate the result; repeat.** This is the original Gauntlet mandate, not a newly discovered feature. Look across mechanics, player decisions, missions, atmosphere, art, sound, enemy behavior, campaign progression, controls, technical quality and missing depth. A completed task, review, plan, APK, six-mission campaign or apparently polished release is a milestone, not a stopping point. The user alone decides when the Gauntlet ends. Seek AAA-caliber and commercially publishable-*quality* game content and execution, without store administration, marketing or legal publishing tasks.
+Pat O'Sullivan owns the repository and is the only authority on game design, canon and narrative. Agents own the engineering.
 
-**Work on the game, not on proving that a workflow happened.** Pick improvements by their expected effect on the player's actual experience. Question accepted approaches when a larger gain is available. Prefer deep, coherent gameplay and polished, intuitive interactions to more granularity, test counts, ceremony or endlessly decorating existing assumptions.
+## 1. Owner directives carried verbatim
 
-## Authority
-Current user decisions > `docs/CURRENT_GAME_SPEC.md` and accepted amendments > ratified design bible/selected visual decisions > demonstrated play/source evidence > historical provenance > proposals. `docs/SOURCE_AUTHORITY.md` resolves details. The playable v7 source is a working implementation reference: do not lose its demonstrated knockdown weapon, Hunt, acoustic footprint, environmental systems or other mechanics without deliberate comparison and rationale. Old single-level specs, wrappers, approval loops and historical work plans are archival evidence, not present instructions.
+The feature continuity directive above is Pat's and stays at the top of this file, unchanged. These further lines are also Pat's own words. Do not paraphrase, shorten or reorder them. New rulings are appended to [docs/USER_DIRECTIVES.md](docs/USER_DIRECTIVES.md), which is the one home for dated rulings.
 
-For current work read `docs/CONTINUATION.md` (active workers/next action) and `docs/WORKBENCH.md` (compact status). `docs/V7_TO_GODOT_PARITY.md` tracks purposeful implementation differences. `docs/architecture/GAUNTLET.md` is technical architecture, not a second Gauntlet policy.
+Milestone loop [PAT, `AGENTS.md` on `main`, commit a2300840, 2026-10-19]:
 
-## The development loop
-1. Assess the *whole* current game and rank the biggest experiential weaknesses and promising opportunities against the project's identity and strong relevant games.
-2. Research existing implementations and useful patterns before creating custom systems. Select the most valuable coherent next design; define a concrete player-facing gain, not a checklist of output files.
-3. Develop each independently mergeable design on its own branch/worktree with clear ownership. Parallel nonconflicting development should keep moving.
-4. **One designated integration reviewer** checks the diff against current production, gameplay consequences, conflicts, save/source fidelity and *relevant* focused tests; request another specialist only for an identified distinct high risk.
-5. The sole integrator reconciles approved work with the latest `gauntlet/production`, preserves a playable baseline and fixes confirmed consequential regressions. Use focused tests and real Godot play/previews locally or through GitHub by default. Batch broad Godot regression at meaningful milestones. The user prefers fewer APKs: do not automatically build Android packages for milestones; build only on explicit user request or when a concrete Android-specific risk cannot be resolved in Godot. Finish inspecting existing artifacts without rerunning CI for retrieval.
-6. Decide what meaningfully improved, what was sacrificed, and the next biggest gap. Immediately continue the loop and dispatch useful work. Independent critics periodically assess the whole experience, not merely the last changed button.
+> Milestone = a complete playable game. Each cycle: a fresh critic plays it with no build notes, the audit ranks its biggest weakness, the next version fixes it, repeat. The user's playtest gates nothing. The loop ends only when the user ends it or usage runs out, in which case write PAUSED, RESUME REQUIRED with the exact next command.
 
-A worker can finish its assignment; that does not finish the Gauntlet. Do not request routine owner approvals, wait for an APK for each change, rerun identical suites, produce mandatory comparative clips for each small merge, or create gratuitous second-reviewer gates. Never merge known broken game/save behavior. Preserve rejected approaches where they teach something useful.
+Removal rule [PAT, 2026-11-05, read from Pat's working copy of `AGENTS.md` on 2026-11-12; not yet committed on any shared branch]:
 
-## Required task closeout and guidance maintenance
+> **Removal rule (Pat, Nov 5 2026):** nothing is deleted. Move files to a scrap folder (`_scrap-YYYYMMDD/` at the repo root or `Documents\_to_delete\`). No `rm`, `git rm`, `git clean`, or delete-permission requests. Back up before overwriting.
 
-**The Gauntlet has no agent-controlled completion state.** Each time a worker, reviewer, bounded plan or milestone ends, root collects its result, performs the designated review/reconciliation or assigns a reviewer, checks the current governing files and handoffs for staleness, and **starts or delegates the next highest-value authorized improvement** while tools and usage permit. Task completion must not become an orchestrator farewell or an excuse to await the user. Root owns cross-worker delegation even after individual workers end. Only the user can terminate the Gauntlet.
+Gauntlet priorities [PAT, 2026-10-30, verbatim in docs/USER_DIRECTIVES.md]:
 
-**Mandatory staleness gate after each task:** run `python3 scripts/toolchain/gauntlet-boundary.py --boundary complete`, which fetches the latest production instructions and runs a read-only structural guidance check. Then semantically compare current user decisions, living game requirements, the design bible, visual concept selections and handoffs, active branch ownership, latest review results, actual CI evidence, CONTINUATION and WORKBENCH. Repair simple obsolete status/authority references as an agent-owned documentation task on a separate feature branch; preserve immutable provenance and other workers' edits. A linter's passing result is only a structural check, not proof of correct design or fresh active ownership. Never ask the user to update ordinary project documents. A failed/stale check triggers a specific repair task and review, not Gauntlet termination.
+> The storyline is the least important besides how it affects branching paths. The main point of the gauntlet loop right now is gameplay, graphics, ux, ui, bugs, features. The whole point is that we have a complete game. We review it, figure out where it's lacking especially in comparison to other AAA releases, and then we plan out the upgrades, and then we execute.
 
-**Integration and accepted baseline:** feature branches/worktrees from latest `gauntlet/production` get relevant fast/targeted checks and one designated reviewer, then root reconciles changes by PR or reviewable equivalent. `gauntlet/production` is the continuously integrated playable development line; **`main` is the protected accepted baseline**, updated by deliberate tested promotion PRs from production at coherent milestones. A production merge is not by itself a `main` promotion. Do not force-push either shared branch, bypass a failed check or merge known-broken game/save behavior. Keep all active branches intact.
+Minimum tests [PAT, 2026-10-31, excerpt from the middle of a longer sentence; the full ruling is verbatim in docs/USER_DIRECTIVES.md]:
 
-**Execution availability:** only actual usage/platform execution exhaustion or an explicit user stop can interrupt dispatch. If an enforced limit ends the available session, checkpoint exact SHA, branches, owners, relevant evidence and first resumption command, mark **PAUSED — RESUME REQUIRED** and resume the loop when execution is available. Repository hooks cannot invoke an agent after its session is gone; never claim invisible background execution.
+> you should always be using the absolute minimum number of required tests and you should always be aiming to get them as quickly done as possible. This doesn't mean take shortcuts, this doesn't mean modify CI to pass on a red, this means taking the most efficient and shortest pass on every single task.
 
-## Source, platform and model discipline
-- Project: original Android-first 2D tactical submarine reconnaissance game, one Quietus pilot and two drones; continuous simulation with unlimited tactical pause, limited sensing, acoustic exposure and physical navigation. Godot 4.6.3 / GDScript / Compatibility; game in `game/`. The existing six authored missions form the introductory/tutorial arc. The intended game is a substantially longer, involved campaign with branching story routes inspired by Star Fox, meaningful Quietus and drone upgrades, story development and multiple endings. AAA-caliber Android quality is a serious target across the whole experience, not rhetorical shorthand. Preserve source and user-ratified design identity.
-- Keep work from other agents intact. Each worker owns explicit paths/interfaces; root alone integrates/pushes production. Worker completion should release ownership and lead to further development rather than repeated management by the user.
-- At task/dispatch/review/merge/resume boundaries fetch and read the latest governing files and pass their SHA and current instructions to workers. Use `scripts/toolchain/gauntlet-boundary.py` and `docs/GAUNTLET_ORCHESTRATION.md`. Actually apply the updated documents, not merely print a receipt.
-- Default substantial worker/reviewer routing when selectable: `gpt-6.1-sol`, fresh context. Fit-to-task smaller agents are permitted. Astra/premium is reserved for exceptional architectural consequences or a demonstrated impasse, not default subagents. Record actual observable routing faithfully without treating usage bookkeeping as a gameplay milestone.
-- Preserve the established Git-tracked **development** keystore and signing identity under `scripts/toolchain/signing/`; do not regenerate a replacement key due to cache/configuration loss. Production/release signing is separate.
+Identity [PAT, ratified 2026-10-22; summary, the verbatim ruling is in docs/USER_DIRECTIVES.md and docs/PHOTO_RECON.md]: Siren's Song is first a military photographic reconnaissance game (Iron Lung influence). Rescue, industrial and fleet work support it.
 
-## Keep active Git lean
-The working repository is for **game source/assets, tests and build tools, version history, and compact instructions**. Do not write ongoing audit batches, critic reports, work diaries, raw metrics, screenshots, videos or test-output archives into `gauntlet/production`. Preserve them in a recoverable archive outside the active development tree, recording an immutable source SHA and verification hashes. The existing `archive/gauntlet-evidence-2026-10-19` branch preserves the pre-cleanup snapshot; avoid extending an audit-document trail on production. Do not delete dependency-critical data or prototype source without checking tooling and retaining a recoverable copy.
+Story [PAT, 2026-10-21, verbatim in docs/USER_DIRECTIVES.md]: "**Do not author new narrative text.**" Story text stays one or two line placeholders until Pat writes it. Characters, site sequence and ending conditions need Pat's approval before they land.
 
-Keep `docs/CONTINUATION.md` and `docs/WORKBENCH.md` short: current integrated base, active branch ownership, one or two meaningful weaknesses, current blocker if observed, and next action. Prior details are in Git history or archive. On an interruption, save an exact reproducible checkpoint and next command.
+## 2. The project
+
+Original Android-first 2D tactical submarine stealth and reconnaissance game. One pilot commands USS Quietus and two drones through alien industrial water under superior Siren threats. Godot 4.6.3, GDScript, Compatibility renderer. The game is in `game/`. The six original missions are the tutorial foundation for a longer branching campaign with craft growth, story and multiple endings. The quality target is AAA-caliber Android content and execution. Store administration, marketing and legal publishing work are outside the grant.
+
+Maintain physical movement, unlimited tactical pause, fair information, finite tools and independent craft. Keep the engine and the simulation, campaign, persistence, presentation and audio boundaries described in [docs/architecture/GAUNTLET.md](docs/architecture/GAUNTLET.md).
+
+## 3. Authority order
+
+1. Pat's current explicit decisions: the launch message of a session, then [docs/USER_DIRECTIVES.md](docs/USER_DIRECTIVES.md), newest ruling first.
+2. [docs/CURRENT_GAME_SPEC.md](docs/CURRENT_GAME_SPEC.md) with accepted amendments, read with the ratified design bible (`design/SIRENS_SONG_DESIGN_BIBLE_GAUNTLET_V1.md`).
+3. Accepted concept selections and visual decisions (`references/package/`).
+4. Source-verified playable behavior and runtime evidence.
+5. Historical specifications and archives.
+6. Proposals.
+
+[docs/SOURCE_AUTHORITY.md](docs/SOURCE_AUTHORITY.md) resolves details. The playable v7 prototype (`reference/original-prototype/sirens_song_prototype_v7.html`) is a working implementation reference: do not drop its demonstrated mechanics without comparison and rationale, and keep its source unchanged. [docs/V7_TO_GODOT_PARITY.md](docs/V7_TO_GODOT_PARITY.md) tracks purposeful differences.
+
+When two documents conflict, the newer one wins unless the older one is a verbatim Pat ruling that the newer one does not explicitly supersede.
+
+## 4. Rules that are Pat's call
+
+Record these as a numbered question with a recommendation, keep the old behavior, and continue independent work. Do not decide them.
+
+- Removing or reducing any working capability, rule, mode, setting, content or tool.
+- Narrative, story, dialogue, characters, site sequence and ending conditions. Art direction.
+- Protected game rules: Siren senses and sight ranges (silent sight 180 m, cruise sight 290 m), the four second interruptible lock warning, beam, collision, damage and hull rules, sight-only Hunt, photography exposure and grading, and the principle that no player tool permanently disables a Siren. `game/tests/protected_rules_tests.gd` pins the numbers.
+- One-press travel shortcuts stay behind the developer state. They exist for testing and are not part of release play.
+- Promotion to `main`, anything irreversible, repository settings and releases.
+
+Ask Pat one plain question at a time with a recommendation, and record any qualifier he gives (for example "for now"). Everything else is an engineering decision: make it, make it reversible, and report it.
+
+## 5. Branches
+
+- `claude/integration`: development integration. Feature branches start from it and return to it by pull request.
+- `main`: the protected accepted baseline and the only promotion target. Pat authorizes promotion.
+- `gauntlet/production`: frozen earlier promotion baseline. Kept, never updated.
+- `archive/*`: preserved evidence and history. Not instructions.
+- `codex/handoffs`: the earlier coordination branch. Its rulings are copied into docs/USER_DIRECTIVES.md and its status into docs/STATUS.md. Frozen history since 2026-11-12 (Pat, decision D-04 A): read it, never write to it; status and rulings live beside the game.
+
+No force push, no history rewrite and no branch deletion on any shared branch. Keep every published branch and recovery ref. [docs/WORKFLOW.md](docs/WORKFLOW.md) has the commit format, review and merge rules and the CI gating.
+
+## 6. Where things are
+
+| Need | File |
+| --- | --- |
+| Current status, active work, top weaknesses, blockers, next action | [docs/STATUS.md](docs/STATUS.md), the one live status file |
+| Pat's rulings, verbatim and dated | [docs/USER_DIRECTIVES.md](docs/USER_DIRECTIVES.md) |
+| Open questions for Pat | [docs/QUESTIONS_FOR_PAT.md](docs/QUESTIONS_FOR_PAT.md) |
+| Intended game | [docs/CURRENT_GAME_SPEC.md](docs/CURRENT_GAME_SPEC.md) |
+| Camera capabilities and gaps | [docs/PHOTO_RECON.md](docs/PHOTO_RECON.md) |
+| Branch model, commits, review, CI | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
+| Tests and the toolchain | [docs/TESTING.md](docs/TESTING.md) |
+| Module seams, switches and reverts | [docs/MODULES.md](docs/MODULES.md) |
+| Code conventions | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
+| Folder map | [docs/REPOSITORY_MAP.md](docs/REPOSITORY_MAP.md) |
+
+## 7. How work is done
+
+- **Look at the whole game.** Rank player-facing weaknesses across tactics, stakes, operations, controls, story, world, art, sound and technical quality against the specification, the playable v7 and strong shipped games. Pick the change with the largest effect on the player. Work on the game, not on proving that a workflow happened: an hour of simulation, layout and encounter work should outweigh an hour of documentation.
+- **Research before building.** Check existing project code and established approaches before writing a custom system.
+- **One branch per coherent change**, with explicit file ownership. Keep other workers' edits intact. A worker gets a bounded brief (goal, base commit, owned paths, paths not to touch, documents to read, acceptance commands) and reads that brief and what it names, not the whole repository. Reuse inactive worktrees and the one shared toolchain cache; leave unrelated active worktrees untouched.
+- **Build reversibly.** New systems go in their own files or folders with one narrow, documented seam. Tunable numbers live in data tables. Save fields are optional and validated. Tests live beside the feature and are registered in `game/tests/suites.txt`.
+- **One independent reviewer per change**, on the frozen head, before merge. A second reviewer only for a named high risk: save and load, simulation determinism, input routing, the critic driver, or CI workflows. Record the verdict where the merge can cite it. Passing CI shows the tests pass; it is not a review.
+- **Test the bare minimum, always (Pat, 2026-11-12, verbatim in `docs/USER_DIRECTIVES.md`).** Locally: an import and only the suites that test the thing you changed; core only when simulation or campaign rules changed. On GitHub a pull request runs core, the minimum selection and the canaries. The full matrix runs only by manual dispatch before a release or near-release package. Do not start an Actions run that is not needed, and avoid actions that start one as a side effect. Never loosen, skip or delete a test, and never edit CI to pass on red.
+- **Android packages.** Build a debug package when it helps testing, signed only with the tracked development keystore under `scripts/toolchain/signing/`. Never regenerate that key and never commit release or private key material. Pat provides release keys himself.
+- **Evidence levels stay distinct:** implementation, scripted verification, automated or critic play, and physical-device observation. Do not claim human enjoyment, audio perception, phone ergonomics or Android performance without that evidence.
+- **Keep the tree lean.** Game source, assets, tests, tools and concise instructions stay in the repository. Raw critic reports, screenshots, video and metrics stay outside the active tree in a recoverable place. During any housekeeping, preserve branch refs, unique or untracked evidence, saves, profiles and the signing material.
+- **Critics stand in for players.** A fresh critic gets the running game and nothing else: no build notes, no source, no winning routes. It plays full operations by real touch on the cover and inner views. Comparisons with reference games state their limits. Button callbacks and scripted controllers remain useful technical tests with their narrower scope. The kit is in `scripts/critic/`.
+
+## 8. Task closeout and stale guidance
+
+At every task closeout, before reporting:
+
+1. Run `python scripts/toolchain/gauntlet-boundary.py --boundary complete` (it fetches the governing files from `claude/integration` and runs the structural check on them), then compare what the documents say with the fetched branches, the pull request state and the evidence. Repair stale status and stale references as part of the change. A passing structural check (`scripts/toolchain/check-gauntlet-guidance.py`, the docs link check) does not prove the documents are right. If the current state cannot be determined reliably, say so and assign a verification task instead of guessing.
+2. Update [docs/STATUS.md](docs/STATUS.md) when the integrated base, active work, top weaknesses, blockers or next action changed.
+3. State the concrete player or maintainer gain, the observed evidence and the largest remaining weakness.
+4. Never ask Pat to update ordinary project documents.
+
+## 9. How runs are bounded
+
+There are two kinds of run.
+
+**Gauntlet runs** follow the milestone loop quoted in section 1. Task completion is not program completion: after each task, root collects the result, reviews and reconciles it, checks for staleness, and starts the next highest-value authorized improvement. The user alone ends the Gauntlet. Pat's playtest never gates development.
+
+**Chartered runs** have their own charter file with a defined stop point (for example `.fable/FABLE_RUN.md`). A chartered run follows its charter and stops where the charter says.
+
+For both: only Pat's stop, a charter's stop point, or actual usage or platform exhaustion interrupts the work. On exhaustion, commit and push everything, record the exact SHA, branches, owners, evidence and first resumption command, and mark the status PAUSED, RESUME REQUIRED. Never claim that work continues after a session ends.
+
+Whether future work runs as a perpetual Gauntlet or as chartered runs is Pat's choice per session.
+
+## 10. Not carried forward
+
+Earlier files named specific models and effort levels for workers and reviewers, a Codex queue on another branch, and dated pause banners. Those were session arrangements, not standing rules. Each one is listed with its disposition in [docs/GOVERNANCE_MIGRATION.md](docs/GOVERNANCE_MIGRATION.md). Model choice is set per session by Pat or by the run's charter.
+
+**Old Siren's Song material and archive:** the June 2026 build reports and their comparison against this repo are listed in [ARCHAEOLOGY_LOOKUP.md](ARCHAEOLOGY_LOOKUP.md) (branch `archive/archaeology-siren-20261106`). Do not read the archive for routine work. Archived material is not active until Pat promotes it.

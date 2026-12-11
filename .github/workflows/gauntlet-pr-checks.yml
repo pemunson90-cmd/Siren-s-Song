@@ -1,43 +1,82 @@
 name: Gauntlet PR checks
 
+# Bare minimum by default (Pat, 2026-11-12). Draft pull requests run guidance
+# only. Ready pull requests run core plus the minimum selection
+# (scripts/toolchain/select-suites.py --minimum): suites changed by the diff,
+# suites that name a changed source file, and the canaries. The merge queue
+# runs core. Neither runs the four-shard matrix. The full matrix runs only on
+# a manual dispatch, before a release or near-release package, and in the
+# nightly (nightly-integration.yml) once that workflow is on the default branch.
 on:
   pull_request:
-    branches: ['main', 'gauntlet/production']
+    branches: ['main', 'gauntlet/production', 'claude/integration']
+    types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Ref to check out (empty for the triggering ref)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: gauntlet-pr-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   guidance:
     name: guidance
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.ref }}
       - name: Test guidance detector
         run: python3 scripts/toolchain/test-check-gauntlet-guidance.py
       - name: Audit current branch's governing instructions
         run: python3 scripts/toolchain/check-gauntlet-guidance.py --root .
+      - name: Check documentation links
+        run: python3 scripts/repo/check_doc_links.py
+      # Tool self-tests that need no Godot. They are fast and guard the test
+      # runner's failure reporting, the signing configuration, the boundary
+      # helper and the Android smoke parsers.
+      - name: Test toolchain helpers
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test in test-gauntlet-boundary.py test-test-sh-failures.py test-configure-signing.py \
+              test-android-capture.py test-android-menu.py test-android-metric-records.py \
+              test-android-planner.py test-android-radial.py test-android-role.py \
+              test-android-ui-metrics.py test-android-view.py; do
+            echo "::group::$test"
+            python3 "scripts/toolchain/$test"
+            echo "::endgroup::"
+          done
 
-  game-smoke:
-    name: game-smoke
+  game-core:
+    name: game-core
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # Preserve the existing job cap and per-suite limits.
+    timeout-minutes: 90
+    outputs:
+      game: ${{ steps.changes.outputs.game }}
     env:
       TOOLCHAIN_CACHE: ${{ github.workspace }}/../sirens-song-toolchain
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: ${{ inputs.ref }}
           fetch-depth: 0
       - name: Determine whether gameplay or tooling changed
         id: changes
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -55,19 +94,19 @@ jobs:
         if: steps.changes.outputs.game == 'true'
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: ${{ env.TOOLCHAIN_CACHE }}/downloads
-          key: godot-4.6.3-official-sha512-v1
+          path: ${{ env.TOOLCHAIN_CACHE }}/downloads/Godot_v4.6.3-stable_linux.x86_64.zip
+          key: godot-4.6.3-editor-official-sha512-v1
       - name: Install pinned Godot toolchain
         if: steps.changes.outputs.game == 'true'
         run: |
-          scripts/toolchain/install-godot.sh
+          scripts/toolchain/install-godot.sh --editor-only
           echo "$TOOLCHAIN_CACHE/bin" >> "$GITHUB_PATH"
       - name: Cache verified official download
         if: steps.changes.outputs.game == 'true' && steps.godot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: ${{ env.TOOLCHAIN_CACHE }}/downloads
-          key: godot-4.6.3-official-sha512-v1
+          path: ${{ env.TOOLCHAIN_CACHE }}/downloads/Godot_v4.6.3-stable_linux.x86_64.zip
+          key: godot-4.6.3-editor-official-sha512-v1
       - name: Validate import and deterministic core game
         if: steps.changes.outputs.game == 'true'
         shell: bash
@@ -76,9 +115,207 @@ jobs:
           mkdir -p artifacts
           scripts/toolchain/headless.sh --editor --import --quit 2>&1 | tee artifacts/pr-import.log
           if grep -nE 'SCRIPT ERROR:|(^|[[:space:]])ERROR:' artifacts/pr-import.log; then exit 1; fi
-          scripts/toolchain/headless.sh --script res://tests/run_tests.gd 2>&1 | tee artifacts/pr-core.log
-          if grep -nE 'SCRIPT ERROR:|(^|[[:space:]])ERROR:' artifacts/pr-core.log; then exit 1; fi
-          grep -Eq '^CHECKS [1-9][0-9]* FAILURES 0$' artifacts/pr-core.log
+          scripts/toolchain/test.sh --suite run_tests
+      - name: Resolve editor path for upload
+        if: steps.changes.outputs.game == 'true'
+        shell: bash
+        # upload-artifact rejects '..' in paths; normalize without following symlinks.
+        run: echo "EDITOR_BIN=$(realpath -s "$TOOLCHAIN_CACHE/bin/godot")" >> "$GITHUB_ENV"
+      - name: Share verified editor with runtime shards
+        if: steps.changes.outputs.game == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: game-smoke-editor
+          path: ${{ env.EDITOR_BIN }}
+          if-no-files-found: error
+          retention-days: 1
+      - name: Verify complete CI shard assignment
+        if: steps.changes.outputs.game == 'true'
+        run: python3 scripts/toolchain/test-ci-shards.py
+      - name: Verify affected-suite selection
+        if: steps.changes.outputs.game == 'true'
+        run: python3 scripts/toolchain/test-select-suites.py
+      # These two Android smoke helper tests call the Godot editor, so they
+      # run here, where it is installed, and not in the guidance job.
+      - name: Test Android smoke helpers that need Godot
+        if: steps.changes.outputs.game == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/toolchain/test-android-blackwater.py
+          python3 scripts/toolchain/test-android-resume.py
       - name: Docs-only change; no Godot run
         if: steps.changes.outputs.game == 'false'
         run: echo 'No active Godot game or gameplay change. Guidance is checked separately.'
+
+  game-affected:
+    name: game-affected
+    needs: game-core
+    if: github.event_name == 'pull_request' && needs.game-core.outputs.game == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      full: ${{ steps.select.outputs.full }}
+    env:
+      TOOLCHAIN_CACHE: ${{ github.workspace }}/../sirens-song-toolchain
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Select suites affected by this pull request
+        id: select
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/toolchain/select-suites.py --minimum --base "$BASE_SHA" --head HEAD | tee -a "$GITHUB_OUTPUT"
+      - name: Full matrix requested (not expected in minimum mode)
+        if: steps.select.outputs.full == 'true'
+        env:
+          REASON: ${{ steps.select.outputs.reason }}
+        run: echo "Falling back to the full matrix ($REASON)."
+      - name: Resolve editor directory for download
+        if: steps.select.outputs.full == 'false' && steps.select.outputs.suites != ''
+        shell: bash
+        run: echo "EDITOR_DIR=$(realpath -m -s "$TOOLCHAIN_CACHE/bin")" >> "$GITHUB_ENV"
+      - name: Retrieve verified editor
+        if: steps.select.outputs.full == 'false' && steps.select.outputs.suites != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: game-smoke-editor
+          path: ${{ env.EDITOR_DIR }}
+      - name: Import on this runner
+        if: steps.select.outputs.full == 'false' && steps.select.outputs.suites != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x "$TOOLCHAIN_CACHE/bin/godot"
+          echo "$TOOLCHAIN_CACHE/bin" >> "$GITHUB_PATH"
+          export PATH="$TOOLCHAIN_CACHE/bin:$PATH"
+          mkdir -p artifacts
+          scripts/toolchain/headless.sh --editor --import --quit 2>&1 | tee artifacts/pr-import.log
+          if grep -nE 'SCRIPT ERROR:|(^|[[:space:]])ERROR:' artifacts/pr-import.log; then exit 1; fi
+      - name: Validate affected suites and canaries
+        if: steps.select.outputs.full == 'false' && steps.select.outputs.suites != ''
+        shell: bash
+        env:
+          SUITES: ${{ steps.select.outputs.suites }}
+        run: scripts/toolchain/test.sh --profile ci --suites "$SUITES"
+      - name: No affected runtime suites
+        if: steps.select.outputs.full == 'false' && steps.select.outputs.suites == ''
+        run: echo 'No runtime suite reaches a changed file and no canary is registered; core already ran.'
+
+  game-runtime:
+    name: game-runtime (${{ matrix.shard }}/4)
+    needs: [game-core, game-affected]
+    # Pull requests and the merge queue never run the shards (minimum selection).
+    # A manual dispatch, a schedule and the nightly call run them.
+    if: >-
+      ${{ !cancelled() && needs.game-core.result == 'success' && needs.game-core.outputs.game == 'true' &&
+      github.event_name != 'pull_request' && github.event_name != 'merge_group' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      shard1: ${{ steps.complete.outputs.shard1 }}
+      shard2: ${{ steps.complete.outputs.shard2 }}
+      shard3: ${{ steps.complete.outputs.shard3 }}
+      shard4: ${{ steps.complete.outputs.shard4 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      TOOLCHAIN_CACHE: ${{ github.workspace }}/../sirens-song-toolchain
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Resolve editor directory for download
+        shell: bash
+        run: |
+          echo "EDITOR_DIR=$(realpath -m -s "$TOOLCHAIN_CACHE/bin")" >> "$GITHUB_ENV"
+          echo "TIMES_FILE=$(realpath -m -s "$TOOLCHAIN_CACHE/artifacts/suite-times.tsv")" >> "$GITHUB_ENV"
+      - name: Retrieve verified editor
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: game-smoke-editor
+          path: ${{ env.EDITOR_DIR }}
+      - name: Import on this runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x "$TOOLCHAIN_CACHE/bin/godot"
+          echo "$TOOLCHAIN_CACHE/bin" >> "$GITHUB_PATH"
+          export PATH="$TOOLCHAIN_CACHE/bin:$PATH"
+          mkdir -p artifacts
+          scripts/toolchain/headless.sh --editor --import --quit 2>&1 | tee artifacts/pr-import.log
+          if grep -nE 'SCRIPT ERROR:|(^|[[:space:]])ERROR:' artifacts/pr-import.log; then exit 1; fi
+      - name: Validate navigation, recovery and touch runtime partition
+        shell: bash
+        run: scripts/toolchain/test.sh --profile ci --skip-core --shard ${{ matrix.shard }}
+      - name: Record completed partition
+        id: complete
+        run: echo 'shard${{ matrix.shard }}=success' >> "$GITHUB_OUTPUT"
+      - name: Share per-suite wall times
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: suite-times-${{ matrix.shard }}
+          path: ${{ env.TIMES_FILE }}
+          if-no-files-found: ignore
+          retention-days: 7
+
+  game-smoke:
+    name: game-smoke
+    needs: [game-core, game-affected, game-runtime]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require core plus affected suites or every runtime shard, or the skip each event allows
+        env:
+          EVENT: ${{ github.event_name }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          CORE_RESULT: ${{ needs.game-core.result }}
+          GAME_CHANGED: ${{ needs.game-core.outputs.game }}
+          AFFECTED_RESULT: ${{ needs.game-affected.result }}
+          AFFECTED_FULL: ${{ needs.game-affected.outputs.full }}
+          RUNTIME_RESULT: ${{ needs.game-runtime.result }}
+          SHARD1: ${{ needs.game-runtime.outputs.shard1 }}
+          SHARD2: ${{ needs.game-runtime.outputs.shard2 }}
+          SHARD3: ${{ needs.game-runtime.outputs.shard3 }}
+          SHARD4: ${{ needs.game-runtime.outputs.shard4 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "event=$EVENT draft=$DRAFT core=$CORE_RESULT game=$GAME_CHANGED" \
+            "affected=$AFFECTED_RESULT/$AFFECTED_FULL runtime=$RUNTIME_RESULT"
+          shards() {
+            [[ "$RUNTIME_RESULT" == success ]]
+            for result in "$SHARD1" "$SHARD2" "$SHARD3" "$SHARD4"; do
+              [[ "$result" == success ]]
+            done
+          }
+          if [[ "$EVENT" == pull_request && "$DRAFT" == true ]]; then
+            [[ "$CORE_RESULT" == skipped && "$AFFECTED_RESULT" == skipped && "$RUNTIME_RESULT" == skipped ]]
+            echo 'Draft pull request: game jobs run once it is marked ready for review.'
+            exit 0
+          fi
+          [[ "$CORE_RESULT" == success ]]
+          case "$GAME_CHANGED" in
+            true)
+              if [[ "$EVENT" == pull_request ]]; then
+                # Minimum selection only; the shards never run for a pull request.
+                [[ "$AFFECTED_RESULT" == success && "$AFFECTED_FULL" == false && "$RUNTIME_RESULT" == skipped ]]
+              elif [[ "$EVENT" == merge_group ]]; then
+                [[ "$AFFECTED_RESULT" == skipped && "$RUNTIME_RESULT" == skipped ]]
+              else
+                # A manual dispatch, a schedule or the nightly call: all four shards.
+                [[ "$AFFECTED_RESULT" == skipped ]]
+                shards
+              fi
+              ;;
+            false) [[ "$AFFECTED_RESULT" == skipped && "$RUNTIME_RESULT" == skipped ]] ;;
+            *) echo 'Missing change-detection result' >&2; exit 1 ;;
+          esac
