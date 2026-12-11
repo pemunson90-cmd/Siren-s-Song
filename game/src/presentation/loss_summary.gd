@@ -61,7 +61,7 @@ static func article(word:String)->String:
 	return "An" if word.substr(0,1) in ["A","E","I","O","U"] else "A"
 static func line(sim)->String:
 	if sim.outcome!="lost":return ""
-	if life_support_out(sim):return "Life support ran out before Quietus reached recovery."
+	if life_support_out(sim):return "Quietus ran out of air."
 	if beam_struck(sim):
 		var id=beam_contact(sim)
 		if id>=0:
@@ -75,5 +75,5 @@ static func line(sim)->String:
 			return BEAM_LINE%[article(word),word,Compass.word(across).to_lower(),roundi(across.length()/10.)*10]
 		return BEAM_LINE_UNPLACED
 	var hull=sim.get("hull")
-	if (hull is float or hull is int) and hull<=0:return "Quietus lost its remaining hull before reaching recovery."
-	return "Quietus did not reach recovery. Earlier campaign records remain safe."
+	if (hull is float or hull is int) and hull<=0:return "Quietus lost its hull."
+	return "Quietus did not reach recovery."

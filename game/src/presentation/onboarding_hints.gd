@@ -168,7 +168,21 @@ func _wanted(warning: bool = false) -> String:
 	if not seen("drone") and Text.applies("drone", op) and seen("move") and seen("pause") and sim.elapsed > 4.0 and _drone_moment() and not sim.paused: return "drone"
 	return PricedHints.wanted(sim, op, seen)
 # WP-106: a tip's text with its "time is stopped" sentence removed (or reworded) once time runs.
+const INNER_TIPS={
+ "ping":"Ping shows nearby rock and Sirens, but they can hear it.",
+ "move":"Select a craft in the dock, then tap open water to set its route.",
+ "pause":"Tap Pause to plan or inspect without advancing time.",
+ "drone":"Send a drone ahead to scout.",
+ "sweep":"Put rock between your craft and the searching Siren.",
+ "warning":"Break line of sight before the lock timer ends.",
+ "noise":"Use Silent to move more quietly.",
+ "first_depth":"Your craft stops and is exposed at both depths while crossing.",
+ "first_emit":"Quietus pings for free, but drones use battery.",
+ "first_research":"Recovered material unlocks research.",
+ "first_field_tool":"Hold a tool to see what it does."
+}
 func _live_text(id: String, stopped: bool) -> String:
+	if host.mission_hud.inner_layout() and INNER_TIPS.has(id):return INNER_TIPS[id]
 	var text: String = Text.hint_text(id)
 	var swap: Array = Words.TEXT.hint_run_swaps.get(id, [])
 	if not stopped and not swap.is_empty(): text = text.replace(swap[0], swap[1])
@@ -191,7 +205,7 @@ func _seat_width(card_width: float, h: float, font: int) -> void:
 	panel.custom_minimum_size = Vector2(card_width, 0); panel.reset_size()
 # avoid: rectangles (this control's coordinates) the card must stay off: the craft, their labels, the Hunt chip.
 # bottom: the lowest y the card may reach (the top of the status strip); -1 = the bottom of bounds.
-func refresh(bounds: Vector2, h: float, font: int, top: float, avoid: Array = [], bottom: float = -1.0) -> void:
+func refresh(bounds: Vector2, h: float, font: int, top: float, avoid: Array = [], bottom: float = -1.0, strict_column:bool=false) -> void:
 	var sim = host.sim
 	if host.screen != "mission":
 		panel.hide(); return
@@ -238,7 +252,9 @@ func refresh(bounds: Vector2, h: float, font: int, top: float, avoid: Array = []
 	var body: String = _live_text(current, sim.paused)
 	for id in joined: body += "\n" + _live_text(id, sim.paused)
 	if not extra_line.is_empty(): body += "\n" + extra_line
-	if sim.paused: body += "\n" + Words.TEXT.hint_stopped
+	if host.mission_hud.inner_layout():
+		body=preload("res://src/presentation/public_copy.gd").short_hud(body)
+	elif sim.paused: body += "\n" + Words.TEXT.hint_stopped
 	label.text = body
 	label.add_theme_font_size_override("font_size", font); dismiss_button.add_theme_font_size_override("font_size", font)
 	dismiss_button.custom_minimum_size = Vector2(h * 1.4, h)
@@ -267,4 +283,10 @@ func refresh(bounds: Vector2, h: float, font: int, top: float, avoid: Array = []
 			if _clear(Rect2(spots[0], panel.size), area, avoid): placed_at = spots[0]; break
 		if placed_at != spots[0]:
 			_seat_width(width, h, font)
+	if strict_column:
+		# Do not accept the default overlaid seat when the constrained column is full.
+		var chart:=Rect2(12.,placed_top,maxf(0.,bounds.x-24.),maxf(0.,bottom-placed_top-12.))
+		var seat:=preload("res://src/presentation/chart_label_layout.gd").seat(placed_at,panel.size,chart,avoid)
+		if not seat.has_area():panel.hide();return
+		placed_at=seat.position
 	panel.position = placed_at; panel.show(); move_to_front()

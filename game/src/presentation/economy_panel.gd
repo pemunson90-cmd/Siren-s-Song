@@ -238,7 +238,10 @@ static func dive_block(host)->Array:
 	out.append(Words.CAMPAIGN_BALANCE%_words(e.stock).replace("free","nothing"))
 	return out
 static func debrief_block(host)->void:
-	for line in dive_block(host):host._menu_text(line,17)
+	for line in dive_block(host):
+		if line==Words.CAMPAIGN_TITLE:continue
+		var compact:String=preload("res://src/presentation/public_copy.gd").short_hud(line)
+		host._menu_text("• "+compact,17)
 # ---- the supplies screen -----------------------------------------------------
 # WP-62: on a wide screen what you hold and what the next launch costs are the left column, and the repairs and
 # purchases the right (PrepColumns, as on Fittings). A narrow screen keeps the one list in its old order.

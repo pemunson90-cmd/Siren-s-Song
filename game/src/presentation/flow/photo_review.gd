@@ -25,6 +25,27 @@ static func show_best_frame(host)->void:
 	plate.title="BEST SINGLE FRAME · %d%%"%roundi(float(shot.q)*100)
 	plate.custom_minimum_size=Vector2(minf(420.0,host.size.x*0.7),minf(190.0,host.size.y*0.22));plate.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 	host.panel_box.add_child(plate)
+# The grade and pay stay in reading order; place the same photograph beside
+# them on square/wide debriefs and stack them on narrow windows.
+static func debrief_photo_pair(host)->void:
+	var column=host.panel_box
+	var start:int=column.get_child_count()
+	show_photo_grade(host,host.sim.mission.objectives)
+	show_best_frame(host)
+	preload("res://src/presentation/photo_pay/photo_pay.gd").debrief(host)
+	var frame=column.get_node_or_null(BEST_FRAME_NODE)
+	if frame==null:return
+	var pair:=BoxContainer.new();pair.name="DebriefPhotoPair";pair.vertical=host.size.x<host.size.y
+	pair.add_theme_constant_override("separation",16)
+	var lines:=VBoxContainer.new();lines.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	lines.add_theme_constant_override("separation",8);pair.add_child(lines)
+	var entries:Array=column.get_children().slice(start)
+	column.add_child(pair)
+	for node in entries:
+		if node==frame:continue
+		node.custom_minimum_size.x=0.;node.size_flags_horizontal=Control.SIZE_EXPAND_FILL;node.reparent(lines,false)
+	frame.custom_minimum_size.x=minf(340.,host.size.x*.28)
+	frame.reparent(pair,false)
 static func merge_shots(host, key:String) -> void:
 	var entry:Dictionary=host.recovered_evidence[key]
 	var shots:Array=entry.get("shots",[]).duplicate(true)

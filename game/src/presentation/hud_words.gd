@@ -151,25 +151,25 @@ const TEXT={
 	"replace_none": "%s has no route to replace · tap water to set one",
 	"replace_done": "%s · route cleared · tap water to plot a new one · UNDO restores it",
 	# WP-128: the standing NEXT line (presentation/next_step.gd): one imperative sentence from the dive's own objective and recovery state.
-	"next_search_unknown": "NEXT: search the dashed area, then photograph the source",
-	"next_search": "NEXT: search the dashed area for %s",
-	"next_machine_reach": "NEXT: WORK at %s (in reach of %s)",
-	"next_machine_far": "NEXT: WORK at %s: bring a craft within %d m",
-	"next_photo_reach": "NEXT: photograph %s (in reach of %s)",
-	"next_photo_far": "NEXT: photograph %s: bring a craft within %d m",
-	"next_listen_reach": "NEXT: listen at %s (in reach of %s)",
-	"next_listen_far": "NEXT: listen at %s: bring a craft within %d m",
-	"next_transmit": "NEXT: transmit from %s: settle under %d m/s inside the sector",
-	"next_open_job": "NEXT: finish the open job on the chart, then return to extraction",
-	"next_carrier": "NEXT: bring %s into the %s (%d m): it carries %s",
-	"next_salvage": "NEXT: salvage %s with a craft in range, then bring it to the %s",
-	"next_material": "NEXT: bring the material carrier into the %s (%d m), settled in MIDDLE",
-	"next_ring": "NEXT: bring Quietus into the %s (%d m)",
+	"next_search_unknown": "NEXT: Search the dashed area for a photo target.",
+	"next_search": "NEXT: Search the dashed area for %s.",
+	"next_machine_reach": "NEXT: Use Work at %s with %s.",
+	"next_machine_far": "NEXT: Move within range of %s (%d m).",
+	"next_photo_reach": "NEXT: Photograph %s with %s.",
+	"next_photo_far": "NEXT: Move within %s photo range (%d m).",
+	"next_listen_reach": "NEXT: Listen at %s with %s.",
+	"next_listen_far": "NEXT: Move within listening range of %s (%d m).",
+	"next_transmit": "NEXT: Transmit from %s below %d m/s.",
+	"next_open_job": "NEXT: Finish the marked job before extraction.",
+	"next_carrier": "NEXT: Bring %s to %s (%d m) to recover %s.",
+	"next_salvage": "NEXT: Bring %s to %s after salvage.",
+	"next_material": "NEXT: Bring the carrier to %s (%d m) at middle depth.",
+	"next_ring": "NEXT: Bring Quietus to %s (%d m).",
 	"next_ring_name": "EXTRACTION",
-	"next_rise": "NEXT: rise to %s to recover",
-	"next_sink": "NEXT: sink to %s to recover",
-	"next_settle": "NEXT: let the depth change finish in %s to recover",
-	"next_slow": "NEXT: slow Quietus under %d m/s to recover",
+	"next_rise": "NEXT: Rise to %s for recovery.",
+	"next_sink": "NEXT: Dive to %s for recovery.",
+	"next_settle": "NEXT: Wait for %s depth before recovery.",
+	"next_slow": "NEXT: Slow below %d m/s to recover.",
 	"opening_prefix": "Drones aboard.",	# simulation.gd's launch message; the strip leaves it out while a NEXT line exists
 	"next_keep": ["Depth change", "Investigation heard", "RAW BUFFER aboard"],	# situational standing lines that stay in place of NEXT
 	# WP-149: the header air chip (air_chip.gd): "AIR" over the time left; "AIR LOW" under a quarter of a tank.
@@ -199,7 +199,7 @@ const TEXT={
 	"depart_source": "%s is not open yet · locate %s first",
 	"depart_records": "%s is not open yet · the required records are not all recorded",
 	# WP-174: a required signal source that no craft has located yet (Wake Crossing: the return receiver), and the NEXT line for it.
-	"next_locate_source": "NEXT: locate %s · listen from another position or use SURVEY",
+	"next_locate_source": "NEXT: Use Survey or listen elsewhere for %s.",
 	"work_locate_pod": "locate the occupied pod at the air-pocket window · listen from another position or use SURVEY",
 	"work_winch_pod": "WINCH the occupied pod",
 	"work_land_witness": "LAND WITNESS at %s in MIDDLE",
@@ -374,7 +374,7 @@ static func point_row(number:int,goal:Dictionary,drone:bool)->String:
 # current setting": SAME, on the button, in the rows and in the help line (the route's own mode key is "inherit").
 const PROGRAM_MODES={"inherit": "SAME", "silent": "SILENT", "cruise": "CRUISE"}
 const PROGRAM_MODES_DRONE={"inherit": "SAME", "silent": "QUIET42", "cruise": "TRANSIT96"}
-const PROGRAM_HELP="TO: how %s travels to this point; SAME keeps its current setting.\nAT: STOP halts there first; PASS carries straight on."
+const PROGRAM_HELP="Set how %s travels and whether it stops."
 # Number, speed, stop, then how far and which way the point lies from the point before it (the craft for the first).
 const PROGRAM_ROW="%d · %s · %s · %d m, bearing %03d°"
 const PROGRAM_PAN="DRAG TO PAN"

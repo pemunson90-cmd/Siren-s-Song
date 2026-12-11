@@ -20,3 +20,15 @@ static func present(text:String)->String:
    else:names[key]=key.replace("_"," ")
   out+=text.substr(cursor,found.get_start()-cursor)+str(names[key]);cursor=found.get_end()
  return (out+text.substr(cursor)).replace(String.chr(0x2014),", ")
+
+# Do not discard any fact in an inherited status message. In short HUD copy,
+# present its first pair together and put the rest on their own lines.
+static func short_hud(text:String)->String:
+ var rows:=PackedStringArray()
+ for line in present(text).split("\n"):
+  var parts:=line.split(" · ",false)
+  if parts.size()>2:
+   rows.append(parts[0]+" · "+parts[1])
+   for i in range(2,parts.size()):rows.append(parts[i])
+  else:rows.append(line)
+ return "\n".join(rows)

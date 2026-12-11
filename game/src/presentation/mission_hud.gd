@@ -1048,7 +1048,7 @@ func refresh():
   intent.visible=true
   var compact_note:String=current_message if (host.decoy_armed or host.knock_armed) else strip_standing if not strip_standing.is_empty() else current_message
   if compact_note.is_empty():compact_note=guard.tap_mode_text()
-  intent.text=compact_note
+  intent.text=preload("res://src/presentation/public_copy.gd").short_hud(compact_note.trim_prefix("NEXT: "))
  _fit_intent()
  QuickOrders.sync(self)  # Pat, 10 Dec 2026 ("Yes to all", side by side items 1 and 4): the row sits on the fitted strip
  var aid_font=maxi(14,roundi(touch_height*.26*text_scale))

@@ -354,6 +354,15 @@ static func stats_line(sim)->String:
 	# WP-97: life support is time left at the base drain, the same words as the pause plate and the craft readout.
 	return "Dive time %02d:%02d  /  Hull %d%%  /  Life support %s"%[elapsed/60,elapsed%60,roundi(sim.hull),preload("res://src/presentation/oxygen_reading.gd").text(sim)]
 
+# Separate the same recorded facts into scan-friendly rows.
+static func debrief_vitals(sim)->String:
+	var elapsed:=int(sim.elapsed)
+	var fleet:=PackedStringArray()
+	for id in range(1,sim.units.size()):
+		var u:Dictionary=sim.units[id]
+		fleet.append("%s: %s"%[u.name,"aboard" if sim.DroneBay.aboard(u) else "lost" if not u.alive else "in water"])
+	return "\n".join(["• Hull: %d%%"%roundi(sim.hull),"• Fleet: "+", ".join(fleet),"• Dive: %02d:%02d / Air: %s"%[elapsed/60,elapsed%60,preload("res://src/presentation/oxygen_reading.gd").text(sim)]])
+
 # The expedition debrief owns its own text; give it the same single line, in place when it already has one.
 static func expedition_stats(host)->void:
 	if host.screen not in ["debrief","ending"]:return
@@ -403,9 +412,8 @@ static func debrief(host) -> void:
 		host.EarlyReward.debrief(host)
 		host.BlackwaterDelivery.debrief(host)
 		host.ModuleRecovery.debrief(host)
-		host._show_photo_grade(host.sim.mission.objectives);PhotoReview.show_best_frame(host)
-		preload("res://src/presentation/photo_pay/photo_pay.gd").debrief(host)
-		host._menu_text(stats_line(host.sim),17)
+		PhotoReview.debrief_photo_pair(host)
+		host._menu_text(debrief_vitals(host.sim),17)
 		preload("res://src/presentation/damage_log/damage_log.gd").debrief(host)
 		if host.mission_index==5:
 			host._menu_text("YOUR FIELD RECORD · ACROSS DIVES",14)
@@ -417,7 +425,7 @@ static func debrief(host) -> void:
 			if 6 in host.ExpeditionCampaign.available(host.completed,host.expedition):host._button(host.panel_box,"BEYOND THE WARNING / THE DIVERGENCE",func():host._briefing(6),"expedition6")
 		else: host._button(host.panel_box,"NEXT DIVE",func(): host._briefing(host.mission_index+1),"next_dive")
 	else:
-		host._menu_text("SIGNAL LOST",32); host._menu_text(host.sim.message,22); lift_at=host.panel_box.get_child_count(); host._menu_text(preload("res://src/presentation/loss_summary.gd").line(host.sim),17); host._menu_text(stats_line(host.sim),17); EconomyPanel.debrief_block(host); preload("res://src/presentation/death_cause/cause_log.gd").debrief(host); preload("res://src/presentation/damage_log/damage_log.gd").debrief(host); var shots_text:String=PhotoReview.loss_photo_lines(host); if not shots_text.is_empty():host._menu_text(shots_text,17)
+		host._menu_text("SIGNAL LOST",32); host._menu_text(host.sim.message,22); lift_at=host.panel_box.get_child_count(); host._menu_text(preload("res://src/presentation/loss_summary.gd").line(host.sim),17); host._menu_text(debrief_vitals(host.sim),17); EconomyPanel.debrief_block(host); preload("res://src/presentation/death_cause/cause_log.gd").debrief(host); preload("res://src/presentation/damage_log/damage_log.gd").debrief(host); var shots_text:String=PhotoReview.loss_photo_lines(host); if not shots_text.is_empty():host._menu_text(shots_text,17)
 		host._menu_text(PhotoReview.loss_note(host,not shots_text.is_empty()),17)
 		host.BlackwaterDelivery.debrief(host)
 		host.ModuleRecovery.debrief(host)

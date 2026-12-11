@@ -8,14 +8,14 @@ extends RefCounted
 static var enabled:=true
 const TEXT:={
 	# WP-109: the head says what the pay is (intel, never scrap or cells) and each row gives its figures: frame quality, intel value, the needed value.
-	"head":"PHOTO PAY · film earns intel for the archive, not scrap or cells",
-	"record":"%s · grade %s %d%% frame quality · %s",
+	"head":"• Photos: intel only",
+	"record":"%s: %s (%d%%) / %s",
 	"credited":"INTEL %s %d%%",
 	"unused":"%s · kept in the archive; it opens no camera research and marks no chart",
 	"kept":"%s %d%% · archive already holds %d%% from dive %d",
 	"none":"no intel detail on film",
 	"cut":"CAMERA RESEARCH · %s cut from %s %d%%",
-	"short":"CAMERA RESEARCH · %s needs %s at %d%% · best %d%%",
+	"short":"%s needs %s at %d%% (best: %d%%)",
 	"chart":"LATER CHARTS · %s marks dive %s",
 	"chart_pending":"LATER CHARTS · %s needs more detail in the recovered archive",
 	"archive":"PAID · %s",

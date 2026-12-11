@@ -20,7 +20,9 @@ static func apply(hud)->void:
   if hud.has_meta(AXES):hud.remove_meta(AXES)
   return
  var sim=hud.host.sim
- for label in [hud.host.detail_label,hud.intent,hud.instrument_info]:label.text=Copy.present(sim,label.text)
+ for label in [hud.host.detail_label,hud.intent,hud.instrument_info]:
+  label.text=Copy.present(sim,label.text)
+  if hud.inner_layout():label.text=preload("res://src/presentation/public_copy.gd").short_hud(label.text)
  if Expedition.active(sim):
   var receiver=-1 if hud.host.advanced_orders else sim.selected
   var count=Expedition.measurements(sim,receiver).size()
