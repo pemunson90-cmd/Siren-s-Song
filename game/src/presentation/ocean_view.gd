@@ -1,4 +1,5 @@
 extends Control
+const LabelLayout=preload("res://src/presentation/chart_label_layout.gd")
 const Names=preload("res://src/names.gd")
 const Palette=preload("res://src/presentation/accessibility/palette.gd")
 const UiStyle=preload("res://src/presentation/ui_style.gd")
@@ -308,17 +309,25 @@ func stable_chart_rect()->Rect2:
 	# right part of the chart. Neither moves or rescales the chart (no camera jump when it opens or folds); labels and taps stay
 	# off the panel through label_fit_rect, the blocked rects and optical_feed.blocks_point. Transient command docks and camera
 	# availability never move the chart under a tap either (critic 14 Nov: the chart filled 55% of the inner screen).
+	if presenting_mission and LabelLayout.near_square(size) and optical_feed!=null:
+		var touch:float=optical_feed.touch_height
+		var text_scale:float=preload("res://src/presentation/frontend/frontend_settings.gd").text_scale()
+		var top:=LabelLayout.header_bottom(touch,text_scale)
+		return Rect2(0.,top,maxf(1.,size.x),maxf(1.,LabelLayout.dock_top(size.y,touch,text_scale)-top))
 	return Rect2(Vector2.ZERO,Vector2(maxf(1.,size.x),size.y))
 func _sync_camera() -> void:
 	var chart=stable_chart_rect()
 	var lane:=(minf(size.x*.52,optical_feed.preferred_width()) if optical_feed!=null else size.x*.52)+28.
+	var inner:=presenting_mission and LabelLayout.near_square(size)
+	if inner and (optical_feed==null or not optical_feed.visible or optical_feed.compact or optical_suppressed):lane=0.
 	chart_camera.follow_width=maxf(1.,size.x-lane);chart_camera.follow_reserve=lane
 	# WP-129: a craft at the chart's bottom edge stays above the status strip. The reserve only grows within one dive, so a longer
 	# message never moves the chart under a tap.
 	if not is_same(_strip_sim,sim):_strip_sim=sim;_strip_reserve=0.
 	# WP-141: while a panel is open the reserve holds, so opening one never moves the chart under the player's finger (it may grow again once the panel closes).
 	if status_floor>0. and not panel_open:_strip_reserve=maxf(_strip_reserve,size.y-status_floor)
-	chart_camera.follow_bottom=_strip_reserve
+	chart_camera.follow_bottom=0. if inner else _strip_reserve
+	chart_camera.fill_tactical=inner
 	chart_camera.configure(chart.size,world_size(),chart.position)
 	if chart_camera.mode=="follow" and sim!=null:chart_camera.follow(sim.units[sim.selected].pos)
 	world_scale=chart_camera.scale;world_offset=chart_camera.offset
