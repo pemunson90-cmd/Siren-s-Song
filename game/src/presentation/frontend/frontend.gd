@@ -299,6 +299,7 @@ func _settings_screen() -> void:
 	if settings_page == "audio": _audio_page(boxes)
 	if settings_page == "display": _display_page(boxes)
 	if settings_page == "controls": _controls_page(boxes)
+	if settings_page == "balance": _into(boxes[0], _balance_rows) # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7)
 	_into(boxes[1], _settings_actions)
 	if embedded_settings:host.call_deferred("_layout")
 func _settings_actions() -> void:
@@ -388,6 +389,13 @@ func _control_touch() -> void:
 	_text("Pulses cover lock, sweeper warning, film empty, loss, impact, torpedo launch, recovery and shutter.", 14)
 	_choice_setting("DRAG SENSITIVITY · distance before a touch counts as a drag", "drag_preset", "drag_preset", Depth.DRAG_LABELS, 0)
 	_choice_setting("LONG-PRESS DELAY · hold a tool for its help", "hold_preset", "hold_preset", Depth.HOLD_LABELS, 0)
+# Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): BALANCE TESTS, each toggle with its hint.
+func _balance_rows() -> void:
+	_text(Depth.PAGE_LABELS.balance, 17)
+	_text(Depth.BALANCE_NOTE, 14)
+	for row in Depth.BALANCE_TOGGLES:
+		_toggle_row(row[0], row[1])
+		_text(row[2], 14)
 func _toggle_row(key: String, label: String) -> void:
 	_button("%s: %s" % [label, "ON" if values[key] else "OFF"], func(): _set_value(key, not values[key]); _settings_screen(), "setting_" + key)
 func _toggle_mute()->void:

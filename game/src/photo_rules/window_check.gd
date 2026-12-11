@@ -12,11 +12,12 @@ extends RefCounted
 const Table = preload("res://src/photo_rules/rule_table.gd")
 # Distance at which a craft is taken to be in position when it has no route, metres.
 const STANDOFF := 100.0
+const BalanceToggles = preload("res://src/simulation/balance_toggles.gd") # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7)
 
 static func craft_speed(u: Dictionary, uid: int) -> float:
 	if uid > 0:
 		return float(Table.CRAFT_SPEED.drone)
-	return float(Table.CRAFT_SPEED.silent) if u.get("silent", false) else float(Table.CRAFT_SPEED.cruise)
+	return BalanceToggles.silent_speed() if u.get("silent", false) else float(Table.CRAFT_SPEED.cruise) # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): slower silent running toggle
 # Seconds for the craft to reach `target` along its route, or straight at it.
 static func arrival(u: Dictionary, uid: int, target: Vector2) -> float:
 	var speed: float = craft_speed(u, uid)

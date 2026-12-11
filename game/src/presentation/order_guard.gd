@@ -224,7 +224,7 @@ func _fit_panel() -> void:
 	if not panel.visible or host == null: return
 	panel.reset_size()
 	var hud = host.mission_hud
-	var floor_y: float = hud.intent.position.y if hud.intent.visible else host.size.y
+	var floor_y: float = hud.card_floor() # Pat, 10 Dec 2026 ("Yes to all", side by side item 4): above the strip and the quick order row
 	place(host.ocean.chart_width(), floor_y, host.ui_touch_height)
 	# The deferred fit can move the bar after mission_hud's own overlap check; the tip card yields as it does there.
 	if hud.hints.panel.visible and hud.hints.panel.get_global_rect().intersects(panel.get_global_rect()): hud.hints.panel.hide()

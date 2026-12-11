@@ -3,6 +3,7 @@ extends RefCounted
 # (reduced motion, haptics, contrast) without a reference to the frontend.
 const SettingsStore = preload("res://src/persistence/settings_store.gd")
 const Depth = preload("res://src/presentation/frontend/settings_depth.gd")
+const BalanceToggles = preload("res://src/simulation/balance_toggles.gd") # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7)
 static var current: Dictionary = SettingsStore.DEFAULTS.duplicate()
 static func master_db(v: float) -> float:
 	return linear_to_db(maxf(0.001, v))
@@ -17,6 +18,9 @@ static func vibrate(ms: int) -> bool:
 	return true
 static func apply(values: Dictionary, host: Control = null) -> void:
 	current = SettingsStore.sanitize(values)
+	var balance := {} # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): hand the balance test toggles to the simulation
+	for key in BalanceToggles.KEYS: balance[key] = current.get(key, false)
+	BalanceToggles.values = balance
 	Engine.max_fps = current.frame_cap
 	AudioServer.set_bus_volume_db(0, master_db(current.master))
 	AudioServer.set_bus_mute(0, current.master <= 0.0)

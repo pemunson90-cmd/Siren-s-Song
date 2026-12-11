@@ -26,6 +26,9 @@ const WarningChain=preload("res://src/presentation/warning_chain_view.gd")
 const Rendezvous=preload("res://src/presentation/rendezvous_view.gd")
 # THREAT READ seam: shutter reach, lock countdown chips and drone loss marks (threat_read/).
 const ThreatRead=preload("res://src/presentation/threat_read/threat_read.gd")
+# Pat, 10 Dec 2026 ("Yes to all", side by side items 2, 5, 6, 8a): bubbles, marine snow, screw, wake and idle motion.
+const WaterMotion=preload("res://src/presentation/water_motion.gd")
+var water_motion=WaterMotion.new()
 var sim
 var presenting_mission=true
 var optical_feed
@@ -330,6 +333,7 @@ func fit_chart() -> void:
 	chart_camera.fit(); _sync_camera(); queue_redraw()
 func _process(dt: float) -> void:
 	phase+=dt; camera_flash=Palette.pulse(maxf(0,camera_flash-dt),minf(.08,maxf(0,camera_flash-dt)));_sync_camera()
+	if sim!=null and presenting_mission:water_motion.step(sim,quality_tier) # Pat, 10 Dec 2026 ("Yes to all", side by side items 2, 6, 8a)
 	if optical_feed!=null:
 		optical_feed.sim=sim; var viewfinder:bool=not optical_suppressed and presenting_mission and sim!=null and sim.outcome.is_empty() and optical_feed.viewfinder_visible(sim)
 		# A warning never opens the viewfinder by itself (a Siren coming into view makes it a subject); it waits, unless a shot is live.
@@ -528,6 +532,7 @@ func _draw() -> void:
 	high=high.min(Vector2i(region/float(FOG_CELL)))
 	if earned.is_empty():_draw_fog(low,high,region)
 	if not earned.is_empty():EarnedChart.draw_survey_edge(self,earned,world_scale) # WP-135
+	water_motion.draw_snow(self,region,sim.elapsed,quality_tier) # Pat, 10 Dec 2026 ("Yes to all", side by side item 5): above the fog, below craft and labels
 	FeatureViews.draw(self)
 	# Sonar rays stop at actual cover, producing explicit acoustic shadows.
 	if earned.is_empty() and sim.ping_time>0:
@@ -567,6 +572,9 @@ func _draw() -> void:
 			draw_arc(decoy_marker,r*.45,0,TAU,24,warn,3.0/world_scale,true)
 			draw_line(decoy_marker-Vector2(r*1.4,0),decoy_marker+Vector2(r*1.4,0),warn,2.0/world_scale)
 			draw_line(decoy_marker-Vector2(0,r*1.4),decoy_marker+Vector2(0,r*1.4),warn,2.0/world_scale)
+	# Pat, 10 Dec 2026 ("Yes to all", side by side items 2 and 6): the wake and stern bubbles sit under every hull and route.
+	water_motion.draw_wakes(self,sim)
+	water_motion.draw_bubbles(self,sim)
 	for i in sim.units.size():
 		var u=sim.units[i]
 		if not u.alive: continue
@@ -623,7 +631,7 @@ func _draw() -> void:
 		var aim=float(c.angle)
 		var observed_target=sim.contact_target(c)
 		if fresh and c.lock>0 and not observed_target.is_empty(): aim=c.pos.angle_to_point(observed_target.pos)
-		_siren(c.pos,aim,fresh,preload("res://src/simulation/contact_identity.gd").contact_type(c),maxf(0,float(c.get("pin_time",0))-(sim.elapsed-c.time)) if fresh else 0.0)
+		_siren(c.pos,aim,fresh,preload("res://src/simulation/contact_identity.gd").contact_type(c),maxf(0,float(c.get("pin_time",0))-(sim.elapsed-c.time)) if fresh else 0.0,int(entry.key))
 		if fresh and c.lock>0:
 			if not observed_target.is_empty() and observed_target.alive and sim.line_clear(c.pos,observed_target.pos):
 				var target:Vector2=observed_target.pos
@@ -843,11 +851,13 @@ func _craft(u: Dictionary,index: int) -> void:
 		draw_line(p+Vector2(-55,-38),p+Vector2(-55,-25),CYAN,2)
 		# 119: persistent selected-craft ring, outside the high-contrast outline.
 		draw_arc(p,84. if index==0 else 36.,0,TAU,48,Color(CYAN,.85),maxf(2.,3./world_scale))
-	draw_set_transform(world_offset+p*world_scale,u.angle,Vector2.ONE*world_scale)
+	# Pat, 10 Dec 2026 ("Yes to all", side by side item 8a): drones sway slowly (drawing only; Quietus and hit areas keep u.angle).
+	draw_set_transform(world_offset+p*world_scale,u.angle+water_motion.craft_sway(sim,index),Vector2.ONE*world_scale)
 	if ArtTable.enabled:
 		var fittings:Dictionary=sim.mission.get("launch_equipment",{})
 		var frame=str(fittings.get("hull","standard")) if index==0 else str(fittings.get("chassis_a" if index==1 else "chassis_b","standard"))
 		Art.craft(self,index,frame)
+		water_motion.draw_screw(self,sim,index) # Pat, 10 Dec 2026 ("Yes to all", side by side item 6): screw turns with engine speed
 	elif index==0:
 		draw_texture_rect_region(quietus,Rect2(-66,-17,132,34),Rect2(60,145,1940,390))
 		if u.vel.length()>8:
@@ -857,7 +867,9 @@ func _craft(u: Dictionary,index: int) -> void:
 		draw_line(Vector2(-9,-6),Vector2(-9,6),Color("b69251"),3)
 		draw_line(Vector2(9,-5),Vector2(9,5),Color("8a9b9d"),1)
 		draw_circle(Vector2(18,0),3,Color("7edfe4")); draw_line(Vector2(-20,-9),Vector2(-16,9),Color("506e77"),2)
-	if ArtTable.enabled and index==0 and u.vel.length()>8:
+	# Pat, 10 Dec 2026 ("Yes to all", side by side item 6): the static streaks are kept behind WaterMotion.LEGACY_STERN_STREAKS;
+	# the fading wake (water_motion.draw_wakes) replaces them.
+	if WaterMotion.LEGACY_STERN_STREAKS and ArtTable.enabled and index==0 and u.vel.length()>8:
 		for n in 3:draw_line(Vector2(-69-n*10,-3-n),Vector2(-75-n*13,-3-n),Color(0.4,0.75,0.75,0.14),2)
 	FeatureViews.draw_carried(self,index)
 	draw_set_transform(world_offset,0,Vector2.ONE*world_scale)
@@ -881,10 +893,14 @@ func selected_heading_marker() -> PackedVector2Array:
 	return PackedVector2Array([bow+side,bow+direction*length,bow-side])
 func _hull_style() -> StyleBoxFlat:
 	var style=StyleBoxFlat.new(); style.bg_color=Color("263841"); style.border_color=Color("627780"); style.set_border_width_all(1); style.set_corner_radius_all(7); return style
-func _siren(p: Vector2,angle: float,fresh: bool,role: String=Names.ROLE_PATROLLER,pin_time: float=0.0) -> void:
+func _siren(p: Vector2,angle: float,fresh: bool,role: String=Names.ROLE_PATROLLER,pin_time: float=0.0,idle_seed: int=0) -> void:
 	var depth=1.0
 	if pin_time>0: depth=1.0-0.58*minf(clampf((8.0-pin_time)/0.8,0,1),clampf(pin_time/0.8,0,1))
-	draw_set_transform(world_offset+p*world_scale,angle,Vector2.ONE*world_scale*depth)
+	# Pat, 10 Dec 2026 ("Yes to all", side by side item 8a): a slow idle sway and breath on fresh silhouettes, the same in
+	# every state (no tell). The swimming Hunter has its own motion. Drawing only; behaviour, speed and detection are untouched.
+	var swimming:bool=role==Names.ROLE_HUNTER and WaterMotion.SWIMMING_HUNTER
+	var idle:Vector3=water_motion.siren_idle(sim.elapsed,idle_seed) if fresh and not swimming else Vector3(0,1,1)
+	draw_set_transform(world_offset+p*world_scale,angle+idle.x,Vector2(idle.y,idle.z)*world_scale*depth)
 	if fresh:
 		# The same original biological material has distinct station/response profiles.
 		var body=Rect2(-67,-40,134,80)
@@ -905,6 +921,9 @@ func _siren(p: Vector2,angle: float,fresh: bool,role: String=Names.ROLE_PATROLLE
 			for n in 6:
 				var spoke=Vector2.from_angle(n*TAU/6);draw_line(spoke*24,spoke*55,Color("d1ad72"),6.)
 			draw_arc(Vector2.ZERO,40,0,TAU,24,Color("b87864"),3.)
+		# Pat, 10 Dec 2026 ("Yes to all", side by side item 8a): the swimming Hunter is checked before the static silhouette
+		# (unreachable since 241d44ea). WaterMotion.SWIMMING_HUNTER=false restores the static one. Reduced Motion holds its pose.
+		elif swimming:Confluence.draw_hunter(self,Palette.motion_phase(sim.elapsed),shade)
 		elif ArtTable.enabled and ArtTable.SHAPES.has(role):Art.siren(self,role,shade)
 		elif role==Names.ROLE_HUNTER:Confluence.draw_hunter(self,sim.elapsed,shade)
 		else:draw_texture_rect(siren_ray,body,false,shade)

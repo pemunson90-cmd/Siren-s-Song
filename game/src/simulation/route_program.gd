@@ -2,6 +2,7 @@ extends RefCounted
 # Operator goals are separate from terrain-avoidance corners. Restore leaves
 # legacy courses intact; runtime safety repair can replace an obstructed leg
 # without changing the accepted destination or later nodes.
+const BalanceToggles=preload("res://src/simulation/balance_toggles.gd") # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7)
 const MODES=["inherit","silent","cruise"]
 const MAX_GOALS=32
 const MAX_UNDO=8
@@ -52,7 +53,7 @@ static func speed(unit:Dictionary,fallback:float,quietus:bool) -> float:
  var mode="inherit" if unit.route.is_empty() else unit.route[0].get("mode","inherit")
  if quietus:
   if mode!="inherit":unit.silent=mode=="silent"
-  return 42.0 if unit.silent else 78.0
+  return BalanceToggles.silent_speed() if unit.silent else 78.0 # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): slower silent running toggle
  if mode!="inherit":unit.drone_drive="quiet" if mode=="silent" else "transit"
  return 42.0 if unit.get("drone_drive","transit")=="quiet" else fallback
 static func arrived(unit:Dictionary,node:Dictionary) -> void:
