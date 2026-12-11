@@ -140,9 +140,16 @@ func run():
   check(g.advanced_orders and h.page=="tools" and g.sim.snapshot()==before,"disabled wedge stays visible and consumes a separate tap without spend or route")
   for edge_page in ["craft","object"]:
    h.open(edge_page,{"kind":"craft" if edge_page=="craft" else "objective","unit":g.sim.selected,"index":0,"name":"SITE","pos":g.ocean.map_position(Vector2.ZERO)});await settle()
-   var radius=h.ring_radius+h.touch_height*.6;var annulus=Rect2(h.global_position+h.center-Vector2.ONE*radius,Vector2.ONE*radius*2)
+   var radius:float=h.ring_radius+h.touch_height*.6
+   var center:Vector2=h.global_position+h.center
+   var axes:Vector2=Vector2.ONE*radius
+   if h.has_meta("status_radial_axes"):axes=h.get_meta("status_radial_axes")*radius/h.ring_radius
    var pause:Rect2=g.pause_button.get_global_rect()
-   var clear:bool=not h.order_dock.get_global_rect().intersects(pause) if h.order_dock.visible else not annulus.intersects(pause) and h.ring_buttons.all(func(b):return not b.get_global_rect().intersects(pause))
+   # A rectangle circumscribing an ellipse can intersect the header even
+   # when the painted ring and every physical target are both clear.
+   var near:Vector2=center.clamp(pause.position,pause.end)
+   var ring_clear:=((near-center)/axes).length_squared()>=1.
+   var clear:bool=not h.order_dock.get_global_rect().intersects(pause) if h.order_dock.visible else ring_clear and h.ring_buttons.all(func(b):return not b.get_global_rect().intersects(pause))
    check(clear,"top-edge craft/object surface keeps its visible panel or annulus clear of PAUSE")
   # WP-36: a long single line wraps to the chord at its own height instead of being cut at the disc edge.
   h.open("object",{"kind":"objective","unit":g.sim.selected,"index":0,"name":"UNKNOWN SIGNAL SOURCE AREA BEYOND THE SOUTHERN SHELF","pos":g.ocean.map_position(h.size*.5)});await settle()
