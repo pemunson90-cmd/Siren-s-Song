@@ -85,8 +85,7 @@ static func sync(hud)->void:
   cell.tooltip_text=explanation(view) if view.active else ""
   cell.add_theme_color_override("font_color",tone(view,float(hud.host.sim.elapsed)) if view.active else UiStyle.TEXT)
   cell.show()
-  if view.active:change_note(hud,cell);intro(hud,cell)
-  else:_hide_notes(hud)
+  _hide_notes(hud) # the fixed chip owns Hunt status; no duplicate toast
   return
  var button=_button(hud) if view.active else (hud.get_meta(CHIP) if hud.has_meta(CHIP) else null)
  if is_instance_valid(button):button.disabled=false

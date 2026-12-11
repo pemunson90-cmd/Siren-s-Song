@@ -13,6 +13,29 @@ var navigation_font_size=14
 var view_report_pending=false
 # Presentation navigation intent, independent of layout-driven camera changes.
 var navigation_revision=0
+var label_plates:Array=[]
+var label_obstacles:Array=[]
+const LabelLayout=preload("res://src/presentation/chart_label_layout.gd")
+
+func preview_label_bounds()->Rect2:
+ return Rect2(Vector2.ZERO,size).intersection(chart_rect()).grow(-6.)
+
+func _chart_label(marker:Vector2,offset:Vector2,text:String,ink:Color)->void:
+ if not Rect2(Vector2.ZERO,size).grow(28.).has_point(marker):return
+ var chart:=preview_label_bounds()
+ if not chart.has_area():return
+ var font:=ThemeDB.fallback_font
+ var fs:int=navigation_font_size
+ var words:=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs)
+ var width:=minf(chart.size.x,words.x+8.)
+ var wrap:=TextServer.BREAK_MANDATORY|TextServer.BREAK_WORD_BOUND|TextServer.BREAK_ADAPTIVE
+ var height:=font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,maxf(1.,width-8.),fs,-1,wrap).y+8.
+ var plate:=LabelLayout.seat(marker+offset,Vector2(width,height),chart,label_obstacles+label_plates)
+ if not plate.has_area():return
+ label_plates.append(plate)
+ draw_rect(plate,Color(.025,.06,.075,.94))
+ if plate.get_center().distance_to(marker)>fs*3.:draw_line(marker,marker.clamp(plate.position,plate.end),Color(ink,.45),1.2,true)
+ draw_multiline_string(font,plate.position+Vector2(4,4+font.get_ascent(fs)),text,HORIZONTAL_ALIGNMENT_LEFT,width-8.,fs,-1,ink,wrap)
 # WP-52: a point that waits for its second tap because its leg crosses charted rock (null when none waits).
 var pending_point=null
 const HandPilot=preload("res://src/simulation/hand_pilot/hand_pilot.gd")
@@ -64,10 +87,7 @@ func _draw_known_sirens(scale:float) -> void:
   draw_circle(entry.pos,5./scale,ink)
  draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
  for entry in entries:
-  var anchor=chart_camera.to_screen(entry.pos)+Vector2(12,-18)
-  var width=ThemeDB.fallback_font.get_string_size(entry.name,HORIZONTAL_ALIGNMENT_LEFT,-1,navigation_font_size).x
-  draw_rect(Rect2(anchor-Vector2(3,navigation_font_size),Vector2(width+6,navigation_font_size+5)),Color(0.025,0.06,0.075,0.94))
-  draw_string(ThemeDB.fallback_font,anchor,entry.name,HORIZONTAL_ALIGNMENT_LEFT,-1,navigation_font_size,Color("ed8e79") if entry.fresh else Color("b09a94"))
+  _chart_label(chart_camera.to_screen(entry.pos),Vector2(12,-navigation_font_size-14),str(entry.name),Color("ed8e79") if entry.fresh else Color("b09a94"))
 # A red cross and the word ROCK where a leg meets rock (screen space).
 func _draw_rock_mark(world:Vector2) -> void:
  var at=chart_camera.to_screen(world);var ink=UiStyle.DANGER_RED
@@ -146,6 +166,12 @@ func _draw():
  draw_rect(Rect2(Vector2.ZERO,size),Color("06131c"))
  if sim==null:return
  chart_camera.configure(size,world_size());var scale=chart_camera.scale
+ label_plates.clear();label_obstacles=[]
+ for button in navigation_buttons:label_obstacles.append(button.get_rect().grow(6.))
+ label_obstacles.append(Rect2(0,0,maxf(0.,size.x-3*touch_height-28),navigation_font_size*2.+12.))
+ for entry in known_sirens():
+  var origin:=chart_camera.to_screen(Vector2(entry.pos))
+  label_obstacles.append(Rect2(origin-Vector2.ONE*12.,Vector2.ONE*24.))
  var earned=EarnedChart.chart(sim)
  if not earned.is_empty():
   draw_set_transform(chart_camera.offset,0,Vector2.ONE*scale)
@@ -172,16 +198,16 @@ func _draw():
  draw_set_transform(chart_camera.offset,0,Vector2.ONE*scale)
  HullBand.draw_world(self,sim,sim.selected)
  draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
- var chart_font=ThemeDB.fallback_font
+ _draw_known_sirens(scale)
  for site in sim.observable_sites():
   if site.get("own_origin",false) or preload("res://src/presentation/rendezvous_view.gd").replaces_site(sim,site):continue
   var at=chart_camera.to_screen(site.pos);var color=Color("72d9d3") if site.captured else Color("e1b66e")
   draw_circle(at,6,color,false,1.5)
-  draw_string(chart_font,at+Vector2(10,navigation_font_size+8),site.name,HORIZONTAL_ALIGNMENT_LEFT,maxf(1,size.x-at.x-18),navigation_font_size,color)
+  _chart_label(at,Vector2(10,8),str(site.name),color)
  for mouth in sim.extraction_corridors():
   var at=chart_camera.to_screen(mouth.pos);var color=Color("72d9d3") if mouth.available else Color("718387")
   draw_circle(at,maxf(8,64*scale),color,false,1.5)
-  draw_string(chart_font,at+Vector2(10,16),mouth.name,HORIZONTAL_ALIGNMENT_LEFT,maxf(1,size.x-at.x-18),navigation_font_size,color)
+  _chart_label(at,Vector2(10,8),str(mouth.name),color)
  var u=sim.units[sim.selected];var previous=chart_camera.to_screen(u.pos)
  if earned.is_empty():
   for node in u.route:
@@ -192,8 +218,6 @@ func _draw():
   var color=Color("88ded6") if goal.mode!="cruise" else Color("e2c586")
   draw_circle(p,8 if n==selected_goal else 5,color,false,2)
   draw_string(font,p+Vector2(10,0),str(n+1),HORIZONTAL_ALIGNMENT_LEFT,-1,16,color)
- # WP-110: the Sirens the player knows about, as on the dive chart, so a re-route is not planned blind toward one.
- _draw_known_sirens(scale)
  # WP-110: the player's other craft (the selected one is the white dot below).
  for id in sim.units.size():
   var other=sim.units[id]

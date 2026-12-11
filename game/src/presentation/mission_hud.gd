@@ -604,6 +604,8 @@ func layout(bounds:Vector2,h:float):
 # Its complete status grows upward; the chart reserves the space beside it.
 func _fit_intent():
  if intent==null or not intent.visible or size.x<=0:return
+ if inner_layout():
+  _fit_inner_note();return
  intent.text=Words.glue_units(intent.text)  # WP-153: a number and its unit never wrap apart
  var font=intent.get_theme_font_size("font_size");var line=ceili(intent.get_theme_font("font").get_height(font))
  var wide=maxf(1.,host.ocean.chart_width()-32)
@@ -611,6 +613,28 @@ func _fit_intent():
  var height=maxf(ceil(intent.get_minimum_size().y)+8.,line*2+8.)
  intent.custom_minimum_size.y=height;intent.size.y=height;intent.position=host.ocean.chart_origin()+Vector2(16,size.y-height-14)
  host.ocean.status_floor=maxf(1.,intent.position.y-12.)
+# The Fold has one notice column; cards and craft take priority over a toast.
+func _fit_inner_note():
+ var floor_y:=LabelLayout.dock_top(size.y,touch_height,text_scale)
+ host.ocean.status_floor=floor_y
+ if intent.text.is_empty() or host.ocean.first_notice_showing:
+  intent.hide();return
+ var font_size:=intent.get_theme_font_size("font_size")
+ var face:=intent.get_theme_font("font")
+ var edge:float=host.ocean.optics_left_edge()
+ var width:=minf(size.x*.54,(edge if edge>0. else size.x)-28.)
+ var lines:=face.get_multiline_string_size(intent.text,HORIZONTAL_ALIGNMENT_LEFT,maxf(1.,width-16.),font_size)
+ var extent:=Vector2(width,ceilf(lines.y+12.))
+ var top:float=maxf(left_status_floor(),guard.chart_label_rect().end.y)+10.
+ var bounds:=Rect2(12.,top,width,maxf(0.,floor_y-top-12.))
+ var blocked:Array=host.ocean.own_craft_rects()+host.ocean.siren_body_rects()+host.ocean.notice_rects
+ if host.ocean.goal_marker!=null and host.ocean.goal_marker.visible and host.ocean.goal_marker.info.has("rect"):
+  blocked.append(Rect2(host.ocean.goal_marker.info.rect))
+ var seat:=LabelLayout.seat(bounds.position,extent,bounds,blocked)
+ if not seat.has_area():
+  intent.hide();return
+ intent.custom_minimum_size=Vector2.ZERO
+ intent.position=seat.position;intent.size=seat.size
 # WP-83: the strip holds at most two lines. The standing depth hint gives up first (and says nothing the message
 # already says); the newest message is never cut.
 func _one_strip(message:String)->void:
@@ -683,6 +707,7 @@ func chart_label_bounds()->Rect2:
  var top:=header_band_bottom()
  return Rect2(left,top,maxf(0.,host.ocean.chart_width()),maxf(0.,card_floor()-top))
 func card_floor()->float:
+ if inner_layout():return LabelLayout.dock_top(size.y,touch_height,text_scale)
  var floor_y:float=intent.position.y if intent.visible else size.y
  var row:=QuickOrders.rect(self)
  if row.has_area():floor_y=minf(floor_y,row.position.y)
@@ -740,7 +765,7 @@ func _place_threat_stack():
  # The Hunt chip already owns our pressure estimate; it is not a received threat.
  if not host.advanced_orders and alarm.visible and alarm.text.begins_with("OP PRESSURE") and HuntMeter.Pressure.view(host.sim).active:alarm.hide()
  # The header has a stable lane between the pause and Fleet targets.
- if host.advanced_orders and alarm.visible:
+ if not inner_layout() and host.advanced_orders and alarm.visible:
   var side=maxf(maxf(host.pause_button.size.x,close_button.size.x),LifeChip.rect(self).size.x)+32.
   # WP-155: the lane also keeps off the speed control and the air chip (the order dock's header carries them too).
   var lo:float=side;var hi:float=size.x-side
@@ -752,17 +777,31 @@ func _place_threat_stack():
    if chip.position.x+chip.size.x*.5<size.x*.5:lo=maxf(lo,chip.position.x+chip.size.x+8.)
    else:hi=minf(hi,chip.position.x-8.)
   alarm.position=Vector2(lo,12);alarm.size.x=maxf(1.,hi-lo)
+ if inner_layout() and alarm.visible:
+  var edge:float=host.ocean.optics_left_edge()
+  var width:=minf(size.x*.5,(edge if edge>0. else size.x)-28.)
+  alarm.text=alarm.text.get_slice("\n",0).replace(" · "," / ").replace("OP PRESSURE","PRESSURE")
+  alarm.position=Vector2(12.,guard.chart_label_rect().end.y+8.)
+  alarm.size.x=width
  if alarm.visible:
   var padding:=alarm.get_theme_stylebox("normal").get_minimum_size()
   var inner_width:=maxf(1.,alarm.size.x-padding.x)
   var wrap:=TextServer.BREAK_MANDATORY|TextServer.BREAK_WORD_BOUND|TextServer.BREAK_ADAPTIVE
   var text_height:=alarm.get_theme_font("font").get_multiline_string_size(alarm.text,HORIZONTAL_ALIGNMENT_LEFT,inner_width,alarm.get_theme_font_size("font_size"),-1,wrap).y
   alarm.size.y=ceilf(text_height+padding.y+10.)
+  if inner_layout():
+   var bound:=Rect2(12.,alarm.position.y,alarm.size.x,maxf(0.,card_floor()-alarm.position.y-12.))
+   var avoid:Array=host.ocean.own_craft_rects()+host.ocean.siren_body_rects()+host.ocean.notice_rects
+   if host.ocean.goal_marker!=null and host.ocean.goal_marker.visible and host.ocean.goal_marker.info.has("rect"):
+    avoid.append(Rect2(host.ocean.goal_marker.info.rect))
+   var seat:=LabelLayout.seat(alarm.position,alarm.size,bound,avoid)
+   if seat.has_area():alarm.position=seat.position
+   else:alarm.hide()
  # Actual header controls reserve their complete 150% rectangles on either hand.
  var header_bottom:=header_band_bottom()
  for control in [host.pause_button,host.advanced_button]:
   if control.visible:header_bottom=maxf(header_bottom,control.get_rect().end.y+8.)
- if host.advanced_orders:header_bottom=maxf(header_bottom,12.+close_button.size.y+8.)
+ if host.advanced_orders and not inner_layout():header_bottom=maxf(header_bottom,12.+close_button.size.y+8.)
  var life=LifeChip.rect(self)
  if life.has_area():header_bottom=maxf(header_bottom,life.end.y+8.)
  var warning=host.lock_warning
@@ -803,7 +842,7 @@ func _place_threat_stack():
  else:
   for rect in rows:bottom=maxf(bottom,rect.end.y+8.)
  if warning!=null and warning.visible:
-  var left_column:bool=host.ocean.optics_left_edge()>0.
+  var left_column:bool=inner_layout() and host.ocean.optics_left_edge()>0.
   var beside=Rect2(Vector2(12. if left_column else size.x-warning.banner.size.x-12,host.ocean.contact_top),warning.banner.size)
   var blocks=rows.duplicate()
   if overflow:blocks.append(contact_scroll.get_rect())
@@ -1005,6 +1044,11 @@ func refresh():
    var shorter:String=intent.text.replace(piece,"").strip_edges().trim_suffix("·").strip_edges()+"\n"+strip_standing
    if strip_font.get_multiline_string_size(shorter,HORIZONTAL_ALIGNMENT_LEFT,maxf(1.,host.ocean.chart_width()-32)-8.,strip_size).y<=strip_font.get_height(strip_size)*2.+1.:
     intent.text=shorter;break
+ if inner_layout() and not host.advanced_orders:
+  intent.visible=true
+  var compact_note:String=current_message if (host.decoy_armed or host.knock_armed) else strip_standing if not strip_standing.is_empty() else current_message
+  if compact_note.is_empty():compact_note=guard.tap_mode_text()
+  intent.text=compact_note
  _fit_intent()
  QuickOrders.sync(self)  # Pat, 10 Dec 2026 ("Yes to all", side by side items 1 and 4): the row sits on the fitted strip
  var aid_font=maxi(14,roundi(touch_height*.26*text_scale))
@@ -1013,7 +1057,7 @@ func refresh():
  chart_choice.refresh(Vector2(host.ocean.chart_width(),size.y),touch_height,aid_font,card_floor(),not guard.panel.visible and not guard.undo_button.visible)
  contact_card.refresh(Vector2(host.ocean.chart_width(),size.y),touch_height,aid_font,card_floor())
  var hint_size:=size
- var optics_edge:float=host.ocean.optics_left_edge()
+ var optics_edge:float=host.ocean.optics_left_edge() if inner_layout() else 0.
  if optics_edge>0.:hint_size.x=minf(hint_size.x,optics_edge-4.)
  hints.refresh(hint_size,touch_height,aid_font,left_status_floor() if optics_edge>0. else threat_floor(),_tip_avoid()+[_depth_chip_rects().front() if not _depth_chip_rects().is_empty() else Rect2()],card_floor(),optics_edge>0.)  # WP-115: the tip card keeps off the craft, their labels and the Hunt chip
  # A first-notice tutorial must not cover the very warning it explains.
@@ -1021,7 +1065,7 @@ func refresh():
  # A tip card never sits over the order dialog or UNDO, where it would take their taps.
  for aid in [guard.panel,guard.undo_button,contact_card.panel]:
   if hints.panel.visible and aid.visible and hints.panel.get_global_rect().intersects(aid.get_global_rect()):hints.panel.hide()
- preload("res://src/presentation/field_tool_view.gd").place_notice(self)
+ if not inner_layout():preload("res://src/presentation/field_tool_view.gd").place_notice(self)
  var blocked=[]
  for button in action_controls().values():
   if button not in fleet.buttons:blocked.append(Rect2(button.global_position-global_position,button.size))
@@ -1047,7 +1091,8 @@ func refresh():
  host.ocean.goal_avoid_rects=goal_avoid_rects()  # WP-168
  host.ocean.card_rects=_card_rects()+_depth_chip_rects()  # WP-129: chart labels keep off every floating card and chip
  if host.decoy_armed or host.knock_armed:
-  close_button.text="CANCEL";close_button.position=Vector2((host.ocean.chart_width()-close_button.size.x)/2,(intent.position.y if intent.visible else size.y)-close_button.size.y-12);close_button.show()
+  var cancel_floor:float=card_floor() if inner_layout() else intent.position.y if intent.visible else size.y
+  close_button.text="CANCEL";close_button.position=Vector2((host.ocean.chart_width()-close_button.size.x)/2,cancel_floor-close_button.size.y-12);close_button.show()
  else:close_button.text="CANCEL" if page=="recovery" else "LOCAL ORDERS" if page=="inspect" and subject.get("subkind","")=="concealed" else "BACK";close_button.visible=host.advanced_orders
  if page=="order_help":instrument_info.text=help_text;host.title_label.hide();host.detail_label.hide()
  queue_redraw()
@@ -1127,6 +1172,7 @@ func goal_avoid_rects()->Array:
   if is_instance_valid(control) and control.is_visible_in_tree():result.append(Rect2(control.global_position-global_position,control.size))
  var slot:=MenuChip.slot(self)
  if slot.has_area():result.append(slot)
+ if inner_layout() and intent.visible:result.append(intent.get_rect())
  var row:=QuickOrders.rect(self)  # Pat, 10 Dec 2026 ("Yes to all", side by side item 4)
  if row.has_area():result.append(row)
  result.append_array(_depth_chip_rects())
@@ -1135,7 +1181,7 @@ func goal_avoid_rects()->Array:
  return result
 # WP-167: the CHART: <depth> chip is itself a thing chart labels keep off (it sat over OWN SHUTTER). Not in _card_rects, which the chip avoids.
 func _depth_chip_rects()->Array:
- if host.screen!="mission" or not host.sim.outcome.is_empty() or host.advanced_orders:return []
+ if host.screen!="mission" or not host.sim.outcome.is_empty() or (host.advanced_orders and not inner_layout()):return []
  return [guard.chart_label_rect()]
 func _card_rects()->Array:
  var result:Array=[]

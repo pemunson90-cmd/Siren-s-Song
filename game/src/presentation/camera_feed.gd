@@ -172,7 +172,8 @@ func _draw_photo(t:Dictionary) -> void:
 	var o:Dictionary=t.o;var uid:int=t.unit;var live:bool=t.get("live",false)
 	var font=ThemeDB.fallback_font;var fs:=maxi(17,receiver_font_size)
 	var bh:=maxf(48,touch_height)
-	var control_top:=maxf(float(fs+14),maxf(touch_height,fs+14.)+10)
+	var header_bottom:=maxf(float(fs+14),maxf(touch_height,fs+14.)+10)
+	var control_top:=header_bottom
 	draw_rect(Rect2(Vector2.ZERO,size),Color("07151d"));draw_rect(Rect2(Vector2.ZERO,size),Color("6b9d9f"),false,1)
 	var cfg=Photo.settings(sim,uid);var op=Photo.optics(sim,uid)
 	var bw:=maxf(bh+4,fs*6.0)
@@ -180,12 +181,6 @@ func _draw_photo(t:Dictionary) -> void:
 	if op.flash:specs.append(["FLASH %d"%Photo.flash_left(sim,uid) if cfg.flash else "NO FLASH",{"flash":not cfg.flash}])
 	if cfg.mode=="tight":specs.append(["FOCUS",{"cycle_focus":true}])
 	var columns=maxi(1,floori((size.x-16)/bw))
-	var stop_top:=control_top+ceili(float(specs.size())/columns)*(bh+4)
-	var quality_top:=stop_top+(bh+4 if live else 0.)+8
-	var picture_top:=quality_top+fs+24
-	var picture:=Rect2(8,picture_top,size.x-16,maxf(20,size.y-picture_top-fs*2-22))
-	picture_rect=picture
-	quality_rect=Rect2(8,quality_top,size.x-16,fs+18)
 	var acc:Dictionary=Photo.peek(sim).acc.get(uid,{})
 	var key:="%d:%d"%[uid,int(t.index)]
 	if _vm_age>0.2 or key!=_vm_key or _vm.is_empty():
@@ -221,7 +216,18 @@ func _draw_photo(t:Dictionary) -> void:
 	# Fixed lines under the text: the shutter cost, and the lock note when the header cannot hold it whole.
 	var small:=maxi(12,fs-3)
 	var fixed_lines:Array=[]
-	if not lock_text.is_empty() and font.get_string_size(lock_text,HORIZONTAL_ALIGNMENT_LEFT,-1,small).x>_header_room(fs):fixed_lines.append([lock_text,ShutterTable.COLORS.refused_text])
+	var forecast:=Shutter.offered(sim,t.get("ctx",{})) and not live
+	var forecast_h:=0.
+	if forecast:
+		forecast_text=_forecast_line(o,float(readout.get("heard",0.0)))
+		forecast_h=font.get_multiline_string_size(forecast_text,HORIZONTAL_ALIGNMENT_LEFT,maxf(1.,wide),small,-1,TextServer.BREAK_MANDATORY|TextServer.BREAK_WORD_BOUND|TextServer.BREAK_ADAPTIVE).y+10.
+		control_top+=forecast_h
+	var stop_top:=control_top+ceili(float(specs.size())/columns)*(bh+4)
+	var quality_top:=stop_top+(bh+4 if live else 0.)+8
+	var picture_top:=quality_top+fs+24
+	var picture:=Rect2(8,picture_top,wide,maxf(20.,size.y-picture_top-fs*2.-22.))
+	picture_rect=picture
+	quality_rect=Rect2(8,quality_top,wide,fs+18)
 	if not cost_text.is_empty():fixed_lines.append([cost_text,ShutterTable.COLORS.weak]) # WP-113: stays first, ahead of the notes below
 	# WP-113: before the tap, say a frame would be unusable and why, and what a new frame of an already filed subject adds.
 	if not live and Shutter.offered(sim,t.get("ctx",{})):
@@ -233,25 +239,26 @@ func _draw_photo(t:Dictionary) -> void:
 	for fixed in fixed_lines:fixed_h+=font.get_multiline_string_size(fixed[0],HORIZONTAL_ALIGNMENT_LEFT,wide,fs).y+4.
 	# On a short panel the picture keeps a useful height first (ShutterTable.PICTURE_KEEP); when the fixed lines and a line and a half of text do not fit beside it, they join the top of the scrolling text; only then does the picture give way.
 	# The shutter cost line is therefore always either drawn whole under the text or the first line of it.
-	var remaining=maxf(1.,size.y-picture_top-16.)
+	var cue_height:=ceilf(font.get_height(small))+8.
+	var remaining=maxf(1.,size.y-picture_top-16.-cue_height)
 	if not fixed_lines.is_empty() and remaining-ShutterTable.PICTURE_KEEP-8.-fixed_h<fs*1.5:
 		lines=fixed_lines.map(func(f):return f[0])+lines
 		fixed_lines=[];fixed_h=0.0
 	var picture_min:=minf(ShutterTable.PICTURE_KEEP,maxf(20.,remaining-fixed_h-8.-fs*1.5))
 	picture.size.y=clampf(remaining*.52,picture_min,maxf(picture_min,remaining-fixed_h-8.-fs*3.4))
 	picture_rect=picture
-	var footer_h:=maxf(1.,size.y-picture.end.y-16-fixed_h)
+	var footer_h:=maxf(1.,size.y-picture.end.y-16.-fixed_h-cue_height)
 	footer_label.text="\n".join(result+lines);footer_label.add_theme_font_size_override("font_size",fs)
 	footer_rect=Rect2(8,picture.end.y+8,wide,footer_h)
 	footer_scroll.position=footer_rect.position;footer_scroll.size=footer_rect.size;footer_scroll.show()
-	# Text that does not fit is reached by dragging it; a chip on its last line says so.
+	# The scroll cue has its own reserved footer strip and never covers text.
 	var content_h:=font.get_multiline_string_size(footer_label.text,HORIZONTAL_ALIGNMENT_LEFT,wide-16.,fs).y*1.08
 	more_text=ShutterTable.TEXT.more if content_h>footer_h else ""
 	more_label.visible=not more_text.is_empty()
 	if more_label.visible:
 		more_label.text=more_text;more_label.add_theme_font_size_override("font_size",small)
-		more_label.size=more_label.get_minimum_size();more_label.position=footer_rect.end-more_label.size
-	var fixed_y:=footer_rect.end.y+4.
+		more_label.size=more_label.get_minimum_size();more_label.position=Vector2(footer_rect.position.x,footer_rect.end.y+2.)
+	var fixed_y:=footer_rect.end.y+cue_height+4.
 	for fixed in fixed_lines:
 		draw_multiline_string(font,Vector2(8,fixed_y+font.get_ascent(fs)),fixed[0],HORIZONTAL_ALIGNMENT_LEFT,wide,fs,-1,Color(fixed[1]))
 		fixed_y+=font.get_multiline_string_size(fixed[0],HORIZONTAL_ALIGNMENT_LEFT,wide,fs).y+4.
@@ -293,7 +300,8 @@ func _draw_photo(t:Dictionary) -> void:
 		draw_string(font,stop_rect.position+Vector2(8,bh*.68),ShutterTable.TEXT.stop,HORIZONTAL_ALIGNMENT_LEFT,stop_rect.size.x-16,fs,stop_ink)
 	_draw_toggle()
 	# WP-10 shutter: same order as the ring's PHOTO, in the header beside FOLD.
-	shutter_rect=Rect2();shutter_refusal="";forecast_text=""
+	shutter_rect=Rect2();shutter_refusal=""
+	if not forecast:forecast_text=""
 	var title_x:=10.0;var title_room:=size.x-maxf(touch_height,fs*6.)-30
 	if not live and Shutter.offered(sim,t.get("ctx",{})):
 		var mirrored:bool=Settings.current.get("mirrored_hud",false)
@@ -303,7 +311,7 @@ func _draw_photo(t:Dictionary) -> void:
 		_draw_shutter(shutter_rect,fs)
 		title_room-=shutter_rect.size.x+8
 		if mirrored:title_x=shutter_rect.end.x+8
-		_draw_shutter_forecast(Vector2(title_x,maxf(shutter_rect.end.y-5,fs*2.0+5)),title_room,fs,o,float(readout.get("heard",0.0)))
+		_draw_shutter_forecast(Vector2(8,header_bottom+font.get_ascent(small)+3.),wide,fs,o)
 	draw_string(font,Vector2(title_x,fs+6),fit_caption(("EXPOSING" if live else "VIEW")+" / "+Names.UNIT_LETTERS[uid],title_room,fs),HORIZONTAL_ALIGNMENT_LEFT,-1,fs,PHOSPHOR)
 	if live:
 		var progress:=acquisition_progress(sim)
@@ -314,19 +322,16 @@ func _draw_shutter(r:Rect2,fs:int)->void:
 	draw_rect(r,Color(ShutterTable.COLORS.fill));draw_rect(r,ink,false,2)
 	draw_string(ThemeDB.fallback_font,r.position+Vector2(8,r.size.y*.68),ShutterTable.TEXT.label,HORIZONTAL_ALIGNMENT_LEFT,r.size.x-16,fs,ink)
 # Beside SHUTTER, before the tap: the frame this exposure would file now, and how far it is heard.
-func _draw_shutter_forecast(baseline:Vector2,room:float,fs:int,o:Dictionary,heard:float)->void:
+func _forecast_line(o:Dictionary,heard:float)->String:
+	if not lock_text.is_empty():return lock_text
 	var guess:Dictionary=ForecastRule.forecast(_frame,o)
-	var grade_text:String=ShutterTable.TEXT.forecast%[roundi(float(guess.q)*100),guess.grade] if guess.usable else ShutterTable.TEXT.forecast_none
-	var ink:=Color(ShutterTable.COLORS.ready if guess.grade=="A" and guess.usable else ShutterTable.COLORS.weak if guess.usable else ShutterTable.COLORS.refused_text)
-	var small:=maxi(12,fs-3)
-	var text:String=grade_text+ShutterTable.TEXT.heard%roundi(heard)
-	# A hold that outlasts a Siren's lock on this craft comes first, in warning colour. The player may still shoot.
-	if not lock_text.is_empty():text=lock_text;ink=Color(ShutterTable.COLORS.refused_text)
-	forecast_text=text
-	draw_string(ThemeDB.fallback_font,baseline,fit_caption(text,room,small),HORIZONTAL_ALIGNMENT_LEFT,-1,small,ink)
-# Width of the header line beside SHUTTER, the room the forecast and the lock note share.
-func _header_room(fs:int)->float:
-	return size.x-maxf(touch_height,fs*6.)-30-Shutter.rect(size.x,touch_height,fs,Rect2(),false).size.x-8
+	var grade:String=ShutterTable.TEXT.forecast%[roundi(float(guess.q)*100),guess.grade] if guess.usable else ShutterTable.TEXT.forecast_none
+	return grade+ShutterTable.TEXT.heard%roundi(heard)
+
+func _draw_shutter_forecast(baseline:Vector2,room:float,fs:int,o:Dictionary)->void:
+	var guess:Dictionary=ForecastRule.forecast(_frame,o)
+	var ink:=Color(ShutterTable.COLORS.refused_text if not lock_text.is_empty() else ShutterTable.COLORS.ready if guess.grade=="A" and guess.usable else ShutterTable.COLORS.weak if guess.usable else ShutterTable.COLORS.refused_text)
+	draw_multiline_string(ThemeDB.fallback_font,baseline,forecast_text,HORIZONTAL_ALIGNMENT_LEFT,maxf(1.,room),maxi(12,fs-3),-1,ink,TextServer.BREAK_MANDATORY|TextServer.BREAK_WORD_BOUND|TextServer.BREAK_ADAPTIVE)
 # "HOLD 8 s · LOCK IN 6 s" when a Siren's lock on this craft runs out before the exposure the game will ask for ends.
 func _lock_note(o:Dictionary,uid:int,ctx:Dictionary)->String:
 	if sim==null or not Shutter.offered(sim,ctx):return ""

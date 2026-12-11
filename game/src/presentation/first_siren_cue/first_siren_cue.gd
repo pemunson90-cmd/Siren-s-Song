@@ -55,8 +55,8 @@ func refresh()->void:
  # WP-51: a received lock is stated once, by the lock card, which also carries the new-type note as its last line.
  # While it shows, this chip and note draw nothing; only the bearing wedge (when no lock line already points) remains.
  var lock=host.get("lock_warning")
- var folded=lock!=null and lock.visible and not lock.rows.is_empty()
- host.ocean.first_notice_showing=not frames.is_empty() and host.screen=="mission"
+ var folded=(lock!=null and lock.visible and not lock.rows.is_empty()) or host.advanced_orders
+ host.ocean.first_notice_showing=not frames.is_empty() and host.screen=="mission" and not host.advanced_orders
  note_rect=Rect2()
  if folded:
   chip_rect=Rect2();marker_rect=Rect2()
@@ -69,16 +69,23 @@ func refresh()->void:
   marker_rect=chip_rect if not frames.is_empty() or note_frames.is_empty() else note_rect
  # WP-129: one notice slot. The chip and its note slide down the right lane, then left, until they cover no craft and no
  # Siren contact; chart labels keep off the slot (ocean_view.notice_rects) and shorten or drop instead.
- var slot=chip_rect.merge(note_rect) if note_rect.has_area() else chip_rect
+ var slot=chip_rect.merge(note_rect) if note_rect.has_area() and not frames.is_empty() else note_rect if note_rect.has_area() else chip_rect
+ if slot.has_area() and host.mission_hud.inner_layout():
+  # A dedicated left lane below the received status and depth lines. GOAL
+  # checks the actual occupied rectangle and can choose another edge.
+  var depth:Rect2=host.mission_hud.guard.chart_label_rect()
+  var wanted:=Vector2(host.ocean.chart_origin().x+12.,maxf(host.mission_hud.left_status_floor(),depth.end.y)+10.)
+  var delta:Vector2=wanted-slot.position
+  slot.position+=delta;chip_rect.position+=delta;note_rect.position+=delta;marker_rect.position+=delta
  # WP-155: and no touch control (header chips, order dock, cards) lies under it: first a seat that is clear of all of them,
  # then, failing that, one that only keeps off the craft and contacts (the old rule).
  var controls:Array=host.ocean.ui_blocked_rects+host.ocean.card_rects
  var free=func(box:Rect2)->bool:return host.ocean.notice_clear(box) and not controls.any(func(r):return r.intersects(box.grow(4.)))
- var floor_y:float=host.ocean.status_floor if host.ocean.status_floor>0. else size.y
+ var floor_y:float=host.mission_hud.card_floor() if host.mission_hud.inner_layout() else host.ocean.status_floor if host.ocean.status_floor>0. else size.y
  var seated=not slot.has_area() or not visible
- for rule in [free,host.ocean.notice_clear]:
+ for rule in ([free] if host.mission_hud.inner_layout() else [free,host.ocean.notice_clear]):
   if seated:break
-  if rule.call(slot):break
+  if slot.end.y<=floor_y and rule.call(slot):seated=true;break
   for dx in [0.,-(width+layout.gap),-2.*(width+layout.gap)]:
    for dy in 14:
     var box=Rect2(slot.position+Vector2(dx,dy*h*.5),slot.size)
@@ -87,6 +94,7 @@ func refresh()->void:
      var delta=box.position-slot.position
      chip_rect.position+=delta;note_rect.position+=delta;marker_rect.position+=delta;slot=box;seated=true;break
    if seated:break
+ if host.mission_hud.inner_layout() and not seated:slot=Rect2();chip_rect=Rect2();note_rect=Rect2();marker_rect=Rect2()
  host.ocean.notice_rects=[slot] if slot.has_area() and visible else []
  var silent=not visible or not host.sound.cue_audible(Table.AUDIO.id)
  if silent or voice.get_playback_position()>=Table.AUDIO.seconds:voice.stop()

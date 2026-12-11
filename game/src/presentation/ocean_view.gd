@@ -1,5 +1,4 @@
 extends Control
-const LabelLayout=preload("res://src/presentation/chart_label_layout.gd")
 const Names=preload("res://src/names.gd")
 const Palette=preload("res://src/presentation/accessibility/palette.gd")
 const UiStyle=preload("res://src/presentation/ui_style.gd")
@@ -68,6 +67,10 @@ var instrument_top:=64.0
 var ui_blocked_rects:Array=[]
 var goal_avoid_rects:Array=[]  # WP-168: header plates and chips the GOAL bearing chip keeps off
 var world_label_rects:Array=[]
+var hud_label_bounds:=Rect2()
+var _screen_labels:Array=[]
+var _siren_bodies:Array=[]
+const LabelLayout=preload("res://src/presentation/chart_label_layout.gd")
 # WP-129: the HUD cards and plates that float over the chart (tip card, order card, UNDO chip, contact card, Hunt chip, the
 # "NEW SIREN TYPE" notice), in this view's coordinates. Pushed by mission_hud and first_siren_cue; chart labels keep off them.
 var card_rects:Array=[]
@@ -298,10 +301,23 @@ func objective_context(point:Vector2,touch:float)->Dictionary:
 	return Expedition.pick(self,sim,point,touch)
 func salvage_markers()->Array:
 	return preload("res://src/presentation/module_recovery_view.gd").markers(self,sim,instrument_height)
+var tactical_overlay:=false
+func inner_chart()->bool:
+	return presenting_mission and LabelLayout.near_square(size)
+func tactical_labels()->bool:
+	return not inner_chart() or tactical_overlay or selected_contact>=0
 func chart_width()->float:
+	if inner_chart():
+		var left:=optics_left_edge()
+		return left if left>0. else size.x
 	if command_dock_width>0:return size.x-command_dock_width-28.
 	if not presenting_mission or sim==null or optical_feed==null or not optical_feed.viewfinder_visible(sim):return size.x
 	return size.x-minf(size.x*.52,optical_feed.preferred_width())-28.
+# The same geometry drives optical layout and the left-column card budgets.
+func optics_left_edge()->float:
+	if optical_feed==null or optical_feed.compact or optical_suppressed or not presenting_mission or sim==null or not sim.outcome.is_empty():return 0.
+	if not optical_feed.is_visible_in_tree():return 0.
+	return maxf(0.,size.x-minf(size.x*.52,optical_feed.preferred_width())-14.)
 func chart_origin()->Vector2:
 	return Vector2(command_dock_width+28.,0.) if command_dock_left and command_dock_width>0. else Vector2.ZERO
 func stable_chart_rect()->Rect2:
@@ -359,8 +375,12 @@ func _process(dt: float) -> void:
 		if threat_rects_seen.is_empty():top=maxf(top,threat_bottom)
 		for r in threat_rects_seen:
 			if r.end.x>left_edge and r.position.x<size.x-14.:top=maxf(top,r.end.y+12.)
-		var height=minf(optical_feed.preferred_height(),maxf(1.,size.y-top-14.))
-		if optical_feed.compact:height=maxf(optical_feed.touch_height,optical_feed.receiver_font_size+14.)+8.;width=minf(width,optical_feed.compact_width())
+		var bottom:=stable_chart_rect().end.y if inner_chart() else size.y
+		var height=minf(optical_feed.preferred_height(),maxf(1.,bottom-top-14.))
+		if optical_feed.compact:
+			top+=maxf(10.,optical_feed.touch_height*.24)
+			height=maxf(optical_feed.touch_height,optical_feed.receiver_font_size+14.)+8.
+			width=minf(width,optical_feed.compact_width())
 		optical_feed.size=Vector2(width,height)
 		optical_feed.position=Vector2(size.x-width-14.,top)
 		planning_size=Vector2(chart_width(),status_floor if status_floor>0. else size.y)
@@ -376,6 +396,7 @@ func acoustic_rows() -> Array:
 func contact_entries() -> Array:
 	return preload("res://src/presentation/contact_feedback.gd").entries(sim.contacts,sim.elapsed,sim.units,sim.line_clear,sim.contact_target,sim.lock_seconds()) if sim!=null else []
 func contact_readout_entries(entries=null) -> Array:
+	if not tactical_labels():return []
 	return unstated_entries(entries).filter(func(entry):return not warnings_in_hud or not (entry.urgent or (entry.fresh and ("REPORT" in entry.text or "STUNNED" in entry.text))))
 func contact_readout_rects(listed=null) -> Array:
 	var result: Array=[]
@@ -448,10 +469,10 @@ func _depth_contours(extent: Vector2) -> Array:
 	_contour_extent=extent;_contour_points=lines
 	return lines
 func _draw() -> void:
-	world_label_rects.clear();label_targets.clear();_label_queue.clear();_lead_pending.clear();_label_open=false;_tag_rects=[]
+	world_label_rects.clear();label_targets.clear();_label_queue.clear();_lead_pending.clear();_label_open=false;_tag_rects=[];_screen_labels.clear();_siren_bodies.clear()
 	if sim==null or ocean==null: return
 	_sync_camera()
-	_label_open=true;_tag_rects=_contact_tag_rects()
+	_label_open=true;_prepare_screen_labels()
 	draw_rect(Rect2(Vector2.ZERO,size),Color("050f17"))
 	draw_set_transform(world_offset,0,Vector2.ONE*world_scale)
 	var region=sim.world_size()
@@ -672,17 +693,17 @@ func _draw() -> void:
 	_draw_local_current()
 	FeatureViews.draw_screen(self)
 	ThreatRead.draw_screen(self,sim)
-	ReleaseControls.draw_reason(self,sim)
-	# Short screen-sized tags preserve observed identity without long world labels.
+	if tactical_labels():ReleaseControls.draw_reason(self,sim)
+	# Screen-sized tags and timers were seated before world labels. Paint the
+	# exact reserved rectangles, with a short leader if a tag was displaced.
+	for label in _screen_labels:
+		var plate:Rect2=label.plate
+		if plate.get_center().distance_to(label.origin)>feedback_font_size*2.5:
+			draw_line(label.origin,label.origin.clamp(plate.position,plate.end),Color(label.ink,.45),1.5,true)
+		draw_rect(plate,Color(0.025,0.06,0.075,0.94))
+		draw_string(ThemeDB.fallback_font,plate.position+Vector2(4,4+ThemeDB.fallback_font.get_ascent(feedback_font_size)),label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,feedback_font_size,label.ink)
 	for entry in observed:
-		var anchor=chart_camera.to_screen(entry.pos)+Vector2(12,-18)
-		var tag_size=ThemeDB.fallback_font.get_string_size(entry.name,HORIZONTAL_ALIGNMENT_LEFT,-1,feedback_font_size)
-		draw_rect(Rect2(anchor-Vector2(3,feedback_font_size),Vector2(tag_size.x+6,feedback_font_size+5)),Color(0.025,0.06,0.075,0.94))
-		draw_string(ThemeDB.fallback_font,anchor,entry.name,HORIZONTAL_ALIGNMENT_LEFT,-1,feedback_font_size,Color("ed8e79") if entry.fresh else Color("b09a94"))
 		if entry.key==selected_contact:_selection_bracket(chart_camera.to_screen(entry.pos),Palette.chart_color("threat",Color("ed8e79") if entry.fresh else Color("b09a94")))
-	for n in acoustic.pulses:
-		if n.label==Names.NOISE_DECOY:
-			draw_string(ThemeDB.fallback_font,chart_camera.to_screen(n.pos)+Vector2(12,-12),"%ds"%ceili(n.time),HORIZONTAL_ALIGNMENT_LEFT,-1,feedback_font_size,Color("e1b66e"))
 	var listed=contact_readout_entries(observed)
 	var readout=contact_readout_rects(listed)
 	for i in readout.size():
@@ -699,13 +720,42 @@ func _selection_bracket(at:Vector2,colour:Color)->void:
 		draw_polyline(PackedVector2Array([tip-Vector2(corner.x*arm,0),tip,tip-Vector2(0,corner.y*arm)]),colour,width)
 # UI review C10: the on-screen rectangle of each observed contact's short tag (drawn after the world pass).
 func _contact_tag_rects()->Array:
-	var result=[]
-	if sim==null:return result
-	for entry in contact_entries():
-		var anchor=chart_camera.to_screen(entry.pos)+Vector2(12,-18)
-		var tag_size=ThemeDB.fallback_font.get_string_size(entry.name,HORIZONTAL_ALIGNMENT_LEFT,-1,feedback_font_size)
-		result.append(Rect2(anchor-Vector2(3,feedback_font_size),Vector2(tag_size.x+6,feedback_font_size+5)))
-	return result
+	return _tag_rects.duplicate()
+
+func siren_body_rects()->Array:
+	return _siren_bodies.duplicate()
+
+func _prepare_screen_labels()->void:
+	if sim==null:return
+	var observed=contact_entries()
+	for entry in observed:
+		var at:=chart_camera.to_screen(Vector2(entry.pos))
+		var half:=Vector2.ONE*clampf(38.*world_scale,14.,42.)
+		_siren_bodies.append(Rect2(at-half,half*2.))
+	var blocked:=ui_blocked_rects+ship_instrument_rects()+own_craft_rects()+card_blocked_rects()+_siren_bodies+goal_avoid_rects
+	if optical_feed!=null and optical_feed.is_visible_in_tree():blocked.append(optical_feed.get_rect())
+	if goal_marker!=null and goal_marker.visible and goal_marker.info.has("rect"):blocked.append(Rect2(goal_marker.info.rect))
+	if inner_chart():
+		for row in ThreatRead.lock_rows(sim):
+			var from:=chart_camera.to_screen(Vector2(sim.units[row.craft].pos))
+			var to:=chart_camera.to_screen(Vector2(row.siren_pos))
+			var between:=from.lerp(to,.4)
+			_queue_screen_plate(between,"%.1fs"%row.remaining,Color("ffb18b"),blocked)
+	for entry in observed:
+		var word:=str(entry.name) if tactical_labels() else "S%d"%(int(entry.key)+1)
+		_queue_screen_plate(chart_camera.to_screen(Vector2(entry.pos)),word,Color("ed8e79") if entry.fresh else Color("b09a94"),blocked)
+	for pulse in sim.acoustic_feedback().pulses if tactical_labels() else []:
+		if pulse.label==Names.NOISE_DECOY:
+			_queue_screen_plate(chart_camera.to_screen(Vector2(pulse.pos)),"%ds"%ceili(pulse.time),Color("e1b66e"),blocked)
+
+func _queue_screen_plate(origin:Vector2,text:String,ink:Color,blocked:Array)->void:
+	if not stable_chart_rect().grow(48.).has_point(origin):return
+	var extent:=ThemeDB.fallback_font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,feedback_font_size)+Vector2(8,8)
+	var at:=origin+Vector2(12,-extent.y-14)
+	var plate:=LabelLayout.seat(at,extent,label_fit_rect(),blocked)
+	if not plate.has_area():return
+	_tag_rects.append(plate);blocked.append(plate)
+	_screen_labels.append({"origin":origin,"text":text,"plate":plate,"ink":ink})
 # A Siren study keeps only where it was last photographed, never where it is.
 func _siren_mark(o:Dictionary)->void:
 	var c=Palette.chart_color("evidence",Color(0.9,0.42,0.34,0.7))
@@ -1000,6 +1050,7 @@ func _draw_fog(low:Vector2i,high:Vector2i,region:Vector2)->void:
 # label placed under it was cut by the panel's edge. The plate's padding stays inside, so no label is drawn cut by an edge.
 func label_fit_rect()->Rect2:
 	var chart=stable_chart_rect()
+	if inner_chart() and hud_label_bounds.size.x>0.:chart=chart.intersection(hud_label_bounds)
 	# Open, the panel is solid over the right of the chart: a plate may not reach under it. Folded, only its strip (a blocked
 	# rect in world_label_position) is kept clear, so labels use the full width.
 	if optical_feed!=null and optical_feed.is_visible_in_tree() and not optical_feed.compact:
@@ -1012,26 +1063,14 @@ func world_label_position(p:Vector2,text:String,font_size:int,screen_sized:bool=
 	var scale:float=1.0 if screen_sized else world_scale
 	var actual:int=font_size if screen_sized else label_font(font_size)
 	var extent=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,actual)*scale
-	var origin=chart_camera.to_screen(p);var height=extent.y+6;var fit:=label_fit_rect()
-	var blocked=ui_blocked_rects+ship_instrument_rects()+own_craft_rects()+world_label_rects+_tag_rects+card_blocked_rects()
+	var origin=chart_camera.to_screen(p);var fit:=label_fit_rect()
+	var blocked=ui_blocked_rects+ship_instrument_rects()+own_craft_rects()+world_label_rects+_tag_rects+card_blocked_rects()+_siren_bodies
 	if screen_sized:blocked.append_array(goal_avoid_rects)
 	if optical_feed!=null and optical_feed.is_visible_in_tree():blocked.append(optical_feed.get_rect().grow(6))
-	# WP-135: the goal/search marker plate is kept clear too (an area label ran under it)
 	if goal_marker!=null and goal_marker.visible and goal_marker.info.has("rect"):blocked.append(Rect2(goal_marker.info.rect))
-	for horizontal in [0,extent.x*.75,-extent.x*.75,extent.x*1.5,-extent.x*1.5]:
-		for step in [0,-1,-2,1,-3,2,-4,3]:
-			var point=origin+Vector2(horizontal,step*height)
-			point.x=clampf(point.x,fit.position.x,maxf(fit.position.x,fit.end.x-extent.x))
-			var area=Rect2(point-Vector2(0,font.get_ascent(actual)*scale),extent)
-			if fit.encloses(area) and not blocked.any(func(r):return r.intersects(area.grow(LABEL_GAP))):return chart_camera.to_world(point)
-	# Dense public contacts can exhaust the nearby slots. Keep the hint readable
-	# elsewhere on the chart, with the ordinary leader back to its subject.
-	for row in range(1,maxi(2,ceili(size.y/height))):
-		for x in [fit.position.x,maxf(fit.position.x,fit.position.x+(fit.size.x-extent.x)*.5),maxf(fit.position.x,fit.end.x-extent.x)]:
-			var point=Vector2(x,fit.position.y+row*height)
-			var area=Rect2(point-Vector2(0,font.get_ascent(actual)*scale),extent)
-			if fit.encloses(area) and not blocked.any(func(r):return r.intersects(area.grow(LABEL_GAP))):return chart_camera.to_world(point)
-	return Vector2.INF
+	var ascent:=font.get_ascent(actual)*scale
+	var plate:=LabelLayout.seat(origin-Vector2(0,ascent),extent,fit,blocked,LABEL_GAP)
+	return chart_camera.to_world(plate.position+Vector2(0,ascent)) if plate.has_area() else Vector2.INF
 # WP-31: a chart label keeps a constant readable on-screen size. Zooming out never goes
 # below 12 px; zooming in never grows it past its nominal size.
 func label_font(font_size:int)->int:
@@ -1057,6 +1096,7 @@ func label_priority(text:String,context:Dictionary,given:int=-1)->int:
 	if upper.begins_with("OWN") or upper.begins_with("MOTOR") or text.length()==1:return PRIORITY_OWN
 	return PRIORITY_LANDMARK
 func _label(p:Vector2,text:String,color:Color,font_size:int,context:Dictionary={},priority:int=-1) -> void:
+	if not tactical_labels():return
 	if lock_card_source>=0 and not _kept_under_lock(text,context):return
 	if _label_open:_label_queue.append({"p":p,"text":text,"color":color,"font":font_size,"context":context,"priority":label_priority(text,context,priority),"order":_label_queue.size()});return
 	_place_label(p,text,color,font_size,context)

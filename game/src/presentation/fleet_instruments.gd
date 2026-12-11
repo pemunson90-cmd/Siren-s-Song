@@ -142,7 +142,15 @@ func _layout_commands():
  var top=maxf(h+24,hud.threat_floor(false))
  var safe=Rect2(Vector2(12,top),Vector2(maxf(1,host.size.x-24),maxf(1,host.size.y-top-12)))
  var center=Ring.command_center(hud.anchor,safe,half,protected)
- var delta=center-hud.center;hud.center=center
+ var delta=center-hud.center
+ var edge:=Rect2(Vector2.ZERO,hud.size).grow(-hud.edge_margin(h))
+ # A cover-screen wheel can already be fitted to an ellipse by StatusView.
+ # Do not move that fitted surface past the edge when protecting the hull.
+ if hud.ring_buttons.any(func(b):return not edge.encloses(Rect2(b.position+delta,b.size))):
+  if hud.ring_buttons.any(func(b):return not edge.encloses(b.get_rect())):
+   preload("res://src/presentation/status_text/status_view.gd").fit_grid(hud,edge)
+  return
+ hud.center=center
  for button in hud.ring_buttons+[hud.close_button]:button.position+=delta
  hud.queue_redraw()
 func refresh(blocked:Array):
@@ -153,8 +161,11 @@ func refresh(blocked:Array):
  if sim.selected!=last_selected or (visible and not was_visible):detail_until=sim.elapsed+3.;last_selected=sim.selected
  was_visible=visible
  var safe=Rect2(ocean.chart_origin()+Vector2(12,h+24),Vector2(maxf(h,ocean.chart_width()-24),maxf(h,size.y-h*2-54)))
+ if host.mission_hud.inner_layout():safe=host.mission_hud.chart_label_bounds().grow(-12.)
+ if not safe.has_area():return
  var site_targets=ocean.objective_touch_rects(h)
  var occupied=blocked.duplicate();occupied.append_array(site_targets)
+ if ocean.inner_chart():occupied.append_array(ocean.siren_body_rects())
  var positions=sim.units.map(func(u):return ocean.screen_position(u.pos))
  var viewport=ocean.stable_chart_rect()
  # Bodies clipped by the viewport or covered by actual controls get an edge
@@ -191,7 +202,10 @@ func refresh(blocked:Array):
   if not offscreen:
    var tag_size:=font.get_string_size(_tag_word(id,sim),HORIZONTAL_ALIGNMENT_LEFT,-1,maxi(14,roundi(h*.2)))+Vector2(10,5)
    tag_rect=Rect2(box.get_center()+Vector2(-tag_size.x/2,-h*.5-tag_size.y-2),tag_size)
-   tag_rect.position=tag_rect.position.clamp(viewport.position,viewport.end-tag_rect.size)
+   var tag_bounds:Rect2=safe if host.mission_hud.inner_layout() else viewport
+   if host.mission_hud.inner_layout():
+    tag_rect=preload("res://src/presentation/chart_label_layout.gd").seat(tag_rect.position,tag_rect.size,tag_bounds,occupied)
+   else:tag_rect.position=tag_rect.position.clamp(tag_bounds.position,tag_bounds.end-tag_rect.size)
    occupied.append(tag_rect.grow(3))
   b.position=box.position;b.custom_minimum_size=box.size;b.size=box.size;b.text="";b.add_theme_stylebox_override("normal",StyleBoxEmpty.new());b.add_theme_stylebox_override("hover",StyleBoxEmpty.new());b.add_theme_stylebox_override("pressed",StyleBoxEmpty.new());b.add_theme_stylebox_override("focus",StyleBoxEmpty.new())
   var reserves=Ring.reserves(sim,id,ocean.oxygen_capacity)
@@ -214,16 +228,18 @@ func refresh(blocked:Array):
   if Witness.carries(sim,id):cues.append("WITNESS")
   if sim.scout_context(id).state=="stopped":cues.append("SCOUT BRAKE" if u.vel.length()>2 else "SCOUT HOLD")
   elif u.has("chart_stop"):cues.append("CHART STOP")
-  var captions=cues.map(func(cue):return {"PWR":"SHORE POWER","KIT":"INERT KIT","DATA":"DATA ABOARD" if id==0 else "RAW DATA"}.get(cue,cue))
+  var detailed:bool=ocean.tactical_labels()
+  var captions=(cues if detailed else []).map(func(cue):return {"PWR":"SHORE POWER","KIT":"INERT KIT","DATA":"DATA ABOARD" if id==0 else "RAW DATA"}.get(cue,cue))
   var cue_rect=Rect2()
   if not offscreen and not captions.is_empty():
    var width=0.
    for caption in captions:width=maxf(width,font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x+10)
    cue_rect=Rect2(box.get_center()+Vector2(-width/2,h*.78-font_size),Vector2(width,captions.size()*(font_size+3)))
-   occupied.append(cue_rect)
+   if host.mission_hud.inner_layout():cue_rect=preload("res://src/presentation/chart_label_layout.gd").seat(cue_rect.position,cue_rect.size,safe,occupied)
+   if cue_rect.has_area():occupied.append(cue_rect)
   var critical=reserves.any(func(r):return r.critical)
-  var show_detail=id==sim.selected and (sim.paused or sim.elapsed<detail_until)
-  if show_detail or critical:
+  var show_detail=detailed and id==sim.selected and (sim.paused or sim.elapsed<detail_until)
+  if show_detail or (critical and detailed):
    if not show_detail:reading.text=Names.UNIT_LETTERS[id]+" · "+" · ".join(reserves.filter(func(r):return r.critical).map(func(r):return "O₂ %s"%Oxygen.text(sim) if r.label=="O₂" else "%s %d%s"%[r.label,roundi(r.value),"%" if id>0 else ""]))
    var plate=StyleBoxFlat.new();plate.bg_color=Color(.015,.045,.06,.78);plate.set_content_margin_all(8);plate.border_width_bottom=1;plate.border_color=Color("b78565") if critical else Color("4a7779")
    reading.add_theme_stylebox_override("normal",plate);reading.add_theme_font_size_override("font_size",font_size)
@@ -233,6 +249,7 @@ func refresh(blocked:Array):
    # A line wider than the chip wraps onto another line; no word is cut with an ellipsis.
    # WP-98: the chip may grow to half the chart's width (never under 4.6 touch rows) so a readout line stays whole.
    var wide:=minf(measured+20,maxf(h*CHIP_ROWS,safe.size.x*CHIP_CHART_SHARE))
+   if host.mission_hud.inner_layout():wide=minf(wide,safe.size.x)
    reading.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;reading.text_overrun_behavior=TextServer.OVERRUN_NO_TRIMMING
    var wrapped:=font.get_multiline_string_size(reading.text,HORIZONTAL_ALIGNMENT_LEFT,wide-16,font_size,-1,TextServer.BREAK_MANDATORY|TextServer.BREAK_WORD_BOUND|TextServer.BREAK_ADAPTIVE)
    var extent=Vector2(wide,wrapped.y+16+4)
@@ -254,7 +271,10 @@ func refresh(blocked:Array):
     var center=Ring.command_center(desired+extent/2,label_safe,extent/2,occupied)
     var candidate=Rect2(center-extent/2,extent)
     if safe.encloses(candidate) and water.has_point(candidate.get_center()) and not occupied.any(func(r):return r.intersects(candidate.grow(3))):detail_box=candidate;found=true
-   reading.visible=found or critical;reading.position=detail_box.position;reading.size=extent
+   if not found and host.mission_hud.inner_layout():
+    var clear:=preload("res://src/presentation/chart_label_layout.gd").seat(desired,extent,safe,occupied)
+    if clear.has_area():detail_box=clear;found=true
+   reading.visible=found or (critical and not host.mission_hud.inner_layout());reading.position=detail_box.position;reading.size=extent
    if reading.visible:occupied.append(detail_box.grow(5))
   var bounds=box.merge(cue_rect) if cue_rect.has_area() else box
   if reading.visible:bounds=bounds.merge(reading.get_rect())

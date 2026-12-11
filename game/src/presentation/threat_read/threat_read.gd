@@ -304,9 +304,9 @@ static func draw_screen(view,sim)->void:
 	last_draw["chips"]=[];last_draw["lines"]=0
 	var rows:Array=lock_rows(sim)
 	# THREAT LINE: first, so the chips and the interface sit above it.
-	var edge:=Rect2(Vector2.ZERO,view.size).grow(-Table.EDGE)
+	var edge:Rect2=view.stable_chart_rect().grow(-Table.EDGE) if view.inner_chart() else Rect2(Vector2.ZERO,view.size).grow(-Table.EDGE)
 	for row in rows:
-		if ThreatLine.line(view,view.screen_position(sim.units[row.craft].pos),view.screen_position(row.siren_pos),"%.1f"%row.remaining,view.feedback_font_size,edge):last_draw["lines"]+=1
+		if ThreatLine.line(view,view.screen_position(sim.units[row.craft].pos),view.screen_position(row.siren_pos),"" if view.inner_chart() else "%.1f"%row.remaining,view.feedback_font_size,edge):last_draw["lines"]+=1
 	var occupied:Array=view.ui_blocked_rects+view.contact_readout_rects()+view.world_label_rects+view.own_craft_rects()+view.ship_instrument_rects()+view.card_rects+view.notice_rects
 	if view.optical_feed!=null and view.optical_feed.is_visible_in_tree():occupied.append(view.optical_feed.get_rect().grow(6))
 	var fs:int=view.feedback_font_size
@@ -315,7 +315,7 @@ static func draw_screen(view,sim)->void:
 	# the wreck stays away (the wreck cross on the chart marks the place); the chip is the record once the card has gone.
 	var card_states_loss:bool=rows.is_empty() and not loss_card(sim).is_empty()
 	for row in loss_rows(sim):
-		if card_states_loss:break
+		if card_states_loss or not view.tactical_labels():break
 		var anchor:Vector2=view.screen_position(row.pos)
 		var box:Rect2=chip(view,anchor,row.text,fs,occupied)
 		if box.size==Vector2.ZERO:continue
@@ -331,6 +331,12 @@ static func loss_card_slot(view,sim)->Rect2:
 	var touch:float=float(view.optical_feed.touch_height) if view.optical_feed!=null else float(view.feedback_font_size)*3.0
 	var home:Rect2=loss_card_rect(view,text,touch)
 	var floor_y:float=float(view.status_floor) if float(view.status_floor)>0.0 else view.size.y
+	if view.inner_chart():
+		var bounds:Rect2=view.label_fit_rect()
+		var occupied:Array=view.card_rects+view.notice_rects+view.ui_blocked_rects+view.own_craft_rects()+view.siren_body_rects()+view.goal_avoid_rects
+		if view.optical_feed!=null and view.optical_feed.is_visible_in_tree():occupied.append(view.optical_feed.get_rect())
+		if view.goal_marker!=null and view.goal_marker.visible and view.goal_marker.info.has("rect"):occupied.append(Rect2(view.goal_marker.info.rect))
+		return preload("res://src/presentation/chart_label_layout.gd").seat(Vector2(bounds.position.x,bounds.position.y+8.),home.size,bounds,occupied)
 	for row in 9:
 		for x in [home.position.x,Table.EDGE,view.size.x-home.size.x-Table.EDGE]:
 			var box:=Rect2(Vector2(x,home.position.y+row*touch*.6),home.size)
@@ -344,6 +350,7 @@ static func _draw_loss_card(view,sim,free:bool)->void:
 	if text.is_empty():return
 	var touch:float=float(view.optical_feed.touch_height) if view.optical_feed!=null else float(view.feedback_font_size)*3.0
 	var box:Rect2=loss_card_slot(view,sim)  # WP-129: the card sits where it covers no craft or Siren contact
+	if not box.has_area():return
 	last_draw["card"]=box;last_draw["card_text"]=text
 	var warning:Color=Palette.color("warning",Color("ffb18b"))
 	var panel:=StyleBoxFlat.new();panel.bg_color=Color(.06,.015,.025,.97);panel.border_color=warning;panel.set_border_width_all(int(Palette.stroke(2)));panel.set_corner_radius_all(10)
