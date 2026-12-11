@@ -26,7 +26,7 @@ const ROWS={
  4:{"region":"shelf","position":Vector2(0,4),"arc":"tutorial","oxygen_seconds":240.0,"drone_seconds":180.0},
  5:{"region":"shelf","position":Vector2(0,5),"arc":"tutorial","oxygen_seconds":300.0,"drone_seconds":240.0},
  6:{"region":"divergence_deep","route_regions":{"shelf":"divergence_shelf"},"position":Vector2(1,5),"after":"tutorial","oxygen_seconds":90.0,"drone_seconds":240.0},
- 7:{"region":"divergence_deep","position":Vector2(2,4),"oxygen_seconds":88.0,"drone_seconds":240.0},
+ 7:{"region":"divergence_deep","position":Vector2(2,4),"oxygen_seconds":120.0,"drone_seconds":240.0},  # Pat, 10 Dec 2026, 9:50 PM ET: "Make it 120" (was 88)
  8:{"region":"divergence_shelf","position":Vector2(2,6),"oxygen_seconds":300.0,"drone_seconds":240.0},
  9:{"region":"divergence_deep","position":Vector2(3,4),"oxygen_seconds":105.0,"drone_seconds":240.0},
  10:{"region":"divergence_shelf","position":Vector2(3,6),"oxygen_seconds":300.0,"drone_seconds":240.0},
