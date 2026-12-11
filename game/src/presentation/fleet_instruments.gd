@@ -146,7 +146,7 @@ func _layout_commands():
  for button in hud.ring_buttons+[hud.close_button]:button.position+=delta
  hud.queue_redraw()
 func refresh(blocked:Array):
- _layout_commands()
+ if not host.mission_hud.inner_layout():_layout_commands()
  size=host.size;readouts.clear()
  if not visible:gesture.cancel();pressed_unit=-1
  var sim=host.sim;var ocean=host.ocean;var h=host.ui_touch_height;var font_size=maxi(14,roundi(h*.26));var font=ThemeDB.fallback_font

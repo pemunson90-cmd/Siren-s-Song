@@ -21,7 +21,7 @@ static func make(hud)->Button:
 static func node(hud)->Button:
  return hud.get_node_or_null(NAME)
 static func shown(hud)->bool:
- return ENABLED and hud.host.screen=="mission" and hud.host.sim.paused and not hud.host.advanced_orders
+ return ENABLED and hud.host.screen=="mission" and (hud.inner_layout() or hud.host.sim.paused and not hud.host.advanced_orders)
 # The same press FLEET > MENU takes (Android Back takes it too, once nothing else is open).
 static func press(hud)->void:
  var menu=hud.host.order_buttons.get("menu")

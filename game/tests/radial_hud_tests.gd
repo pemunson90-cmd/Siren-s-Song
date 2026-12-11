@@ -35,6 +35,9 @@ func run():
   g.tool_racks=preload("res://src/equipment/tool_racks.gd").empty();g.tool_racks.quietus.decoy=1
   g._start_mission(0);await settle()
   var name="cover" if dimensions.x==2520 else "inner";var h=g.mission_hud
+  if name=="inner":
+   await fixed_dock(g,h)
+   g.queue_free();await settle();continue
   # Frame the chart before probing a world label or tapping a distant site.
   g.ocean.fit_chart();g._view_changed();await settle()
   # WP-36: the pause and FLEET controls are plates (MAIN while paused, NORMAL running) in the rectangles they had as flat text.
@@ -151,3 +154,39 @@ func run():
   check(h.caption_texts.any(func(t):return "Sonar recharging" in str(t)),"greyed PING SONAR shows its reason in the wheel centre without a tap")
   h.dismiss();g.queue_free();await settle()
  print("RADIAL HUD CHECKS ",checks," FAILURES ",failures);quit(1 if failures else 0)
+
+# The inner screen uses a stationary action surface; behavior still enters
+# the same command handlers. The cover path above still validates the wheel.
+func fixed_dock(g,h):
+ var row:Control=h.get_node("QuickOrders")
+ var hunt:Button=h.get_node("HuntMeterButton")
+ var air:Label=h.get_node("AirChip")
+ var menu:Button=h.get_node("MenuChip")
+ var top=[g.pause_button,g.speed_button,air,hunt,menu]
+ var seats=top.map(func(b):return b.get_global_rect())
+ var footer:Rect2=row.get_global_rect()
+ check(top.all(func(b):return b.is_visible_in_tree() and absf(b.get_global_rect().position.y-seats[0].position.y)<.1),"Fold header keeps five visible controls in one row")
+ check(not g.advanced_button.visible and footer.end.y<g.get_global_rect().end.y,"Fold has no FLEET header button and keeps a safe footer")
+ var bounds:Rect2=g.ocean.stable_chart_rect()
+ check(absf(bounds.size.x-g.size.x)<.1 and absf(bounds.end.y-row.position.y)<.1,"chart spans the full width between fixed rails")
+ var world:=Rect2(g.ocean.world_offset,g.ocean.world_size()*g.ocean.world_scale)
+ check(world.grow(.1).encloses(bounds),"tactical chart covers the Fold play area")
+ var state=g.sim.snapshot()
+ await click(row.get_node("dock_tools"))
+ check(g.advanced_orders and h.page=="tools" and h.order_dock.visible and h.caption_rects.is_empty(),"tools open as a fixed drawer without a radial")
+ check(g.sim.snapshot()==state,"browsing tools makes no world order or spend")
+ var drawer:Rect2=h.order_dock.get_global_rect()
+ check(drawer.end.y<footer.position.y and g.get_global_rect().encloses(drawer),"drawer stays above the fixed controls")
+ check(top.map(func(b):return b.get_global_rect())==seats,"HUNT and the other header slots stay pinned while tools are open")
+ await click(g.order_buttons.decoy)
+ check(g.decoy_armed and not g.advanced_orders,"drawer DECOY opens the original explicit aiming mode")
+ await click(h.close_button)
+ check(not g.decoy_armed and g.sim.snapshot()==state,"cancel spends nothing and makes no world order")
+ await click(row.get_node("dock_tools"))
+ check(h.order_dock.get_global_rect()==drawer and row.get_global_rect()==footer,"tools return to the same drawer position")
+ await click(h.close_button)
+ await click(row.get_node("dock_depth"))
+ check(h.page=="acoustics" and h.order_dock.visible,"fixed Depth opens the existing legal depth choices")
+ await click(h.close_button)
+ await click(row.get_node("dock_route"))
+ check(g.screen=="program","fixed Route opens the actual editor")

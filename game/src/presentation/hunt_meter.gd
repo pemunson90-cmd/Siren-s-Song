@@ -78,7 +78,18 @@ static func _button(hud)->Button:
  return button
 static func sync(hud)->void:
  var view=Pressure.view(hud.host.sim)
+ if hud.inner_layout() and hud.host.screen=="mission":
+  var cell:=_button(hud)
+  cell.text="HUNT "+str(view.get("stage","")) if view.active else "HUNT"
+  cell.disabled=not view.active
+  cell.tooltip_text=explanation(view) if view.active else ""
+  cell.add_theme_color_override("font_color",tone(view,float(hud.host.sim.elapsed)) if view.active else UiStyle.TEXT)
+  cell.show()
+  if view.active:change_note(hud,cell);intro(hud,cell)
+  else:_hide_notes(hud)
+  return
  var button=_button(hud) if view.active else (hud.get_meta(CHIP) if hud.has_meta(CHIP) else null)
+ if is_instance_valid(button):button.disabled=false
  if not view.active or hud.host.screen!="mission":
   if is_instance_valid(button):button.hide()
   _hide_notes(hud)
@@ -174,9 +185,22 @@ static func intro(hud,button:Button)->void:
  if _note_live(hud):label.hide();return
  _seat_note(hud,button,label)
 # Seats a one-line note below the chip, else above it; with no clear place it waits hidden, so it never covers a lock card, a prompt or a control.
+static func note_rects(hud)->Array:
+ var rects:Array=[]
+ for key in [INTRO,NOTE]:
+  var label=hud.get_meta(key) if hud.has_meta(key) else null
+  if is_instance_valid(label) and label.visible:rects.append(label.get_rect())
+ return rects
 static func _seat_note(hud,button:Button,label:Label,hand_wrap:bool=false)->void:
  var area=Rect2(Vector2.ZERO,StatusView.content_bounds(hud,hud.size))
+ if hud.inner_layout():
+  if hud.host.advanced_orders:label.hide();return
+  var depth:Rect2=hud.guard.chart_label_rect()
+  var column:float=hud.host.ocean.optics_left_edge()
+  var top:float=maxf(hud.left_status_floor(),depth.end.y)+12.
+  area=Rect2(0.,top,minf(area.size.x,column-16.) if column>0. else area.size.x,maxf(0.,hud.card_floor()-top))
  var width=minf(area.size.x-Table.MARGIN*2.0,Table.INTRO_MAX_WIDTH)
+ if width<32.:label.hide();return
  var font_size=roundi(float(button.get_theme_font_size("font_size"))*Table.INTRO_FONT_FACTOR)
  label.add_theme_font_size_override("font_size",font_size)
  var font=label.get_theme_font("font")
@@ -193,6 +217,11 @@ static func _seat_note(hud,button:Button,label:Label,hand_wrap:bool=false)->void
   label.custom_minimum_size.y=ceil(font.get_multiline_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,width-box.x,font_size).y+box.y)
  label.size=label.custom_minimum_size
  var obstacles=_obstacles(hud,button,false)
+ if hud.inner_layout():
+  var seat:=preload("res://src/presentation/chart_label_layout.gd").seat(area.position+Vector2(Table.MARGIN,0.),label.size,area,obstacles,6.)
+  if seat.has_area():label.position=seat.position;label.show()
+  else:label.hide()
+  return
  var x=clampf(button.position.x+(button.size.x-width)/2.0,Table.MARGIN,maxf(Table.MARGIN,area.end.x-width-Table.MARGIN))
  for y in [button.position.y+button.size.y+Table.INTRO_GAP,button.position.y-label.size.y-Table.INTRO_GAP]:
   var rect=Rect2(Vector2(x,y),label.size)
@@ -325,6 +354,7 @@ static func fit(hud)->void:
  button.show()
  var area=Rect2(Vector2.ZERO,StatusView.content_bounds(hud,hud.size))
  var body=button.size
+ if hud.inner_layout():return
  var obstacles=_obstacles(hud,button)
  var covered_craft=hud.fleet!=null and hud.fleet.visible and _craft_touch_rects(hud).any(func(rect):return rect.intersects(button.get_rect()))
  var old_position=button.position

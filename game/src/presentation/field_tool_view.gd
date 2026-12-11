@@ -7,7 +7,9 @@ static func setup(hud)->void:
  for id in Tools.field_ids():
   hud.extra[id]=hud.host._button(hud,Tools.spec(id).name.to_upper(),func():hud.host._order(id),id)
 static func controls(hud)->Array:
- if hud.page=="tools":return [hud.host.order_buttons.decoy,hud.host.order_buttons.emp,hud.host.order_buttons.recon,hud.host.order_buttons.knock]+([hud.extra.more_tools] if Tools.enabled else [])
+ if hud.page=="tools":
+  var b=hud.host.order_buttons
+  return [b.decoy,b.emp,b.knock,b.recon]+([hud.extra.more_tools] if Tools.enabled else []) if hud.inner_layout() else [b.decoy,b.emp,b.recon,b.knock]+([hud.extra.more_tools] if Tools.enabled else [])
  var result=[]
  if hud.page=="field_tools":
   for id in Tools.field_ids():result.append(hud.extra[id])

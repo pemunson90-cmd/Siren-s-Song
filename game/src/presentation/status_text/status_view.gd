@@ -81,7 +81,7 @@ static func fit(hud)->void:
   fit_sheet(hud);return
  var buttons:Array=hud.ring_buttons
  if buttons.is_empty():return
- if hud.text_scale>=1.5:
+ if hud.inner_layout() or hud.text_scale>=1.5:
   fit_grid(hud,visible);return
  if was_grid:
   for b in hud.ring_buttons:hud.flat_look(b)
@@ -146,6 +146,12 @@ static func fit_dock(hud)->void:
  if hud.page in ["object","salvage","plant","habitat"]:
   hud.order_dock_context.text=str(hud.subject.get("name","OBJECT"))+"\n"+"\n".join(hud.WorkTask.captions(hud.host.sim,hud.subject))
  if hud.page=="choose":caption=hud.Words.choose_prompt(hud.target_choices)  # WP-153: the question alone, not one craft's name over a second heading
+ if hud.inner_layout() and hud.page=="tools":
+  caption="TOOLS"
+  var b=hud.host.order_buttons
+  var names={b.decoy:"DECOY",b.emp:"EMP",b.knock:"TORPEDO",b.recon:"SURVEY",hud.extra.more_tools:"MORE"}
+  for button in hud.ring_buttons:
+   if names.has(button):button.text=names[button]
  if hud.page=="fleet":hud.order_dock_context.text=str(hud.get_meta(HINT,""))
  hud.order_dock_context.visible=not hud.order_dock_context.text.is_empty()
  hud.order_dock_context.add_theme_font_size_override("font_size",font)
@@ -154,6 +160,21 @@ static func fit_dock(hud)->void:
  var width=minf(hud.size.x*.52,hud.host.ocean.optical_feed.preferred_width())
  hud.host.ocean.command_dock_width=width
  var mirrored=preload("res://src/presentation/frontend/frontend_settings.gd").current.get("mirrored_hud",false)
+ if hud.inner_layout():
+  var rails=preload("res://src/presentation/chart_label_layout.gd")
+  var bottom:float=rails.dock_top(hud.size.y,hud.touch_height,hud.text_scale)-10.
+  var close_h:float=hud.close_button.size.y
+  var shelf:float=maxf(hud.header_band_bottom()+14.,bottom-hud.size.y*.49)
+  # The tools, craft, and world-object panels share one bottom-right slot.
+  # Opening them never reserves chart width nor moves the optical drawer.
+  var left:float=hud.size.x-width-12.
+  hud.host.ocean.command_dock_width=0.
+  hud.order_dock.position=Vector2(left,shelf+close_h+6.)
+  hud.order_dock.size=Vector2(width,maxf(1.,bottom-hud.order_dock.position.y))
+  hud.close_button.position=Vector2(left+width-hud.close_button.size.x,shelf)
+  hud.close_button.move_to_front()
+  hud.order_dock.show();hud.order_dock.move_to_front()
+  return
  hud.host.ocean.command_dock_left=mirrored
  hud.order_dock.position=Vector2(12 if mirrored else hud.size.x-width-12,top)
  hud.order_dock.size=Vector2(width,maxf(1.,hud.size.y-top-12.))

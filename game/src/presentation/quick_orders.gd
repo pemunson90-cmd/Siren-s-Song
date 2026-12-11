@@ -15,6 +15,8 @@ const ENABLED=true
 const NAME="QuickOrders"
 const GAP=8.
 # Inner to outer: PING SONAR sits at the screen's corner.
+const Rails=preload("res://src/presentation/chart_label_layout.gd")
+const INNER_KEYS=["dock_quietus","dock_drone_a","dock_drone_b","dock_depth","quick_photo","quick_silent","quick_ping","dock_route","dock_tools"]
 const KEYS=["quick_photo","quick_silent","quick_ping"]
 const UiStyle=preload("res://src/presentation/ui_style.gd")
 const Words=preload("res://src/presentation/hud_words.gd")
@@ -28,7 +30,17 @@ static func make(hud)->Control:
  for key in KEYS:
   var b:Button=host._button(row,key,presses[key],key)
   b.name=key;b.focus_mode=Control.FOCUS_NONE;b.autowrap_mode=TextServer.AUTOWRAP_OFF
+ var fixed={"dock_quietus":func():select(hud,0),"dock_drone_a":func():select(hud,1),"dock_drone_b":func():select(hud,2),"dock_depth":func():toggle(hud,"acoustics"),"dock_route":func():host._order("program"),"dock_tools":func():toggle(hud,"tools")}
+ for key in fixed:
+  var b:Button=host._button(row,key,fixed[key],key)
+  b.name=key;b.hide();b.autowrap_mode=TextServer.AUTOWRAP_OFF
  return row
+static func select(hud,id:int)->void:
+ if hud.host.advanced_orders:hud.dismiss()
+ hud.host._order("select",{"unit":id})
+static func toggle(hud,page:String)->void:
+ if hud.host.advanced_orders and (hud.page==page or page=="tools" and hud.page=="field_tools"):hud.dismiss()
+ else:hud.open(page,{"kind":"craft","unit":hud.host.sim.selected,"pos":hud.host.sim.units[hud.host.sim.selected].pos})
 static func node(hud)->Control:
  return hud.get_node_or_null(NAME)
 static func shown(hud)->bool:
@@ -49,6 +61,10 @@ static func rect(hud)->Rect2:
 static func sync(hud)->void:
  var row=node(hud)
  if row==null:return
+ if hud.inner_layout():sync_inner(hud,row);return
+ for key in INNER_KEYS:
+  if key not in KEYS:row.get_node(key).hide()
+ row.get_node("quick_ping").show();row.get_node("quick_silent").show();row.get_node("quick_photo").disabled=false;row.get_node("quick_silent").disabled=false
  row.visible=shown(hud)
  if not row.visible:return
  var host=hud.host;var sim=host.sim;var u=sim.units[sim.selected]
@@ -80,4 +96,62 @@ static func sync(hud)->void:
  var origin:Vector2=host.ocean.chart_origin();var chart_w:float=host.ocean.chart_width()
  var left:float=origin.x+16. if FrontendSettings.current.get("mirrored_hud",false) else maxf(origin.x+16.,origin.x+chart_w-16.-total)
  row.size=Vector2(total,high);row.position=Vector2(left,hud.intent.position.y-GAP-high)
+ row.move_to_front()
+
+static func fixed_header(hud)->void:
+ var host=hud.host
+ var hunt:Button=hud.get_meta("hunt_meter_button",null) if hud.has_meta("hunt_meter_button") else null
+ var items=[host.pause_button,host.speed_button,hud.get_node("AirChip"),hunt,hud.get_node("MenuChip")]
+ var height:=Rails.touch_row(hud.touch_height,hud.text_scale)
+ var width:float=(hud.size.x-24.-4.*GAP)/5.
+ host.advanced_button.hide()
+ for i in items.size():
+  var c:Control=items[i]
+  if c==null:continue
+  c.autowrap_mode=TextServer.AUTOWRAP_OFF
+  c.custom_minimum_size=Vector2.ZERO
+  var face:Font=c.get_theme_font("font")
+  var font:=maxi(14,roundi(height*.29))
+  while font>14 and face.get_string_size(c.text,HORIZONTAL_ALIGNMENT_LEFT,-1,font).x>width-22.:
+   font-=1
+  c.add_theme_font_size_override("font_size",font)
+  c.position=Vector2(12.+i*(width+GAP),12.)
+  c.size=Vector2(width,height)
+  if not c.visible:c.show()
+  if c.get_parent()==hud:c.move_to_front()
+
+static func sync_inner(hud,row:Control)->void:
+ var host=hud.host;var sim=host.sim;var unit=sim.units[sim.selected]
+ row.visible=host.screen=="mission" and sim.outcome.is_empty()
+ if not row.visible:return
+ var height:=Rails.touch_row(hud.touch_height,hud.text_scale)
+ row.position=Vector2(12.,Rails.dock_top(hud.size.y,hud.touch_height,hud.text_scale))
+ row.size=Vector2(hud.size.x-24.,height)
+ var keys=INNER_KEYS
+ var left:float=(row.size.x-2.*GAP)*.47
+ var right:float=row.size.x-2.*GAP-left
+ var x:=0.
+ var specs=["QUIETUS","DRONE A","DRONE B","DEPTH "+str(sim.Depth.NAMES[unit.band]),"PHOTO","LOUD" if unit.silent else "SILENT","PING","ROUTE","TOOLS"]
+ for i in keys.size():
+  if i==4:x+=2.*GAP
+  var b:Button=row.get_node(keys[i])
+  var width:float=(left-3.*GAP)/4. if i<4 else (right-4.*GAP)/5.
+  b.visible=true;b.disabled=false
+  b.text=specs[i]
+  if i<3:
+   b.disabled=i>=sim.units.size() or sim.DroneBay.lost(sim.units[i])
+  elif i==3:b.disabled=not unit.alive or not unit.transition.is_empty()
+  elif i==4:b.disabled=not unit.alive or not photo_in_reach(hud) or host.decoy_armed or host.knock_armed
+  elif i==5:b.disabled=not unit.alive
+  elif i==6:b.disabled=not unit.alive or sim.ping_time>0 or not unit.transition.is_empty()
+  var role:=UiStyle.NORMAL
+  if i==sim.selected or (i==8 and host.advanced_orders and hud.page in ["tools","field_tools"]):role=UiStyle.MAIN
+  hud.plate(b,role)
+  b.custom_minimum_size=Vector2.ZERO;b.size=Vector2(width,height);b.position=Vector2(x,0.)
+  var face:=b.get_theme_font("font")
+  var font:=maxi(14,roundi(height*.28))
+  while font>14 and face.get_string_size(b.text,HORIZONTAL_ALIGNMENT_LEFT,-1,font).x>width-16.:font-=1
+  b.add_theme_font_size_override("font_size",font)
+  b.size=Vector2(width,height)
+  x+=width+GAP
  row.move_to_front()
