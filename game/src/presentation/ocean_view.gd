@@ -322,7 +322,7 @@ func stable_chart_rect()->Rect2:
 	return Rect2(Vector2.ZERO,Vector2(maxf(1.,size.x),size.y))
 func _sync_camera() -> void:
 	var chart=stable_chart_rect()
-	var feed_open:=optical_feed!=null and optical_feed.is_visible_in_tree() and not optical_feed.compact
+	var feed_open:bool=optical_feed!=null and optical_feed.is_visible_in_tree() and not optical_feed.compact
 	var lane:=(minf(size.x*.52,optical_feed.preferred_width())+28.) if feed_open else 0.
 	chart_camera.follow_width=maxf(1.,size.x-lane);chart_camera.follow_reserve=lane
 	# WP-129: a craft at the chart's bottom edge stays above the status strip. The reserve only grows within one dive, so a longer
