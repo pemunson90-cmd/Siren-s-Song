@@ -3,7 +3,8 @@ const Names=preload("res://src/names.gd")
 # AI-DESIGNED expedition budgets. Revert enabled=false and remove the mode entry.
 # Reuse the six standalone recon operations; never rewrite enemies or campaign data.
 static var enabled=true
-const POOL=[0,1,2,3,4,5]
+# Curated multi-region expedition pool: Shelf (0-5), Glass Reach (14-16), Iron Choir (22-23), Calder Trench (32-33).
+const POOL=[0,1,2,3,4,5,14,15,16,22,23,32,33]
 const LOADOUTS=[Names.LOADOUT_ENDURANCE,Names.LOADOUT_SURVEY,Names.LOADOUT_EMP]
 const SCARCITY=["supplied","limited","scarce"]
 const TOOLS=["emp","decoy","recon","knock","sonobuoy","silt_screen","hull_patch","relay_buoy"]

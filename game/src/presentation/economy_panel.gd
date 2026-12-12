@@ -68,7 +68,7 @@ static func _spend_button(host,text:String,cost:Dictionary,action:Callable,id:St
 	return button
 # One plain line of what the player holds, and the first time per visit where each kind comes from.
 static func currency_text(e:Dictionary)->String:
-	return HAVE_LINE%" · ".join(Table.RES.map(func(key):return "%d %s"%[e.stock.get(key,0),Table.NAMES[key].to_lower()]))
+	return HAVE_LINE%", ".join(Table.RES.map(func(key):return "%d %s"%[e.stock.get(key,0),Table.NAMES[key].to_lower()]))
 static func currency(host,fresh:bool)->void:
 	currency_line(host)
 	if fresh:currency_hint(host)
@@ -183,7 +183,7 @@ static func begin(host,index:int)->void:
 		host._save_archive()
 static func briefing_line(host)->String:
 	if not Table.enabled:return ""
-	return "%s · %s · NEXT LAUNCH %s"%[Economy.balance_text(host.economy),Options.label(host.economy),Economy.fmt(launch_cost(host))]+("\nEMPTY DRONE BAYS: "+", ".join(Economy.Losses.state(host.economy).drones.map(func(id):return "A" if id==1 else "B")) if Economy.Losses.active(host.economy) and not Economy.Losses.state(host.economy).drones.is_empty() else "")
+	return "%s | %s | Launch: %s"%[Economy.balance_text(host.economy),Options.label(host.economy),Economy.fmt(launch_cost(host))]+("\nEMPTY DRONE BAYS: "+", ".join(Economy.Losses.state(host.economy).drones.map(func(id):return "A" if id==1 else "B")) if Economy.Losses.active(host.economy) and not Economy.Losses.state(host.economy).drones.is_empty() else "")
 # ---- settlement ------------------------------------------------------------
 # Called once per debrief before campaign recovery changes research material.
 static func settle(host,first_recovery:bool,fleet_before:Dictionary)->void:
@@ -268,7 +268,7 @@ static func show(host)->void:
 static func _holdings(host,fresh:bool)->void:
 	var e=host.economy
 	currency(host,fresh)
-	host._menu_text("PRESET · %s · %s%s"%[Options.label(e),Economy.preset(e).note," · IRONMAN" if e.ironman else ""],16)
+	host._menu_text("PRESET: %s%s — %s"%[Options.label(e)," (IRONMAN)" if e.ironman else "",Economy.preset(e).note],16)
 	# A dive that can be resumed is the current state; the default "No dive yet" report would be false.
 	var diving=host.active_started and host.sim.outcome.is_empty()
 	if diving:host._menu_text(host.CampaignFlow.in_progress_line(host),14)
@@ -333,7 +333,7 @@ static func _repairs(host)->void:
 			host._menu_text("%s · LOST THIS DIVE"%Table.LABELS[target],14);continue
 		var cost=Economy.repair_cost(e,target)
 		if cost.is_empty():
-			host._menu_text("%s · CONDITION %d%%"%[Table.LABELS[target],e.cond[target]],14)
+			host._menu_text("%s: %d%% condition"%[Table.LABELS[target],e.cond[target]],14)
 			continue
 		_spend_button(host,"REPAIR %s · %d%%"%[Table.LABELS[target],e.cond[target]],cost,func():Economy.repair(e,target),"eco_repair_"+target)
 static func _manufacturing(host)->void:

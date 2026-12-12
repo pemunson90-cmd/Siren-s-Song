@@ -20,9 +20,9 @@ const FIRST_DIVE_LOCK_SECONDS=6.0
 const PAUSE_AT_ROUTE_END=false
 # 4. The game pauses whenever a new lock by a Siren starts on any of the player's craft, whatever the
 #    accessibility setting says. Switch back: PAUSE_ON_EVERY_LOCK=false (the accessibility settings still work).
-const PAUSE_ON_EVERY_LOCK=true
+const PAUSE_ON_EVERY_LOCK=false
 # 5. The game pauses once when a craft holds because rock blocks its leg. Switch back: PAUSE_WHEN_BLOCKED=false.
-const PAUSE_WHEN_BLOCKED=true
+const PAUSE_WHEN_BLOCKED=false
 # 6. (WP-122, Pat 14 Nov) Riders are always on: every offered rider is a bonus challenge with no accept or decline
 #    control, in Naval Career and Expeditions. This constant no longer applies and nothing reads it; it stays only as a record.
 const EXPEDITION_RIDER_DEFAULT_ON=false
