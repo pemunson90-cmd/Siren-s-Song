@@ -24,6 +24,10 @@ const CAP=99
 # Pat, 11 Dec 2026 9:12 PM ET ("Yes to all", review item 2): a first-time win pays 1 alloy.
 const INCOME={"first":{"scrap":3,"cells":2,"alloy":1},"replay":{"scrap":1,"cells":1,"alloy":0},"lost":{"scrap":0,"cells":1,"alloy":0},
  "module_scrap":2,"artifact_alloy":3}
+# Bonus salvage for high-grade photography on first-time operation wins (reversible: zero out entries).
+const PHOTO_GRADE_BONUS={"A":{"scrap":2,"alloy":1},"B":{"scrap":1,"alloy":0},"C":{"scrap":0,"alloy":0}}
+# Free loadout swaps on Standard/Accessible so players can experiment; Survival and Ironman keep refit costs.
+const STANDARD_FREE_REFIT=true
 # Manufacturing: scrap = BASE + power of the fitting; alien-derived fittings also take alloy.
 const ITEM_BASE_SCRAP=2
 # AI-DESIGNED standard drone manufacturing price; same price for either bay/chassis.

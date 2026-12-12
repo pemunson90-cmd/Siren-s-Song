@@ -70,6 +70,7 @@ static func item_cost(item:String,e:Dictionary)->Dictionary:
 # charges every fitted item on every launch, retries included.
 static func refit_cost(e:Dictionary,fitted:Dictionary)->Dictionary:
  if not Table.enabled:return {}
+ if Table.STANDARD_FREE_REFIT and not e.ironman and e.preset!="survival":return {}
  # Returning every craft to its bare standard frame is the free fallback even
  # when the previous launch used a paid hull or chassis.
  if Catalog.canonical(fitted)==Catalog.default_loadout():return {}
@@ -222,6 +223,9 @@ static func settle(e:Dictionary,facts:Dictionary)->Dictionary:
  # The caller supplies the physical receipt; replay and failed dives pay none.
  if facts.outcome=="won" and facts.first and facts.get("blackwater_handoff",false):gain.cells+=2
  if facts.artifact:gain.alloy+=Table.INCOME.artifact_alloy
+ var photo_grade:String=str(facts.get("best_photo_grade",""))
+ var photo_bonus:Dictionary=Table.PHOTO_GRADE_BONUS.get(photo_grade,{}) if (facts.outcome=="won" and facts.first) else {}
+ for key in photo_bonus:gain[key]=gain.get(key,0)+int(photo_bonus[key])
  var income={};var applied={}
  for key in gain:
   var n=int(ceil(gain[key]*preset(e).income*Options.multiplier(e,"income")-0.0001)) if gain[key]>0 else 0
@@ -232,7 +236,9 @@ static func settle(e:Dictionary,facts:Dictionary)->Dictionary:
  for i in 2:
   var target=TARGETS[i+1]
   if not facts.alive[i]:e.cond[target]=maxi(floor_cond,mini(e.cond[target],50))
- e.report="LAST DIVE · %s\nSALVAGE RECOVERED · %s"%[facts.outcome.to_upper(),fmt(income).replace("FREE","NONE")]
+ e.report="LAST DIVE: %s\nSALVAGE RECOVERED: %s"%[facts.outcome.to_upper(),fmt(income).replace("FREE","NONE")]
+ if not photo_bonus.is_empty() and not fmt(photo_bonus).is_empty() and fmt(photo_bonus)!="FREE":
+  e.report+="\nPHOTO GRADE %s BONUS: %s"%[photo_grade,fmt(photo_bonus)]
  e.report+="\n"+"\n".join(Losses.lines(e,true)) if not Losses.lines(e,true).is_empty() else ""
  if preset(e).replenish:refill(e)
  return applied

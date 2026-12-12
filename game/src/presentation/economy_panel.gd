@@ -195,8 +195,13 @@ static func settle(host,first_recovery:bool,fleet_before:Dictionary)->void:
 	artifact=artifact and state.artifact.get("id","") not in host.expedition.get("research",{}).get("materials",[])
 	var recovered=mission.get("module_recovery",{}).get("result",{}).get("recovered",[])
 	var cond_before:Dictionary=host.economy.cond.duplicate()
+	var best_q:float=-1.0
+	for rec in preload("res://src/presentation/photo_pay/photo_pay.gd").records(mission):
+		best_q=maxf(best_q,float(rec.o.get("photo_quality",0.0)))
+	var best_grade:String=preload("res://src/photo_grade/grade_on_secure.gd").letter(best_q) if best_q>=0.0 else ""
 	var applied:Dictionary=Economy.settle(host.economy,{"outcome":host.sim.outcome,"hull":host.sim.hull,"alive":[host.sim.DroneBay.home(host.sim.units[1]),host.sim.DroneBay.home(host.sim.units[2])],
 		"mission":mission,"first":first_recovery and won,"recovered":recovered.size() if first_recovery and won else 0,"artifact":artifact,
+		"best_photo_grade":best_grade,
 		"blackwater_handoff":preload("res://src/simulation/blackwater_delivery.gd").handoff_paid(mission),
 		"key":"%d|%s|%d"%[host.mission_index,host.sim.outcome,roundi(host.sim.elapsed*100.)]})
 	# WP-119: what this settlement credited, kept for the result's block (a result drawn again keeps the first settlement's numbers).
@@ -290,8 +295,8 @@ static func _preset_controls(host)->void:
 static func _launch_note(host)->void:
 	var note=MarginContainer.new();note.add_theme_constant_override("margin_left",UiStyle.PREP_TEXT_INSET);note.add_theme_constant_override("margin_right",UiStyle.PREP_TEXT_INSET)
 	var note_box=VBoxContainer.new();note.add_child(note_box);host.panel_box.add_child(note)
-	PrepColumns.into(host,note_box,func():host._menu_text("NEXT LAUNCH REFIT · %s\nA craft keeps what it carried last launch for free. A bare standard Quietus always launches free."%
-		Economy.fmt(launch_cost(host)),15))
+	var refit_note:String="Swapping owned fittings is free on %s."%Options.label(host.economy) if (Table.STANDARD_FREE_REFIT and not host.economy.ironman and host.economy.preset!="survival") else "A craft keeps what it carried last launch for free. A bare standard Quietus always launches free."
+	PrepColumns.into(host,note_box,func():host._menu_text("NEXT LAUNCH COST: %s\n%s"%[Economy.fmt(launch_cost(host)),refit_note],15))
 # Repairs, manufacturing, research, unlocks and the free refits.
 static func _purchases(host)->void:
 	var e=host.economy

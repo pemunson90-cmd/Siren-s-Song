@@ -8,7 +8,7 @@ extends RefCounted
 static var enabled:=true
 const TEXT:={
 	# WP-109: the head says what the pay is (intel, never scrap or cells) and each row gives its figures: frame quality, intel value, the needed value.
-	"head":"PHOTO PAY · film earns intel for the archive, not scrap or cells",
+	"head":"PHOTO PAY — film unlocks archive intel; Grade A (+2 scrap, +1 alloy) and Grade B (+1 scrap) pay bonus salvage on first recovery",
 	"record":"%s · grade %s %d%% frame quality · %s",
 	"credited":"INTEL %s %d%%",
 	"unused":"%s · kept in the archive; it opens no camera research and marks no chart",
