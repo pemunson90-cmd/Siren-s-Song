@@ -143,7 +143,7 @@ static func chart_zoom(host,factor: float) -> void:
 	host.map_gesture.cancel(); host.ocean.zoom_at(factor,host.ocean.size/2); host._view_changed()
 static func view_changed(host) -> void:
 	host._refresh()
-	host._save_archive()
+	host._save_dive()
 	ReleaseControls.debug_print(["SS_VIEW zoom=",snappedf(host.ocean.chart_camera.zoom,0.01)," center=",host.ocean.chart_camera.center])
 	host.call_deferred("_report_targets")
 static func unhandled_key(host,event: InputEvent) -> void:
