@@ -25,7 +25,8 @@ const TRAIL_SPACING:=40.0
 const ROCK_REASON:="Crosses charted rock"
 
 static func release(sim)->bool:
- return not (sim.mission is Dictionary and sim.mission.get("dev",false))
+ # Pat, 11 Dec 2026 9:12 PM ET ("Yes to all", review item 5): a dev-marked save only turns the autopilot on in a debug build.
+ return not (OS.is_debug_build() and sim.mission is Dictionary and sim.mission.get("dev",false))
 
 static func _cell(chart,p:Vector2)->Vector2i:return Vector2i((p/chart.TILE).floor())
 

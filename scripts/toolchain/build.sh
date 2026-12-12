@@ -10,6 +10,16 @@ case "$target" in
 esac
 "$(dirname -- "$0")/configure.sh"
 "$GODOT_BIN" --headless --path "$GAME_DIR" --editor --import
+# Pat, 11 Dec 2026 9:12 PM ET ("Yes to all"): each build carries its own version, so the phone can tell builds apart.
+# The version comes from the commit count; the tracked export_presets.cfg is restored after the export.
+if [[ "$target" == android ]]; then
+    build_number="$(git -C "$GAME_DIR" rev-list --count HEAD 2>/dev/null || echo 1)"
+    presets="$GAME_DIR/export_presets.cfg"
+    cp "$presets" "$presets.build-backup"
+    trap 'mv -f "$presets.build-backup" "$presets"' EXIT
+    sed -i -E "s/^version\/code=.*/version\/code=$build_number/; s/^version\/name=.*/version\/name=\"0.1.$build_number\"/" "$presets"
+    echo "Android version 0.1.$build_number (code $build_number)"
+fi
 "$GODOT_BIN" --headless --path "$GAME_DIR" --export-debug "$preset" "$output"
 test -s "$output"
 if [[ "$target" == android ]]; then

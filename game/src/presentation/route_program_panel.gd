@@ -124,7 +124,7 @@ func mode_label(mode:String,drone:bool) -> String:
 func show_selected_row():
  if is_instance_valid(selected_row):row_scroll.ensure_control_visible(selected_row)
 func apply(order:String,args:Dictionary):
- var accepted=host.sim.command(order,args);error_text="" if accepted else host.sim.message;host._refresh();host._save_archive();refresh()
+ var accepted=host.sim.command(order,args);error_text="" if accepted else host.sim.message;host._refresh();host._save_dive();refresh()
 func cycle_mode():
  var goals=host.sim.route_goals()
  if goals.is_empty():return

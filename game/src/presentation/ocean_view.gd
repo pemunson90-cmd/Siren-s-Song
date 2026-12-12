@@ -93,6 +93,17 @@ const FOG_CELL:=40
 const FOG_UNKNOWN:=0.38
 const FOG_UNSEEN:=0.20
 const FOG_COLOR:=Color(0.005,0.014,0.025)
+# Pat, 11 Dec 2026, 9:12 PM ET ("Yes to all", Dec 10 review item 7): the fog's shades are worked out at most FOG_RATE
+# times a dive second (and when the view or the known water changes), not on every drawn frame.
+const FOG_RATE:=10.0
+var _fog_key:=[]
+var _fog_shade:Dictionary={}
+var _fog_mission=null
+# The same ruling: a ping's rays are traced once per ping (how far each one runs before cover), not every frame.
+var _ping_reach:PackedFloat32Array=PackedFloat32Array()
+var _ping_key:=[]
+var _ping_last_time:=0.0
+var _ping_mission=null
 const PRIORITY_THREAT:=0
 const PRIORITY_OBJECTIVE:=1
 const PRIORITY_OWN:=2
@@ -537,10 +548,11 @@ func _draw() -> void:
 	# Sonar rays stop at actual cover, producing explicit acoustic shadows.
 	if earned.is_empty() and sim.ping_time>0:
 		var radius=(3.5-sim.ping_time)*210
+		_trace_ping()
 		for n in 180:
 			var direction=Vector2.from_angle(n*TAU/180)
 			var end=sim.ping_origin+direction*radius
-			if sim.line_clear(sim.ping_origin,end): draw_line(end-direction*6,end,Color(0.3,0.95,0.88,sim.ping_time/5),2)
+			if radius<=_ping_reach[n]: draw_line(end-direction*6,end,Color(0.3,0.95,0.88,sim.ping_time/5),2)
 	var ex=sim.mission.extraction
 	if not Expedition.active(sim) or Expedition.entry(sim):
 		draw_arc(ex,64,0,TAU,64,Color(CYAN,0.42),2)
@@ -960,9 +972,12 @@ func fog_alpha(key:Vector2i)->float:
 # is a soft gradient. The cells and their shades are unchanged.
 func _draw_fog(low:Vector2i,high:Vector2i,region:Vector2)->void:
 	var cells:=Vector2i(region/float(FOG_CELL))
-	var shade:Dictionary={}
-	for y in range(maxi(low.y-1,0),mini(high.y+1,cells.y)):
-		for x in range(maxi(low.x-1,0),mini(high.x+1,cells.x)):shade[Vector2i(x,y)]=fog_alpha(Vector2i(x,y))
+	var fog_key:=[int(floor(sim.elapsed*FOG_RATE)),low,high,cells,sim.known.size()]
+	if fog_key!=_fog_key or not is_same(_fog_mission,sim.mission):
+		_fog_key=fog_key;_fog_mission=sim.mission;_fog_shade={}
+		for y in range(maxi(low.y-1,0),mini(high.y+1,cells.y)):
+			for x in range(maxi(low.x-1,0),mini(high.x+1,cells.x)):_fog_shade[Vector2i(x,y)]=fog_alpha(Vector2i(x,y))
+	var shade:Dictionary=_fog_shade
 	var corner:=func(x:int,y:int)->float:
 		var total:=0.0;var count:=0
 		for key in [Vector2i(x-1,y-1),Vector2i(x,y-1),Vector2i(x-1,y),Vector2i(x,y)]:
@@ -987,6 +1002,24 @@ func _draw_fog(low:Vector2i,high:Vector2i,region:Vector2)->void:
 			var at:=Vector2(x,y)*FOG_CELL
 			for side in [[Vector2i(0,-1),Vector2.ZERO,Vector2(FOG_CELL,0)],[Vector2i(0,1),Vector2(0,FOG_CELL),Vector2(FOG_CELL,FOG_CELL)],[Vector2i(-1,0),Vector2.ZERO,Vector2(0,FOG_CELL)],[Vector2i(1,0),Vector2(FOG_CELL,0),Vector2(FOG_CELL,FOG_CELL)]]:
 				if shade.has(Vector2i(x,y)+side[0]) and shade[Vector2i(x,y)+side[0]]>=FOG_UNKNOWN:draw_line(at+side[1],at+side[2],edge_colour,1.6/world_scale)
+# How far each of the 180 ping rays runs from the origin before cover, found once per ping by halving the distance
+# (sim.line_clear is clear for every shorter ray once a longer one is). Same rays and same cover as drawing each frame.
+func _trace_ping()->void:
+	var key:=[sim.ping_origin,sim.geometry_band]
+	if key==_ping_key and is_same(_ping_mission,sim.mission) and sim.ping_time<=_ping_last_time and _ping_reach.size()==180:
+		_ping_last_time=sim.ping_time;return
+	_ping_key=key;_ping_mission=sim.mission;_ping_last_time=sim.ping_time
+	_ping_reach.resize(180)
+	var far:=3.5*210.0
+	for n in 180:
+		var direction=Vector2.from_angle(n*TAU/180)
+		if sim.line_clear(sim.ping_origin,sim.ping_origin+direction*far):_ping_reach[n]=far;continue
+		var lo:=0.0;var hi:=far
+		for step in 9:
+			var mid:=(lo+hi)*.5
+			if sim.line_clear(sim.ping_origin,sim.ping_origin+direction*mid):lo=mid
+			else:hi=mid
+		_ping_reach[n]=lo
 # Where a whole label plate may sit: the chart, not the optical lane beside it. The camera panel opens in that lane, and a
 # label placed under it was cut by the panel's edge. The plate's padding stays inside, so no label is drawn cut by an edge.
 func label_fit_rect()->Rect2:

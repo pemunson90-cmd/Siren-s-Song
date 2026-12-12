@@ -34,6 +34,10 @@ var sim = Simulation.new()
 var store=SaveStore.new()
 var sound
 var save_clock:=0.0
+# Pat, 11 Dec 2026 9:12 PM ET ("Yes to all", review item 7): taps in a dive save at most once a second; the last tap still saves within a second.
+var dive_save_pending:=false
+var hud_clock:=0.0
+var last_dive_save_ms:=-100000
 var save_error:=""
 var save_retry_pending:=false
 var archive_warning:=""
@@ -390,7 +394,7 @@ func _order(order: String,args: Dictionary={}) -> void:
 	if order=="decoy" and not accepted:decoy_armed=aiming_decoy
 	if not accepted and (knock_armed or decoy_armed):targeting_feedback=sim.message
 	ReleaseControls.debug_print(["SS_ORDER ",order," accepted=",accepted," selected=",sim.selected," queued=",sim.queue_mode])
-	_refresh(); _save_archive()
+	_refresh(); _save_dive()
 	if accepted and order=="camera": call_deferred("_report_targets")
 # WP-120: a tap on the speed control (1x, 2x, 4x, 1x). Refused while a Siren is hunting.
 func _cycle_speed() -> void:
@@ -409,7 +413,7 @@ func _pause() -> void:
 		_refresh();return
 	# RESUME closes an open ring in the same press.
 	if sim.paused and mission_hud!=null and advanced_orders:mission_hud.dismiss()
-	sim.paused=not sim.paused; tactical_aids.auto_pause.clear(); ReleaseControls.debug_print(["SS_PAUSE paused=",sim.paused]); _release_view(); _refresh(); _save_archive()
+	sim.paused=not sim.paused; tactical_aids.auto_pause.clear(); ReleaseControls.debug_print(["SS_PAUSE paused=",sim.paused]); _release_view(); _refresh(); _save_dive()
 # While paused, a selection keeps the view still: a follow view becomes a still view on the
 # same centre and scale. FOCUS recentres explicitly; running play keeps following.
 func _hold_view() -> void:
@@ -443,6 +447,7 @@ func _process(dt: float) -> void:
 	frame+=1
 	if frame==4 and not capture_path.is_empty(): _take_capture()
 	if sound!=null: sound.update(sim,dt,screen=="mission")
+	if dive_save_pending and Time.get_ticks_msec()-last_dive_save_ms>=1000: _save_dive()
 	if screen=="mission" and not sim.paused:
 		save_clock+=dt
 		if save_clock>5.0: _save_archive(); save_clock=0.0
@@ -452,9 +457,14 @@ func _process(dt: float) -> void:
 		_observation_diagnostics()
 		if not sim.outcome.is_empty(): _debrief()
 		elif sim.has_method("departure_context") and sim.departure_context().get("pending",false): _confirm_module_departure()
-		quality_periodic_refresh=true
-		_refresh()
-		quality_periodic_refresh=false
+		# Pat, 11 Dec 2026 9:12 PM ET ("Yes to all", review item 7): the running dive rebuilds its labels and buttons
+		# 15 times a second, not every frame. Taps still call _refresh() at once.
+		hud_clock+=dt
+		if sim.paused or hud_clock>=1.0/15.0:
+			hud_clock=0.0
+			quality_periodic_refresh=true
+			_refresh()
+			quality_periodic_refresh=false
 func _refresh() -> void:
 	if not quality_runtime.refresh(self,quality_periodic_refresh):return
 	if lock_warning!=null:lock_warning.refresh(self)
@@ -650,6 +660,9 @@ func _scenario(name: String) -> void:
 
 func _archive() -> Dictionary:return CampaignArchiveFlow.archive(self)
 func _save_archive() -> void:CampaignArchiveFlow.save_archive(self)
+func _save_dive()->void:
+	if Time.get_ticks_msec()-last_dive_save_ms<1000:dive_save_pending=true;return
+	dive_save_pending=false;last_dive_save_ms=Time.get_ticks_msec();_save_archive()
 func _retry_archive()->void:CampaignArchiveFlow.retry_archive(self)
 func _write_archive(retry:bool)->void:CampaignArchiveFlow.write_archive(self,retry)
 func _dismiss_archive_warning()->void:CampaignArchiveFlow.dismiss_archive_warning(self)

@@ -6,7 +6,8 @@ static func supports_config(c:Dictionary)->bool:return c.size()==2 and c.get("hi
 static func supports_identity(id:int,c:Dictionary)->bool:return id==c.source_id
 static func build(c:Dictionary,history:Dictionary={})->Dictionary:
  if not supports_config(c):return {}
- var m={"id":41,"title":"OPTIONAL / Last Boat Out","depth":4100,"darkness":false,"region_revision":1,"acoustic_revision":1,"expedition_revision":2,"rocks":[],"structures":[],"sirens":[],"signal_sources":[],"signal_observations":[],"expedition_facts":{},"next_signal_time":0.,"chosen_route":"","recovered":false,"withdrawal_armed":false,"required_site_ids":["sorley_boy"],"launch_context":history.duplicate(true)}
+ # Pat, 11 Dec 2026 9:12 PM ET ("Yes to all", review cleanup): op 19 is Last Boat Out, so op 41 is Sorley's Boy; the brief names places, not map numbers.
+ var m={"id":41,"title":"OPTIONAL / Sorley's Boy","depth":4100,"darkness":false,"region_revision":1,"acoustic_revision":1,"expedition_revision":2,"rocks":[],"structures":[],"sirens":[],"signal_sources":[],"signal_observations":[],"expedition_facts":{},"next_signal_time":0.,"chosen_route":"","recovered":false,"withdrawal_armed":false,"required_site_ids":["sorley_boy"],"launch_context":history.duplicate(true)}
  m.glass_reach={"artifact":{},"work_pos":Vector2.ZERO}
  preload("res://src/campaign/optional_operations.gd")._trawler(m,"unused")
  m.erase("glass_reach")
@@ -22,6 +23,6 @@ static func build(c:Dictionary,history:Dictionary={})->Dictionary:
  preload("res://src/campaign/divergence_missions.gd")._patrol(m,Vector2(900,1180),[Vector2(900,1180),Vector2(1150,1550),Vector2(1650,1540),Vector2(1600,1160)])
  m.sirens[1].type=Names.ROLE_HUNTER;m.sirens[1].band=1
  m.endurance=Meta.endurance(41)
- m.brief="Sorley's boy is at the SHALLOW air-pocket window (1450,980). Approach below the eastern patrol, ascend outside the wreck, then WINCH the sealed pod within60m after settling. LAND at SOUTH BOAT LIFT (300,1500) in MIDDLE; recover Quietus there too.\nThe 4s winch is audible. Bare Quietus can wait for the patrol and use depth and the long southern return. Bringing him home earns MIDDLE-water pilotage charts for Needle Strait and Furnace Drift. An intact drone can keep Quietus safely at the lift: scout first, reserve power, and use finite Disrupt or silt to protect the transfer."
+ m.brief="Sorley's boy is at the trawler's SHALLOW air-pocket window. Approach below the eastern patrol, ascend outside the wreck, then WINCH the sealed pod within 60m after settling. LAND at SOUTH BOAT LIFT, in the southwest, in MIDDLE; recover Quietus there too.\nThe 4s winch is audible. Bare Quietus can wait for the patrol and use depth and the long southern return. Bringing him home earns MIDDLE-water pilotage charts for Needle Strait and Furnace Drift. An intact drone can keep Quietus safely at the lift: scout first, reserve power, and use finite Disrupt or silt to protect the transfer."
  m.record="Sorley's boy was landed at the south boat. Pilotage charts from his father are aboard Brannock."
  return m
