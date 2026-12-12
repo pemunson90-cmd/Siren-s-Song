@@ -11,7 +11,6 @@ Windows (native PowerShell, no WSL needed; details in [scripts/toolchain/win/REA
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\toolchain\win\install-godot.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\toolchain\win\headless.ps1 -Action Import -Isolate
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\toolchain\win\headless.ps1 -Action Core -Isolate
 ```
 
 Linux:
@@ -19,13 +18,12 @@ Linux:
 ```
 scripts/toolchain/install-godot.sh
 scripts/toolchain/headless.sh --editor --import --quit
-scripts/toolchain/headless.sh --script res://tests/run_tests.gd
-scripts/toolchain/test.sh --profile ci --suite runtime_tests
+scripts/toolchain/headless.sh --script "$PWD/scripts/toolchain/test-resume-state.gd"
 ```
 
 To play on a desktop, open `game/project.godot` in the Godot 4.6.3 editor and run the main scene. To get a debug Android package of any branch, run `gh workflow run android-validation.yml --ref <branch>` and download the `sirens-song-debug-apk` artifact; see [docs/PLAYTEST_ANDROID.md](docs/PLAYTEST_ANDROID.md).
 
-Test rules, the suite registry and what runs in CI are in [docs/TESTING.md](docs/TESTING.md).
+The one kept check (launch, then back out and resume in the same build) and the test rules are in [docs/TESTING.md](docs/TESTING.md). Archived tests and why are in `_scrap-20261212/WHY.md`.
 
 ## Where the documents are
 

@@ -189,8 +189,8 @@ These were agent calls that Pat could revert. The ones that are standing rules:
 
 | # | Decision | Disposition |
 | --- | --- | --- |
-| 120 | D36 minimum local checks (import, core, touched suites, canaries, check-suites; full matrix once in CI; no reruns on the same head) | KEPT, WORKFLOW.md "Tests and CI" (it applies Pat's 31 Oct ruling) |
-| 121 | D22 draft PRs run no game CI; D21 shards balanced by duration; D25 suite selection falls back to the full matrix when a serial zone is reached | KEPT: they are how `gauntlet-pr-checks.yml` works today |
+| 120 | D36 minimum local checks (import, core, touched suites, canaries, check-suites; full matrix once in CI; no reruns on the same head) | KEPT, WORKFLOW.md "Tests and CI" (it applies Pat's 31 Oct ruling); superseded 2026-12-12 by Pat's Dec 4 and Dec 9 rulings, see `_scrap-20261212/WHY.md` |
+| 121 | D22 draft PRs run no game CI; D21 shards balanced by duration; D25 suite selection falls back to the full matrix when a serial zone is reached | KEPT until 2026-12-12, when `gauntlet-pr-checks.yml` was archived (see `_scrap-20261212/WHY.md`) |
 | 122 | D20 reverts D10 ("full suite before every push") | KEPT (D10 stays reverted) |
 | 123 | D17 one reviewer per PR on the frozen head; cross-provider by default | KEPT as one independent reviewer per change. "Cross-provider" DROPPED: it depended on Codex being available. |
 | 124 | D15 only the runner merges, serially; builders never merge | MERGED: the integrator merges (WORKFLOW.md); the queue runner itself is not part of current work |

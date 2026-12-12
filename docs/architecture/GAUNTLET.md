@@ -33,7 +33,7 @@ The current1280×720 logical canvas is an implementation baseline, not a fixed U
 - `game/src/presentation/`: terrain/craft rendering, fog/sonar shadows, camera reveals, particles, HUD and touch orders. Presentation reads permitted observations, not hidden enemy truth. Mission actions change simulation through commands; campaign/frontend changes use their existing campaign and persistence seams.
 - `game/src/audio/`: generated or bundled original samples, ambience and spatial/semantic cues. Event-driven one-shots, limited simultaneous voices, independent music/effects/mute preferences, pause/background behavior.
 - `game/src/persistence/`: versioned save schema, validation, atomic write/backup, settings, active mission state, campaign progression. No silent destructive load failures.
-- `game/tests/`: executable headless scenarios on the production simulation; UI/runtime scenarios exercise actual input and rendering.
+- `game/tests/`: the helper of the one kept launch and resume check (see [TESTING.md](../TESTING.md)); the earlier scenario suites are archived in `_scrap-20261212/`.
 - `scripts/toolchain/`: reproducible environment checks, Android export, test/capture commands. No secrets or local SDK absolute paths committed as required project configuration.
 
 The Sol production lead may refine file names and interfaces before implementing and must record refinements. Keep simulation testable without a display. Use small cohesive modules instead of a single all-purpose main script.

@@ -18,6 +18,4 @@ Read [AGENTS.md section 4](../../AGENTS.md#4-rules-that-are-pats-call). A new ro
 
 ## Tests
 
-- Add `<role>_tests.gd` for its senses and behavior, and register it in `game/tests/suites.txt` ([TESTING](../TESTING.md)).
-- If Pat accepts new protected numbers, the owner of `game/tests/protected_rules_tests.gd` and its golden pins them.
-- Run import, core, `protected_rules_tests`, `hunt_pressure_tests`, the suites for every operation that uses the role, and a save round trip of a mission that contains it.
+- Do not add a test unless Pat asks (Pat, 2026-12-04 and 2026-12-09). Before a deliverable, run an import and the one kept check in [TESTING](../TESTING.md). The suites this guide used to name are archived in `_scrap-20261212/` (one reason per file in `_scrap-20261212/WHY.md`).

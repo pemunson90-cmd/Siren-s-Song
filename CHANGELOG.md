@@ -2,6 +2,12 @@
 
 One entry per run or milestone, newest first. Day-to-day history is in git. Current status is in [docs/STATUS.md](docs/STATUS.md).
 
+## 2026-12-12: tests purged to one launch check (branch `claude/test-purge-20261212`)
+
+- Pat's rules of 2026-12-04 and 2026-12-09 applied: one check stays, `scripts/toolchain/test-resume-state.gd` (boots the real main scene, starts the first mission, then checks a same-build back out and resume). No save tests.
+- 538 files moved to `_scrap-20261212/` at their original paths, with one reason per file in `_scrap-20261212/WHY.md`: every other suite and its helpers and fixtures, the suite registry, `test.sh`, the Windows suite runners, suite selection, the Android emulator smoke harness, the toolchain self-tests, two ledger scripts that read suite results, and the test-only workflow `gauntlet-pr-checks.yml`. Nothing was deleted.
+- `docs/TESTING.md` now describes the one kept check. Build, export and signing files are unchanged.
+
 ## Unreleased: overhaul run `overhaul-20261111` (branch `fable/overhaul-20261111`)
 
 Base: `claude/integration` at `cabd5bd5`. The complete account, including every behavior change, is `.fable/FINAL_REPORT.md` when the run closes.
