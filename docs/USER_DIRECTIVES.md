@@ -716,3 +716,11 @@ Qualifier: "for now". How it is applied: the three points are built. As a standi
 Asked (per the 16 Nov directive in PR 263) what counts as finished for this round, Pat answered, verbatim: "Finished for this round is an APK where I can play through the entire game. Polish, new features, number tweaking, story updates etc are all for the next round of the gauntlet. Right now we are perfecting and finalizing the current playable APK"
 
 How it is applied: work this round is limited to what stops a player playing the whole game through on the phone: crashes, stuck dives or screens, controls that cannot be reached or do nothing, saves that break, and operations that cannot be completed. Polish, new features, number changes and story wait for the next round (recorded in `.fable/ISSUES.md`, not built). Testing is proportionate: full playthroughs of the game are the evidence.
+
+## 2026-12-04 and 2026-12-09: launch check only, no save tests, audit every test
+
+Recorded 2026-12-12 from the test purge brief, which quotes Pat. Dec 4, verbatim: test only the step just before a deliverable, the "absolute bare minimum to make sure I can launch the game without crashes bugs or failures". "Absolutely NO save tests unless I ask for them. We are ACTIVELY DEVELOPING. SAVES ARE GOING TO BREAK." The one exception: "if you back out of a game and you resume it in the same APK".
+
+Dec 9, verbatim: "all tests must be audited before they are run every time without fail. I want the literal actual bare minimum amount of testing. If there are duplicate tests. If there are redundant tests. If there are tests that are written just to fail to prove something. I want all of those fucking destroyed. They go to the archive with a note as to why they suck."
+
+How it is applied: one existing check stays, `scripts/toolchain/test-resume-state.gd` (launch plus same-build back-out and resume). Every other test, test runner and test-only workflow moved to `_scrap-20261212/` with one line each in `_scrap-20261212/WHY.md`. No new tests unless Pat asks. See [docs/TESTING.md](TESTING.md).

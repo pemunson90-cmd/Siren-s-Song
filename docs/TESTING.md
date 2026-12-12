@@ -1,55 +1,28 @@
 # Tests
 
-> **In force since 2026-11-12 (Pat):** GitHub Actions are not used: the monthly allowance is spent, and no run is started unless Pat asks for it. Every push carries `[skip ci]`. Testing is local. The registry holds 238 suites: the local profile is the everyday set (39 suites, `scripts\toolchain\win\test-suite.ps1 -All -Profile local`, about 20 minutes), run before a merge of size; the others are guards, run when the file they cover changes (`python scripts/toolchain/select-suites.py --minimum --changed <paths>`). 152 suites were retired to `_scrap-20261111/tests-retired/` (list and reasons in `.fable/TEST_TRIM.md`). Where the text below describes GitHub jobs as the gate, it describes how the workflows behave when they are run, not what is run today.
+> **In force since 2026-12-12 (Pat's rules of 2026-12-04 and 2026-12-09, verbatim in [USER_DIRECTIVES](USER_DIRECTIVES.md)):** one check stays. Audit it before you run it, and run it only before a deliverable. No save tests unless Pat asks. GitHub Actions are not used unless Pat asks. Do not write new tests unless Pat asks.
 
-`game/tests/suites.txt` is the single suite registry. Each row is
-`suite|summary prefix|local order|CI order`; the core prefix is empty.
-Ranks preserve the historical local and CI orders; `-` excludes a profile.
-Append a new standalone harness in one row with the next rank in both profiles.
-Helpers and capture utilities are not standalone suites.
-An optional fifth field `render` selects Compatibility software GL via Xvfb;
-install Xvfb and xauth to run those tests. CI already provides both.
+## The one kept check
 
-Use `scripts/toolchain/test.sh --list --profile ci` to inspect the order.
-Use `scripts/toolchain/test.sh --profile ci --suite NAME` for a targeted check.
-The default command retains local toolchain and density checks.
-CI runs import, core, then the CI profile excluding core.
+`scripts/toolchain/test-resume-state.gd`, with its helper `game/tests/resume_metrics_main.gd`.
 
-CI by event: draft pull requests run guidance only. Ready pull requests run core
-and `game-affected`: `scripts/toolchain/select-suites.py` picks the suites whose
-res:// references reach the changed files, plus `scripts/toolchain/canaries.txt`,
-and runs them with `test.sh --profile ci --suites a,b,c`. Files a serial zone
-reaches, files no suite reaches, test infrastructure or more than 60 suites
-fall back to the four runtime shards.
-The merge queue, nightly and manual dispatches always run all four shards.
-`test.sh --shard N` balances shards by `game/tests/suite-times.json`
-(suite to seconds; the nightly uploads a fresh one as an artifact).
+- Launch: it boots the real main scene (`res://scenes/main.tscn`) and starts the first mission.
+- Same-build back out and resume: it sends the resume and focus notifications that Android sends when a player comes back to the app, waits, and fails unless the game is still paused in the same mission, its simulation state is unchanged, and a resume report arrived. It reads and writes no save file.
 
-The core suite must end `CHECKS N FAILURES 0` with a positive check count.
-Every other suite must emit its registered prefix and the same strict ending.
-A Godot resources-still-in-use line fails CI, as do script errors and leaks.
-`test.sh` runs every selected suite even after a failure, then prints `FAILED SUITES: a, b` and exits non-zero.
-Each suite has a 480-second timeout. Touch and Android back are primary;
-keyboard checks cover fallback behavior only.
+Run it from the repository root (Linux; the script path must be absolute because it sits outside the Godot project):
 
-## Local limit and Windows setup
+```sh
+scripts/toolchain/headless.sh --editor --import --quit
+scripts/toolchain/headless.sh --script "$PWD/scripts/toolchain/test-resume-state.gd"
+```
 
-Run import, core and only the affected suites locally. Never run the full scenario
-list locally; GitHub game-smoke is the complete gate on the exact proposed head.
-The default runner behavior above describes implementation, not permission to
-run its complete list. An Android package is not part of the test workflow; a
-debug package is built on request through `android-validation.yml` (see
-[WORKFLOW](WORKFLOW.md) and [PLAYTEST_ANDROID](PLAYTEST_ANDROID.md)).
+It prints one `RESUME_TEST ... result=true` line and exits 0 on a pass, 1 on a failure. Also check the output for `SCRIPT ERROR` and `ERROR:` lines. On Windows, from a PowerShell prompt at the repository root: `scripts\toolchain\win\headless.ps1 -Action Raw -Isolate -GodotArgs '--script',"$PWD\scripts\toolchain\test-resume-state.gd"`.
 
-On Windows use the native PowerShell scripts in `scripts/toolchain/win/`
-(see [their README](../scripts/toolchain/win/README.md)); they need no WSL.
-They run import, core and every suite that is not marked `render`. Rendered
-suites need Linux: they run via Xvfb with software GL and Dummy audio (install
-`xvfb`, `xauth` and the distribution's Mesa/software-GL libraries) and
-otherwise run on GitHub. Keep separate artifact directories for concurrent
-checks. A clean exit alone is insufficient: inspect the strict summary and
-Godot errors/leaks. No physical-device performance or headphone evidence
-follows from these checks.
+It runs headless, so it shows the layout-only phase, not a drawn frame. It is not physical-device evidence.
+
+## Archived tests
+
+Every other test, the suite registry (`suites.txt`), the runners (`test.sh`, `test-suite.ps1`, `full-sweep.ps1`), suite selection and the test-only workflow `gauntlet-pr-checks.yml` are in `_scrap-20261212/`, at their original paths. `_scrap-20261212/WHY.md` gives one reason per file. Earlier retirements are in `_scrap-20261111/` (reasons in `.fable/TEST_TRIM.md`). An Android package is not part of testing; a debug package is built on request through `android-validation.yml` (see [WORKFLOW](WORKFLOW.md) and [PLAYTEST_ANDROID](PLAYTEST_ANDROID.md)).
 
 ## Environment
 
@@ -58,7 +31,7 @@ documents, now under `_scrap-20261111/docs/`.]
 
 Godot 4.6.3 stable, GDScript, Compatibility renderer. `game/` is the project
 root. The Linux wrappers need Bash and GNU utilities, Python 3, curl, unzip and
-JDK 17. The Android SDK and emulator are not needed for import and tests. Use
+JDK 17. The Android SDK and emulator are not needed for import and the kept check. Use
 existing tools before installing or changing versions.
 
 Linux, from the repository root:
@@ -67,17 +40,16 @@ Linux, from the repository root:
 export PATH="$HOME/.cache/sirens-song-toolchain/bin:$PATH"
 scripts/toolchain/install-godot.sh
 scripts/toolchain/headless.sh --editor --import --quit
-scripts/toolchain/headless.sh --script res://tests/run_tests.gd
-scripts/toolchain/test.sh --profile ci --suite runtime_tests
+scripts/toolchain/headless.sh --script "$PWD/scripts/toolchain/test-resume-state.gd"
 ```
 
-The last command is an example of one affected suite. The installer verifies
+The last command is the one kept check. The installer verifies
 pinned official downloads and does not put its binary on PATH. Overrides:
 `JAVA_HOME`, `TOOLCHAIN_CACHE`, `GAME_DIR`, `GODOT_BIN`, `ARTIFACT_DIR` and the
 capture variables. The default cache is `/workspace/.sirens-song-toolchain`
 only if that directory already exists, otherwise
 `${XDG_CACHE_HOME:-$HOME/.cache}/sirens-song-toolchain`; artifacts default to
-its `artifacts/` folder. Give concurrent suites distinct artifact directories.
+its `artifacts/` folder. 
 
 Godot user data (saves, profiles, settings) is normally
 `%APPDATA%/Godot/app_userdata/Siren's Song` on Windows and

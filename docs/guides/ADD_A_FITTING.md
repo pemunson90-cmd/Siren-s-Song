@@ -22,5 +22,4 @@ A fit stores item IDs only. Never rename or remove an existing ID: saved fits, e
 
 ## Tests
 
-- Add `<fitting>_tests.gd` for its effect and register it in `game/tests/suites.txt` ([TESTING](../TESTING.md)).
-- Run import, core, `craft_upgrades_tests`, `loadout_frames_tests`, `field_tools_tests` and `campaign_equipment_save_tests`, plus the suite of the module that implements the effect. `loadout_ui_tests` checks the fittings menu.
+- Do not add a test unless Pat asks (Pat, 2026-12-04 and 2026-12-09). Before a deliverable, run an import and the one kept check in [TESTING](../TESTING.md). The suites this guide used to name are archived in `_scrap-20261212/` (one reason per file in `_scrap-20261212/WHY.md`).

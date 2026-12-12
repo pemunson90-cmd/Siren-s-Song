@@ -31,76 +31,33 @@ console exe path and `--version`. Running it again is safe and changes nothing.
 
 ```
 headless.ps1 -Action Import -Isolate
-headless.ps1 -Action Core -Isolate
-headless.ps1 -Action Script -Script sweeper_tests -Prefix SWEEPER -Isolate
+headless.ps1 -Action Raw -Isolate -GodotArgs '--script',"$PWD\scripts\toolchain\test-resume-state.gd"
 headless.ps1 -Action Raw -GodotArgs --version
-headless.ps1 -Action Script -Script <render suite> -Prefix "<PREFIX>" -Windowed
 ```
 
-`-Windowed` (WP-142) opens a real window instead of `--headless`, for render suites.
-
-- `Import` imports the project. `Core` runs `res://tests/run_tests.gd`.
-  `Script` runs one test (`-Script` takes `NAME`, `NAME.gd` or a `res://` path).
-  `Raw` passes your arguments straight to Godot.
-- `-Prefix` is the suite's summary prefix from `game/tests/suites.txt` (for example
-  `SWEEPER`); leave it empty for the core suite.
+- `Import` imports the project. `Raw` passes your arguments straight to Godot.
+  `Script` runs one script from `res://tests/` that ends with a
+  `CHECKS N FAILURES M` summary line (`-Prefix` sets its label).
+- The second example runs the one kept check (launch, then back out and resume in
+  the same build); see [docs/TESTING.md](../../../docs/TESTING.md). It passes when
+  Godot exits 0 and prints `RESUME_TEST ... result=true`.
+- `-Windowed` opens a real window instead of `--headless`.
 - `-Isolate` points `APPDATA` and `LOCALAPPDATA` at a private folder for the Godot
-  process only, so tests never touch your real saves in
+  process only, so runs never touch your real saves in
   `%APPDATA%\Godot\app_userdata`. Use `-UserDataRoot <folder>` to choose the folder.
-- Output is filtered to the `CHECKS N FAILURES M` line, FAIL lines and errors;
-  add `-ShowAll` for everything. The full output is always in the log file.
-- Exit code is non-zero when there are failures, script errors, `ERROR:` lines,
-  "resources still in use" or leak lines, no summary line, or a timeout
-  (`-TimeoutSec`, default 480).
+- Output is filtered to summary lines, FAIL lines and errors; add `-ShowAll` for
+  everything. The full output is always in the log file.
+- Exit code is non-zero on a non-zero Godot exit, script errors, `ERROR:` lines,
+  "resources still in use" or leak lines, a missing summary line in `Script`
+  mode, or a timeout (`-TimeoutSec`, default 480).
 
-## 3. test-suite.ps1
+## Archived
 
-```
-test-suite.ps1 -List -Profile ci
-test-suite.ps1 -Suite sweeper_tests,back_exit_tests
-test-suite.ps1 -All -Profile local -SkipCore
-```
-
-Reads `game/tests/suites.txt` (`name|label|localRank|ciRank[|render]`). Runs the
-suites you name, or with `-All` every suite in the profile (`local` or `ci`) in
-rank order. A `-` rank means the suite is not in that profile. Suites marked
-`render` need Xvfb on Linux, so they are reported as SKIPPED. A pass requires the
-strict summary `<label> CHECKS N FAILURES 0` with N above zero and no error or leak
-lines. A table with status, check count and seconds is printed at the end, and the
-exit code is non-zero if any suite failed. Tests use an isolated user data folder
-unless you pass `-NoIsolate`.
-
-The project guidance says not to run the complete scenario list locally. Run import,
-core and the suites affected by your change; GitHub CI is the full gate. `-All`
-exists so that choice is explicit.
-
-## 4. check-suites.py (in scripts\toolchain)
-
-```
-python -I scripts\toolchain\check-suites.py
-```
-
-Read-only check of the registry. It reports errors (exit 1) for malformed rows,
-duplicate suite names, duplicate or non-positive local or CI ranks, registered
-suites whose file is missing, and any `game/tests/*_tests.gd` or `*_scenarios.gd`
-that extends `SceneTree` (directly or through a parent script) yet is neither
-registered nor listed in `scripts/toolchain/suites-allowlist.txt`. Files with those
-names that only define helpers are counted and ignored. Warnings cover stale
-allowlist lines and registered files that are not SceneTree entry points.
-
-Add a deliberately unregistered entry-point to the allowlist as `name | reason`.
-
-## full-sweep.ps1
-
-Runs every registered suite once, locally (the CI profile, then each render-flagged suite), about 85 minutes. Use it after a batch of merges: the everyday set does not cover the guard suites. The per-suite logs in the artifact folder are the record; the result file ends with the failures found in them.
-
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/toolchain/win/full-sweep.ps1 -Repo <repository folder> -Out <result file>
-```
-
-Render suites (marked `render`) run with `headless.ps1 -Windowed`: no `--headless`, the OpenGL compatibility renderer on the GPU, a real window (WP-143: `art_render_measurements` and `cold_review_archive_tests` were retired 15 Nov; see `game/tests/retired_suites.txt`). `test-suite.ps1` still reports render suites as SKIPPED; the sweep runs them.
-
-`sweep-skip.txt` (this folder) lists suites that cannot run on this PC, one `name | reason` line each. The sweep prints them as `SKIPPED (reason)` instead of failing. It is empty now: every registered suite runs. Never delete a suite; skip it here with the reason.
+`test-suite.ps1`, `full-sweep.ps1`, `sweep-skip.txt`, the `Core` action of
+`headless.ps1` and `scripts\toolchain\check-suites.py` were archived on
+2026-12-12 with every suite they ran (Pat's rulings of 2026-12-04 and
+2026-12-09). They are in `_scrap-20261212/`, with one reason per file in
+`_scrap-20261212/WHY.md`.
 
 ## build-apk.ps1
 

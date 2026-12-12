@@ -12,7 +12,7 @@
 
 ## Evidence
 
-<!-- Local checks run (import, core, affected suites, canaries, check-suites) with their summary lines. CI run link. State the evidence level: implementation, scripted verification, critic play, or device observation. -->
+<!-- Checks run (an import and, before a deliverable, the one kept check in docs/TESTING.md) with their result lines. A CI run link only if Pat asked for a run. State the evidence level: implementation, scripted verification, critic play, or device observation. -->
 
 ## Review
 

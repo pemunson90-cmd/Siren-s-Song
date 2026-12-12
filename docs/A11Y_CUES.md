@@ -121,7 +121,7 @@ contact words, photographic finding shapes, warning arcs, seconds and eligibilit
 remain authoritative. The existing Hunt help includes the optional chart legend.
 
 Turn all three settings off to restore the standard draw path. There are no new
-settings, campaign fields, sensing values or warning gates. `cue_tests.gd` covers
+settings, campaign fields, sensing values or warning gates. `cue_tests.gd` (archived 2026-12-12 to `_scrap-20261212/`) covered
 command equality, phase stability, distinct patterns, 3:1 stroke/backing contrast,
 flash cap and unchanged warning/contact data. Its optional `--chart-render` checks
 actual Compatibility output and reversible toggles; `--chart-baseline=<gd path>`

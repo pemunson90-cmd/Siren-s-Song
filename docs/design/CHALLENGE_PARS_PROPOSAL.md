@@ -3,8 +3,8 @@
 AI-DESIGNED. Every number in the "proposed par" column and the schema below is a
 proposal for Pat to accept, change or reject. No par, no scoring code and no rule was
 changed by this work. The measured numbers are real: they come from the scripted
-completions in `game/tests/challenges_completions_*_tests.gd` (ChallengeRun, live
-Sirens, ordinary commands) and from `challenges_journey_tests.gd` for the Shelf row.
+completions in `_scrap-20261212/game/tests/challenges_completions_*_tests.gd` (ChallengeRun, live
+Sirens, ordinary commands) and from `challenges_journey_tests.gd` for the Shelf row (both archived 2026-12-12).
 
 ## Why
 

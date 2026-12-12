@@ -31,14 +31,12 @@ Nothing is deleted from the tree. A retired file is moved with `git mv` into a d
 
 ## Tests and CI: run what is necessary, once
 
-Pat's rulings of 2026-10-31 and 2026-11-12 set the rule: the literal bare minimum of testing for every process, as fast as possible, with no editing CI to pass on red. Large test runs are for a release or near-release package only.
+Pat's rulings of 2026-10-31, 2026-11-12, 2026-12-04 and 2026-12-09 set the rule: the literal bare minimum of testing, with no editing CI to pass on red. Audit a test before running it.
 
-- **Locally, per change:** an import and the suites that test what you changed (`python scripts/toolchain/select-suites.py --minimum --changed <paths>` names them). Core only when simulation or campaign rules changed. `scripts/toolchain/check-suites.py` when the registry changed. Never the full scenario list, and no neighbouring suites to be safe.
-- **On GitHub (since 2026-11-12, not used: Pat's Actions allowance is spent; push with `[skip ci]`, start no run unless he asks):** `gauntlet-pr-checks.yml`. Draft pull requests run the `guidance` job only (governing documents, documentation links, tool self-tests). Ready pull requests run core plus the minimum selection and the canaries (a few minutes); they never run the four-shard matrix. A manual dispatch (`gh workflow run gauntlet-pr-checks.yml --ref <branch>`) runs the full matrix (about 46 minutes, 150 runner-minutes): use it only before a release or near-release package. Marking a pull request ready, and each push to a ready pull request, starts a check run.
-- **Once per head.** Do not rerun a suite that is already green on the same head. Read existing results first. An infrastructure failure (runner, quota, network) is retried once, then recorded.
-- **Never** loosen, skip or delete a test, or lengthen a timeout, to get a pass.
-
-[TESTING.md](TESTING.md) has the suite registry rules, the strict summary line and the toolchain setup.
+- **Before a deliverable:** an import and the one kept check, the launch and same-build back-out-and-resume check in [TESTING.md](TESTING.md). No save tests unless Pat asks. Do not write new tests unless Pat asks.
+- **On GitHub:** no Actions unless Pat asks; push with `[skip ci]`. The test-only workflow `gauntlet-pr-checks.yml` is archived in `_scrap-20261212/` (reasons in `_scrap-20261212/WHY.md`).
+- **Once per head.** Do not rerun a check that is already green on the same head.
+- **Never** lengthen a timeout or edit a check to get a pass.
 
 ## Android packages
 
@@ -48,8 +46,8 @@ A debug package may be built when it helps testing (Pat, 2026-11-01): `gh workfl
 
 | Tool | Use |
 | --- | --- |
-| `scripts/toolchain/check-gauntlet-guidance.py --root .` | Structural check of the governing documents; runs in the `guidance` job |
-| `scripts/repo/check_doc_links.py` | Checks every relative link in tracked Markdown; runs in the `guidance` job |
+| `scripts/toolchain/check-gauntlet-guidance.py --root .` | Structural check of the governing documents; run by the boundary helper at task closeout |
+| `scripts/repo/check_doc_links.py` | Checks every relative link in tracked Markdown; run it by hand |
 | `scripts/toolchain/gauntlet-boundary.py --boundary complete` | Fetches the governing files from `claude/integration` at a task boundary and runs the structural check on them. A fresh receipt means the files were fetched, not that anyone read them. |
 | `scripts/toolchain/install-gauntlet-hooks.py` | Optional local git hooks that call the boundary helper. It refuses to replace hooks it does not manage. Installed hooks keep the helper version they were installed with; run the installer again to adopt a changed helper. |
 | `scripts/repo/branch_ledger.py` | Read-only ledger of every remote branch and its class |
