@@ -4,14 +4,14 @@ const Names=preload("res://src/names.gd")
 # the event remains on its original received-message bus and timing.
 const SIGNATURES={Names.ROLE_PATROLLER:"role_patroller",Names.ROLE_HUNTER:"role_hunter",Names.ROLE_SENTINEL:"role_sentinel",Names.ROLE_SWEEPER:"role_sweeper",Names.ROLE_BUOY:"role_buoy",Names.ROLE_RELAY:"role_relay",Names.ROLE_INTERCEPTOR:"role_interceptor",Names.ROLE_WARDEN:"role_warden"}
 const CUES={
-	"role_patroller":{"seconds":.34,"gain_db":-25.,"hz":[180.,250.],"noise":.02,"curve":1.2,"pulses":1},
-	"role_hunter":{"seconds":.42,"gain_db":-26.,"hz":[95.,70.],"noise":.14,"curve":.9,"pulses":2},
-	"role_sentinel":{"seconds":.28,"gain_db":-27.,"hz":[320.,390.],"noise":.01,"curve":1.6,"pulses":1},
-	"role_sweeper":{"seconds":.48,"gain_db":-26.,"hz":[140.,260.],"noise":.22,"curve":.8,"pulses":3},
-	"role_buoy":{"seconds":.32,"gain_db":-28.,"hz":[470.,320.],"noise":.03,"curve":1.4,"pulses":2},
-	"role_relay":{"seconds":.38,"gain_db":-27.,"hz":[230.,340.],"noise":.05,"curve":1.1,"pulses":3},
-	"role_interceptor":{"seconds":.3,"gain_db":-27.,"hz":[390.,160.],"noise":.18,"curve":1.3,"pulses":2},
-	"role_warden":{"seconds":.46,"gain_db":-28.,"hz":[120.,185.],"noise":.03,"curve":.9,"pulses":1},
+	"role_patroller":{"seconds":.34,"gain_db":-11.5,"hz":[180.,250.],"noise":.02,"curve":1.2,"pulses":1},
+	"role_hunter":{"seconds":.42,"gain_db":-11.0,"hz":[95.,70.],"noise":.14,"curve":.9,"pulses":2},
+	"role_sentinel":{"seconds":.28,"gain_db":-12.5,"hz":[320.,390.],"noise":.01,"curve":1.6,"pulses":1},
+	"role_sweeper":{"seconds":.48,"gain_db":-11.5,"hz":[140.,260.],"noise":.22,"curve":.8,"pulses":3},
+	"role_buoy":{"seconds":.32,"gain_db":-13.5,"hz":[470.,320.],"noise":.03,"curve":1.4,"pulses":2},
+	"role_relay":{"seconds":.38,"gain_db":-12.5,"hz":[230.,340.],"noise":.05,"curve":1.1,"pulses":3},
+	"role_interceptor":{"seconds":.3,"gain_db":-11.0,"hz":[390.,160.],"noise":.18,"curve":1.3,"pulses":2},
+	"role_warden":{"seconds":.46,"gain_db":-12.5,"hz":[120.,185.],"noise":.03,"curve":.9,"pulses":1},
 }
 const PASSIVE_ROLES=[Names.ROLE_PATROLLER,Names.ROLE_HUNTER,Names.ROLE_SENTINEL,Names.ROLE_WARDEN]
 var mission_ref:Dictionary={}
