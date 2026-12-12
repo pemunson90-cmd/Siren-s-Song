@@ -6,9 +6,10 @@ Current status and next work: [STATUS](STATUS.md). Rules: [AGENTS](../AGENTS.md)
 
 | Path or ref | Responsibility |
 |---|---|
-| `game/` | Godot project: shipped assets, simulation, campaign, presentation, persistence, audio and tests |
-| `game/tests/suites.txt` | The single registry of test suites, with local and CI order |
-| `scripts/toolchain/`, `.github/workflows/` | Pinned tools, focused checks, CI and development signing |
+| `game/` | Godot project: shipped assets, simulation, campaign, presentation, persistence and audio |
+| `game/tests/resume_metrics_main.gd` | Helper of the one kept check, `scripts/toolchain/test-resume-state.gd` (see [TESTING.md](TESTING.md)) |
+| `_scrap-20261212/` | Archived tests, runners and test-only workflow, with `WHY.md` |
+| `scripts/toolchain/`, `.github/workflows/` | Pinned tools, the kept launch check, the Android build workflow and development signing |
 | `scripts/toolchain/win/` | Native Windows counterparts of the toolchain scripts |
 | `scripts/critic/` | Blind critic play kit |
 | `scripts/repo/` | Repository tools: branch ledger, branch archive plan, documentation link check, run-state helpers |

@@ -24,6 +24,4 @@ Read [AGENTS.md section 4](../../AGENTS.md#4-rules-that-are-pats-call). The oper
 
 ## Tests
 
-- Update the pinned counts: `route_map_tests` expects 42 positions, and `operation_meta_parity_tests` compares against `tests/fixtures/operation_meta_golden.json`. After a reviewed change, regenerate the golden with `-- --regenerate` (see that suite's header) and review the diff: only the new operation's entries and graph nodes may change.
-- Add a `<feature>_tests.gd` for the operation's own rules and register it in `tests/suites.txt` ([TESTING](../TESTING.md)).
-- Run import, core, `operation_meta_parity_tests`, `operation_catalog_tests`, `route_map_tests`, `hunt_cap_coverage_tests`, `operation_endurance_tests` and `regional_settings_tests`.
+- Do not add a test unless Pat asks (Pat, 2026-12-04 and 2026-12-09). Before a deliverable, run an import and the one kept check in [TESTING](../TESTING.md). The suites this guide used to name are archived in `_scrap-20261212/` (one reason per file in `_scrap-20261212/WHY.md`).

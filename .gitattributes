@@ -10,7 +10,7 @@
 # Provenance and fixtures are stored byte for byte: never convert them.
 reference/** -text
 references/** -text
-game/tests/fixtures/** -text
+_scrap-20261212/game/tests/fixtures/** -text
 
 # Binary files.
 *.png binary

@@ -61,7 +61,7 @@ Roster helpers are only 16 lines (`encounters/roster.gd`). Pressure also comes f
 
 ### 1.8 Debug and telemetry for AI
 - Deterministic, headless: `Simulation.snapshot()/restore()` plus `advance(dt)` loops (`tests/patient_play.gd` rehearses a manoeuvre on a copy and fails if a Siren would reach LOCKING or BEAM).
-- Scenario suites: `sweeper_scenarios.gd` (34 checks), `patrol_scenarios.gd`, `siren_role_scenarios.gd`, `attention_scenarios.gd`, `lock_warning_tests.gd`, `siren_warning_pause_tests.gd`, `industrial_threats_tests.gd`, `contact_reports_tests.gd`, per-region `*_journeys.gd`. Registered in `tests/suites.txt`.
+- Scenario suites: `sweeper_scenarios.gd` (34 checks), `patrol_scenarios.gd`, `siren_role_scenarios.gd`, `attention_scenarios.gd`, `lock_warning_tests.gd`, `siren_warning_pause_tests.gd`, `industrial_threats_tests.gd`, `contact_reports_tests.gd`, per-region `*_journeys.gd`. All archived 2026-12-12 to `_scrap-20261212/` (reasons in `_scrap-20261212/WHY.md`).
 - Observers: `siren_notice` signal, `NoticeTracker` (read-only), `capture_siren_roles.gd` screenshots, `metrics_transport.gd` (UI metrics over logcat).
 - Missing: no AI event log (state transitions with time), no time-to-detection metric, no "why did this Siren move" trace, no in-game debug overlay of Siren state.
 
@@ -168,7 +168,7 @@ Per-op authored checklist, then content passes in groups of four ops:
 - **Telemetry thresholds**: per-op median and p95 time-to-detection on the scripted routes, recorded in a table; a change that moves them beyond a tolerance fails CI and needs a note.
 - **Save**: old-save restore test per new optional field (absent field equals today's behavior), plus corruption cases like `ContactReports.valid`.
 - **Performance**: a stress scene with 12 Sirens and all modules on, 60 s simulated, asserting per-tick cost under a budget; run on the phone-class profile when Pat enables device tests.
-- Add each suite to `tests/suites.txt` (append, keep ranks).
+- No new suite unless Pat asks (Pat, 2026-12-04 and 2026-12-09); see `docs/TESTING.md`.
 
 ## 6. Decisions
 **Pat decides (not covered by standing delegation):**

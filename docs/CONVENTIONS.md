@@ -11,8 +11,7 @@
 - Preserve optional fields and compatible versions; bump VERSION only for shape changes.
 - Never add simulation-data checks to save_store.gd.
 - Keep presentation in the feature's own view module with a narrow documented seam.
-- Add <feature>_tests.gd for logic and <feature>_ui_tests.gd for screens.
-- Register standalone tests in tests/suites.txt; do not grow shared runners.
+- Do not add tests unless Pat asks (Pat, 2026-12-04 and 2026-12-09). The one kept check is in docs/TESTING.md; archived tests and why are in `_scrap-20261212/WHY.md`.
 - Prefer lines under 140 characters. Do not rename existing files during extractions.
 - Android touch and Back are primary; keyboard is fallback. Preserve 48 dp targets.
 

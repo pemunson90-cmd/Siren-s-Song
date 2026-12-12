@@ -2,14 +2,13 @@
 #
 #   headless.ps1 -Action Import                 import the project (editor --import)
 #   headless.ps1 -Action Script -Script NAME    run one test script (NAME or res://tests/NAME.gd)
-#   headless.ps1 -Action Core                   run res://tests/run_tests.gd
 #   headless.ps1 -Action Raw -GodotArgs ...     pass arguments straight to Godot
 #
 # Exit code is non-zero on FAILURES > 0, script errors, ERROR: lines, 'resources still in
 # use', leaks, a missing 'CHECKS N FAILURES M' summary, or a timeout.
 [CmdletBinding()]
 param(
-    [ValidateSet('Import', 'Script', 'Core', 'Raw')]
+    [ValidateSet('Import', 'Script', 'Raw')]
     [string]$Action = 'Import',
     [string]$Script = '',
     [string]$Prefix = '',
@@ -30,7 +29,6 @@ $null = Assert-GodotExe
 $requireSummary = $true
 switch ($Action) {
     'Import' { $args2 = @('--headless', '--path', $script:GameDir, '--editor', '--import'); $requireSummary = $false; $name = 'import' }
-    'Core'   { $args2 = @('--headless', '--path', $script:GameDir, '--script', 'res://tests/run_tests.gd'); $name = 'run_tests'; $Prefix = '' }
     'Script' {
         if (-not $Script) { throw '-Script is required for -Action Script' }
         $res = if ($Script -like 'res://*') { $Script } else { 'res://tests/' + ($Script -replace '\.gd$', '') + '.gd' }
@@ -45,10 +43,10 @@ if ($Windowed) { $args2 = @($args2 | Where-Object { $_ -ne '--headless' }) + @('
 if ($Action -ne 'Raw' -and $GodotArgs.Count -gt 0) { $args2 += $GodotArgs }
 if (-not $Log) { $Log = Join-Path $script:ArtifactDir "$name.log" }
 $iso = ''
-# Test runs never write into the game's real save folder: Script and Core are
+# Test runs never write into the game's real save folder: Script is
 # always isolated, and so is anything given -Isolate or -UserDataRoot. Pass
 # -RealUserData to opt out on purpose.
-if (-not $RealUserData -and ($Isolate -or $UserDataRoot -or $Action -in @('Script', 'Core'))) { $iso = New-IsolatedRoot $UserDataRoot }
+if (-not $RealUserData -and ($Isolate -or $UserDataRoot -or $Action -eq 'Script')) { $iso = New-IsolatedRoot $UserDataRoot }
 
 $sw = [Diagnostics.Stopwatch]::StartNew()
 $code = Invoke-GodotLogged -GodotArgs $args2 -Log $Log -TimeoutSec $TimeoutSec -IsolatedRoot $iso
