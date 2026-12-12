@@ -13,7 +13,7 @@ const DEFAULTS := {
 	# SETDEPTH: optional keys. Absent or invalid values load as these defaults (today's mix and feel).
 	"alerts": 0.8, "messages": 0.8, "haptic_strength": 2, "drag_preset": 1, "hold_preset": 1,
 	# Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): balance test toggles (simulation/balance_toggles.gd), all off = today's game. Optional keys.
-	"test_sight_by_speed": false, "test_slow_silent": false, "test_no_lock_silent": false,
+	"test_sight_by_speed": false, "test_slow_silent": false, "test_no_lock_silent": false, "test_merge_pauses": false,
 }
 var path := "user://settings.json"
 var warning := ""
@@ -42,7 +42,7 @@ static func sanitize(raw: Variant) -> Dictionary:
 			var lo := 1 if key == "haptic_strength" else 0
 			var hi := 3 if key == "haptic_strength" else 2
 			if int(v) >= lo and int(v) <= hi: out[key] = int(v)
-	for key in ["high_contrast", "reduced_motion", "haptics", "safe_palette", "audio_captions", "night_mode", "auto_pause_notice", "auto_pause_lock", "mirrored_hud", "auto_pause_loss", "test_sight_by_speed", "test_slow_silent", "test_no_lock_silent"]: # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7: balance tests)
+	for key in ["high_contrast", "reduced_motion", "haptics", "safe_palette", "audio_captions", "night_mode", "auto_pause_notice", "auto_pause_lock", "mirrored_hud", "auto_pause_loss", "test_sight_by_speed", "test_slow_silent", "test_no_lock_silent", "test_merge_pauses"]: # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7: balance tests)
 		if raw.get(key) is bool: out[key] = raw[key]
 	return out
 func load_settings() -> Dictionary:

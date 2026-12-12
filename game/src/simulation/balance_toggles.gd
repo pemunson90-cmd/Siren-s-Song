@@ -9,7 +9,11 @@ const Pricing=preload("res://src/simulation/photo_pricing/photo_pricing_table.gd
 const SIGHT_BY_SPEED="test_sight_by_speed"
 const SLOW_SILENT="test_slow_silent"
 const NO_LOCK_SILENT="test_no_lock_silent"
-const KEYS=[SIGHT_BY_SPEED,SLOW_SILENT,NO_LOCK_SILENT]
+# Pat, 11 Dec 2026, 9:02 PM ET ("Add it"): automatic pauses that land within MERGE_SECONDS of dive time after the
+# last one are merged into it (presentation/auto_pause.gd). Off is today's game.
+const MERGE_PAUSES="test_merge_pauses"
+const MERGE_SECONDS=2.0
+const KEYS=[SIGHT_BY_SPEED,SLOW_SILENT,NO_LOCK_SILENT,MERGE_PAUSES]
 # Quietus speeds the sight scale runs between (today's silent and cruise), and the slower silent speed.
 const SILENT_SPEED=42.0
 const CRUISE_SPEED=78.0

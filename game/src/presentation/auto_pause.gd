@@ -13,6 +13,7 @@ extends RefCounted
 const Words=preload("res://src/presentation/hud_words.gd")
 const TrialRules=preload("res://src/trial_rules.gd")
 const NoProgress=preload("res://src/presentation/no_progress.gd")
+const BalanceToggles=preload("res://src/simulation/balance_toggles.gd")
 var reason_key:=""
 var reason_unit:=-1
 var reason_extra:=""
@@ -21,9 +22,11 @@ var blocked:Dictionary={}
 var watch:Dictionary={}
 var mission=null
 var clock:=-1.0
+# Dive time of the last automatic pause (dive time stands still while paused, so this is also when the player resumed).
+var last_auto:=-INF
 func _sync(sim)->void:
 	if not is_same(mission,sim.mission) or sim.elapsed<clock:
-		mission=sim.mission;blocked.clear();watch.clear();reason_key="";reason_unit=-1;reason_extra=""
+		mission=sim.mission;blocked.clear();watch.clear();reason_key="";reason_unit=-1;reason_extra="";last_auto=-INF
 	clock=sim.elapsed
 # Pauses the dive. key names the reason line ("notice", "lock", "route_end", "blocked"; "" for none, when the
 # message alone states it); unit is the craft the reason names; message, when given, replaces the status
@@ -34,6 +37,11 @@ func request(host,key:String,unit:int=-1,message:String="",extra:String="")->boo
 	_sync(sim)
 	if host.screen!="mission" or not sim.outcome.is_empty():return false
 	var stopped:bool=not sim.paused
+	# Balance test MERGE_PAUSES: a pause within MERGE_SECONDS of the last one only shows its message; the dive keeps running.
+	if stopped and BalanceToggles.on(BalanceToggles.MERGE_PAUSES) and sim.elapsed-last_auto<BalanceToggles.MERGE_SECONDS:
+		if not message.is_empty():sim.message=message
+		return false
+	if stopped:last_auto=sim.elapsed
 	sim.paused=true
 	if not message.is_empty():sim.message=message
 	if stopped:reason_key=key;reason_unit=unit;reason_extra=extra
