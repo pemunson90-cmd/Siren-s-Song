@@ -101,6 +101,7 @@ static func make(id:int,history:Dictionary={})->Dictionary:
  preload("res://src/campaign/sorley_rescue.gd").apply(m)
  preload("res://src/campaign/carry/carry.gd").apply(m,id,history)
  preload("res://src/campaign/photo_ops.gd").apply(m,id,history)
+ preload("res://src/campaign/arc1_scale.gd").apply(m,id)
  preload("res://src/simulation/photo_pricing/photo_pricing_data.gd").apply(m,id)
  preload("res://src/photo_rules/rule_data.gd").apply(m,id)
  preload("res://src/campaign/photo_intel.gd").apply_effects(m,id,history)

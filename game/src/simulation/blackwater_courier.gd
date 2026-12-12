@@ -5,30 +5,35 @@ const Catalog=preload("res://src/campaign/operation_catalog.gd")
 # reach as the fixed terminals. It is neither cover, a lure nor a new objective.
 const SPEED=24.0
 const POINTS=[Vector2(1360,480),Vector2(1120,560),Vector2(740,740),Vector2(360,760)]
-static func duration()->float:
+static func points(mission:Dictionary={})->Array:
+ var custom=mission.get("courier_points",[])
+ return custom if custom is Array and custom.size()>=2 else POINTS
+static func duration(mission:Dictionary={})->float:
+ var pts:=points(mission)
  var length=0.0
- for i in range(1,POINTS.size()):length+=POINTS[i-1].distance_to(POINTS[i])
+ for i in range(1,pts.size()):length+=pts[i-1].distance_to(pts[i])
  return length/SPEED
-static func position(age:float)->Vector2:
+static func position(age:float,mission:Dictionary={})->Vector2:
+ var pts:=points(mission)
  var distance=maxf(0,age)*SPEED
- for i in range(1,POINTS.size()):
-  var length=POINTS[i-1].distance_to(POINTS[i])
-  if distance<length:return POINTS[i-1].move_toward(POINTS[i],distance)
+ for i in range(1,pts.size()):
+  var length=pts[i-1].distance_to(pts[i])
+  if distance<length:return pts[i-1].move_toward(pts[i],distance)
   distance-=length
- return POINTS[-1]
+ return pts[-1]
 static func active(sim)->bool:
  if sim.mission.get("courier_revision",0)!=1:return false
  var launch_time=sim.mission.courier_launch
- return launch_time>=0 and sim.elapsed>=launch_time and sim.elapsed-launch_time<duration() and sim.outcome.is_empty()
+ return launch_time>=0 and sim.elapsed>=launch_time and sim.elapsed-launch_time<duration(sim.mission) and sim.outcome.is_empty()
 static func launch(sim)->void:
  if sim.mission.get("courier_revision",0)==1 and sim.mission.courier_launch<0 and not sim.mission.objectives[1].captured:
   sim.mission.courier_launch=sim.elapsed
 static func feedback(sim)->Dictionary:
  if not active(sim):return {}
  var age=sim.elapsed-sim.mission.courier_launch
- var pos=position(age);var receivers=sim.passive_receivers(pos)
+ var pos=position(age,sim.mission);var receivers=sim.passive_receivers(pos)
  if receivers.is_empty():return {}
- return {"pos":pos,"angle":pos.angle_to_point(position(age+0.1)),"receivers":receivers}
+ return {"pos":pos,"angle":pos.angle_to_point(position(age+0.1,sim.mission)),"receivers":receivers}
 static func receiver(sim,station:int)->Dictionary:
  var report=feedback(sim)
  if report.is_empty() or not report.receivers.has(station):return {}
