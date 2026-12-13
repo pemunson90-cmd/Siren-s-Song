@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-13",
+  "run": "02",
+  "milestone": "Confluence departure",
+  "replayed_operations": [
+    "12"
+  ],
+  "newly_cleared_operations": [
+    "13"
+  ],
+  "campaign_recovered_count": 11,
+  "next_operation": "15 Glass Fence",
+  "provisional_fork": "Standing Down",
+  "ending_observed": false,
+  "runtime": "Godot 4.6.3 Web",
+  "viewport_css_px": [
+    1092,
+    984
+  ],
+  "physical_fold_verified": false,
+  "exact_played_source_commit": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "published_source_equivalent_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "published_source_tree": "bdb1dae266243af58e3b924ac9b478a3e3c86f40",
+  "played_web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "source_only_tip_not_the_played_build": "4d383e69a9cc015d7b5f39b9649857e1bad631cb",
+  "private_save_readback_verified": true,
+  "save_published": false,
+  "receipts": [
+    {
+      "capture": 573,
+      "path": "evidence/replay-confluence/573-op12-kestrel-located.png",
+      "bytes": 546754,
+      "sha256": "ea7f68d1c66138154fb7d78b5520cf4696177911fde901ca1337c95b6d49d9fa"
+    },
+    {
+      "capture": 577,
+      "path": "evidence/replay-confluence/577-op12-listen-result.png",
+      "bytes": 566004,
+      "sha256": "d72332d81dc64d8ab12a066d26fb82f13167570c021b2f36baf2ab979fc559ff"
+    },
+    {
+      "capture": 583,
+      "path": "evidence/replay-confluence/583-op12-exit-plan.png",
+      "bytes": 105179,
+      "sha256": "2408ec76ce4348f98249723fd7afe5c7a47fc84ac686767b8fe61461878a2d04"
+    },
+    {
+      "capture": 585,
+      "path": "evidence/replay-confluence/585-op12-replay-debrief.png",
+      "bytes": 824461,
+      "sha256": "bf9d89db5bf481e55783e7cc848942e3c936327d073c158f9be6500fd3dfdfbe"
+    },
+    {
+      "capture": 588,
+      "path": "evidence/replay-confluence/588-op12-ten-reopen.png",
+      "bytes": 138268,
+      "sha256": "4bed6adc56b9b719b77c6734c99a39a47c7bcfa186ac89a4e875700f745f30af"
+    },
+    {
+      "capture": 623,
+      "path": "evidence/replay-confluence/623-op13-east-ridge-search.png",
+      "bytes": 476605,
+      "sha256": "4ef40f97f18f17a9e1d8a1feb27e2bc9596c9a80be59ca4a73a997d056591f71"
+    },
+    {
+      "capture": 632,
+      "path": "evidence/replay-confluence/632-op13-witness-account.png",
+      "bytes": 445359,
+      "sha256": "f911ef6ef4dd6471ef8293d52f2ea35083911e6c7b3d846759688b4d758f0197"
+    },
+    {
+      "capture": 649,
+      "path": "evidence/replay-confluence/649-op13-screen-seated.png",
+      "bytes": 489932,
+      "sha256": "228adc374a312df4deab6a0fdb737b744051f976b1cd1fd7eae18be05bd57288"
+    },
+    {
+      "capture": 655,
+      "path": "evidence/replay-confluence/655-op13-warning-state.png",
+      "bytes": 281657,
+      "sha256": "3256138c2f970c86ce4773efd2ef5563935875448c056fe929d78f350f747c59"
+    },
+    {
+      "capture": 668,
+      "path": "evidence/replay-confluence/668-op13-retry-witness.png",
+      "bytes": 492124,
+      "sha256": "4accab50418905b3ee69e851f9a8a6e2380fd55b0ead6b5a8eb5a31ca43ea658"
+    },
+    {
+      "capture": 671,
+      "path": "evidence/replay-confluence/671-op13-retry-received.png",
+      "bytes": 494393,
+      "sha256": "621634e03550d4721d9551b14f3ff304b47e4b97512e704849659f703dd09a9b"
+    },
+    {
+      "capture": 679,
+      "path": "evidence/replay-confluence/679-op13-land-basin-plan.png",
+      "bytes": 88215,
+      "sha256": "a0e58ac7d4061d596d40246099302d0ce5bd0eb5011cf91ee3f1d53b8e9f2ca4"
+    },
+    {
+      "capture": 683,
+      "path": "evidence/replay-confluence/683-op13-landed.png",
+      "bytes": 456808,
+      "sha256": "2c2cd28b0516dda9bf9d93ca43087673370659e0fb3fe77e4a998dcecd29d6f2"
+    },
+    {
+      "capture": 684,
+      "path": "evidence/replay-confluence/684-op13-recovered.png",
+      "bytes": 45770,
+      "sha256": "7176ac2289401654370a68693257348c9f3ede7761f1786f658d4a88be2d365f"
+    },
+    {
+      "capture": 685,
+      "path": "evidence/replay-confluence/685-op13-debrief.png",
+      "bytes": 292822,
+      "sha256": "9f02d0de77d073dfc1e3f685f579fc21da51ea4d1bdd177586c3d63f2e86df87"
+    },
+    {
+      "capture": 686,
+      "path": "evidence/replay-confluence/686-arc3-eleven-board.png",
+      "bytes": 107754,
+      "sha256": "c452dd7ee995ee8ccb73d669723cbf21db1e0b900b2487165f9bb06ebe173e1e"
+    },
+    {
+      "capture": 688,
+      "path": "evidence/replay-confluence/688-arc3-reopen-eleven.png",
+      "bytes": 107670,
+      "sha256": "22b61bad90d41c37d4384b2c257c8d31c18e0065d2dad052d001c7310cf9513d"
+    }
+  ]
+}

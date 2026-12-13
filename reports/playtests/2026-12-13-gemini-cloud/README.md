@@ -19,3 +19,7 @@ Operations 05 and 06 are recovered again. The campaign board confirms six credit
 ## Replay checkpoint: Divergence
 
 Operations 07, 09 and 11 are recovered again via the Shelf route. The game displayed nine credits and Op 12 Confluence next after reopening the campaign. No ending yet. Read the [Divergence route notes](run-02-replay-divergence.md) and [evidence manifest](run-02-divergence-evidence.json) for the three debriefs, the nine-credit board and the exact played build.
+
+## Replay checkpoint: Confluence and the witness rescue
+
+Confluence is recovered again and The Concealed Record is cleared for the first time. Standing Down is a provisional fork, not the ending. After reopening, the game showed eleven credits and Op 15 Glass Fence. See the [route notes](run-02-replay-confluence.md) and [evidence manifest](run-02-confluence-evidence.json) for the failed attempt, successful rescue, and exact played build.
