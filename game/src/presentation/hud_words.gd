@@ -169,6 +169,8 @@ const TEXT={
 	"next_salvage": "NEXT: salvage %s with a craft in range, then bring it to the %s",
 	"next_material": "NEXT: bring the material carrier into the %s (%d m), settled in MIDDLE",
 	"next_ring": "NEXT: bring Quietus into the %s (%d m)",
+	"next_carrier_search": "NEXT: identify either carrier by listening nearby or using local SURVEY",
+	"next_carrier_stop": "NEXT: tap %s, choose PLAN ROUTE, and set a STOP inside the ring",
 	"next_ring_name": "EXTRACTION",
 	"next_rise": "NEXT: rise to %s to recover",
 	"next_sink": "NEXT: sink to %s to recover",
