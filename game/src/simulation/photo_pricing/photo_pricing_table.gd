@@ -58,6 +58,8 @@ const TEXT := {
 	"film_tag": "FILM %d/%d",
 	"reach": "%s sharp inside %dm%s",
 	"reach_flash": " (%dm with flash)",
+	"reach_flash_only": "%s sharp inside %dm with flash",
+	"reach_unavailable": "%s · no sharp range with this setup",
 	"reach_hidden": "%s hidden from here · go round the subject",
 	"heard": "SHUTTER heard to %dm",
 	"heard_eta": " · nearest Siren ~%ds",
