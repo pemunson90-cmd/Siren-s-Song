@@ -51,7 +51,7 @@ const LEAD_GROUP_DEGREES=4.0
 const TEXT={
 	"lead_one":"%s · AREA · BRG %03d",
 	"lead_many":"%s · AREA ×%d · BRG %03d",
-	"shutter":"SHUTTER HEARD %dm",
+	"shutter":"IF FIRED: HEARD %dm",
 	"in_reach":"IN SHUTTER REACH",
 	"lock_one":"S%d LOCK · %.1fs",
 	"lock_many":"%d LOCKS · %.1fs",

@@ -61,7 +61,7 @@ const TEXT := {
 	"reach_flash_only": "%s sharp inside %dm with flash",
 	"reach_unavailable": "%s · no sharp range with this setup",
 	"reach_hidden": "%s hidden from here · go round the subject",
-	"heard": "SHUTTER heard to %dm",
+	"heard": "SHUTTER heard to %dm if fired",
 	"heard_eta": " · nearest Siren ~%ds",
 	"heard_none": " · no known Siren in range",
 	"light_flash": "Flash: %s · heard %dm · %d left",
