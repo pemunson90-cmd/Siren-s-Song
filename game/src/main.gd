@@ -143,7 +143,7 @@ func _ready() -> void:
 	status_label=_label(hud,"",17)
 	log_label=_label(hud,"",16)
 	detail_label=_label(hud,"",16); detail_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	pause_button=_button(hud,"▶  RESUME",_pause)
+	pause_button=_button(hud,"RESUME",_pause)
 	for i in 3:
 		var id=i
 		unit_buttons.append(_button(hud,Names.UNIT_NAMES[i],func(): _order("select",{"unit":id})))

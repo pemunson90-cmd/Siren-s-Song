@@ -30,7 +30,11 @@ static func _prompt_up(hud)->bool:
  return warning!=null and warning.visible
 static func label(view:Dictionary,compact:bool=false,tight:bool=false)->String:
  var pips=""
- for index in Table.PIP_COUNT:pips+="●" if index<=int(view.index) else "○"
+ # The Web export's fallback font lacks both circle glyphs. Keep the five steps
+ # and the existing Android/desktop rendering; use ASCII marks on Web.
+ var filled: String="#" if OS.has_feature("web") else "●"
+ var empty: String="-" if OS.has_feature("web") else "○"
+ for index in Table.PIP_COUNT:pips+=filled if index<=int(view.index) else empty
  if tight:return Table.TEXT.tight%[float(view.scale),str(view.stage),pips]
  if compact:
   var word=str(view.stage);var middle=ceili(word.length()/2.0)
