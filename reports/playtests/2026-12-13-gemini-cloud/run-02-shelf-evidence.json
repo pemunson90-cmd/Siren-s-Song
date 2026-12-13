@@ -1,0 +1,70 @@
+{
+  "run_id": "gemini-cloud-20261213-replay",
+  "arc": "Shelf",
+  "played_source": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "credits_at_entry": 4,
+  "credits_at_exit": 6,
+  "replayed_operations": [
+    5,
+    6
+  ],
+  "next_operation": 7,
+  "ending_reached": false,
+  "private_save_readback_verified": true,
+  "evidence": [
+    {
+      "sha256": "fba7248a9b4f0ba1423b3474f2b3ce5012317884de06848c6941bf78b786880c",
+      "receipt": 419,
+      "path": "evidence/419-op05-aperture-exposed.png",
+      "bytes": 326395
+    },
+    {
+      "sha256": "17475d533d27958ecb4b6a32eefe04959f09c343e6d4885c06e6c62ab0dc1a30",
+      "receipt": 440,
+      "path": "evidence/440-op05-lock-state.png",
+      "bytes": 341410
+    },
+    {
+      "sha256": "5b385e152c0e33eaf5a85b2f603c44e35a74310b322a35a9c179fb34716251dd",
+      "receipt": 452,
+      "path": "evidence/452-op05-replayed-recovery.png",
+      "bytes": 409391
+    },
+    {
+      "sha256": "b61e093f301995821d0eae9753bb97cb1dc92f18ecfc3fc60d027e9ace89667d",
+      "receipt": 462,
+      "path": "evidence/462-op06-wakes-receipt.png",
+      "bytes": 598281
+    },
+    {
+      "sha256": "b6ca35ee471227bb2967c004169cb03a1bab51f476ca98153fa40a8d2e59b2b5",
+      "receipt": 468,
+      "path": "evidence/468-op06-crown-receipt.png",
+      "bytes": 530673
+    },
+    {
+      "sha256": "e59c3b8e51623d4114963c62917176d6cb30ec6095741a6f6eb353955ea3af67",
+      "receipt": 473,
+      "path": "evidence/473-op06-lee-record.png",
+      "bytes": 493295
+    },
+    {
+      "sha256": "ec64253190e81208c530a973174b01b812689837d7833ce73ec2eeaf859ae1f4",
+      "receipt": 474,
+      "path": "evidence/474-op06-replay-arc1-close.png",
+      "bytes": 33783
+    },
+    {
+      "sha256": "7add59cb8decf67a36bf997a98090cd4bf8ac461c72d5d03c2c706289983675a",
+      "receipt": 475,
+      "path": "evidence/475-op06-replay-debrief.png",
+      "bytes": 389936
+    },
+    {
+      "sha256": "b95d933e6261aeedad7e52b25601e8cc06147bf4c023f588b1339ff44b03f052",
+      "receipt": 476,
+      "path": "evidence/476-op06-six-credit-board.png",
+      "bytes": 108986
+    }
+  ]
+}

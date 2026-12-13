@@ -11,3 +11,7 @@ This branch is a standalone record and must not be merged. It does not replace t
 The first run recovered operations 01 through 07, 09, 11 and 12, then entered 13. It did not reach an ending. A cloud rollback returned the live profile to the start of operation 05 with four credited operations. The owner approved replaying those lost operations and continuing on the same profile. Keep replay outcomes separate from the original run, and back up the playable state privately after each arc.
 
 The replacement export was verified in play at Cold Foundry. The last three source fixes were not built into the Web artifact. Web play at a Fold-like aspect ratio is not a physical Fold 7 test.
+
+## Replay checkpoint: Shelf
+
+Operations 05 and 06 are recovered again. The campaign board confirms six credits and Op 07 next. No ending yet. See [replay route notes](run-02-replay-shelf.md) and the [replay evidence manifest](run-02-shelf-evidence.json). The private backup was verified separately.
