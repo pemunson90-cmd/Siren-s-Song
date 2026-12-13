@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-13",
+  "run": "02",
+  "milestone": "Furnace Drift and Silt Archive",
+  "newly_cleared_operations": [
+    "17",
+    "18"
+  ],
+  "campaign_recovered_count": 17,
+  "next_operation": "19 Lantern Lock",
+  "ending_observed": false,
+  "runtime": "Godot 4.6.3 Web",
+  "viewport_css_px": [
+    1092,
+    984
+  ],
+  "physical_fold_verified": false,
+  "exact_played_source_commit": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "published_source_equivalent_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "published_source_tree": "bdb1dae266243af58e3b924ac9b478a3e3c86f40",
+  "played_web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "source_only_tip_not_the_played_build": "4d383e69a9cc015d7b5f39b9649857e1bad631cb",
+  "private_save_readback_verified": true,
+  "save_published": false,
+  "receipts": [
+    {
+      "capture": 1001,
+      "path": "evidence/replay-furnace-silt/1001-op18-spindle-aboard.png",
+      "bytes": 482115,
+      "sha256": "4c3450558f3976d171f37aa2b20295528421a98df86ece48233021e263e3f02b"
+    },
+    {
+      "capture": 1012,
+      "path": "evidence/replay-furnace-silt/1012-op18-north-listen-marker.png",
+      "bytes": 504228,
+      "sha256": "21ea072e5ae60528bc18aafdb9fcdf4c9ad4cb67831dfce64e8db0d582e12375"
+    },
+    {
+      "capture": 1014,
+      "path": "evidence/replay-furnace-silt/1014-op18-receiver-depth-rule.png",
+      "bytes": 507889,
+      "sha256": "38275a4b61934c88019c9cd2c1d0cbd608f8aa5f5c2e70c72f31b96d0d8641a7"
+    },
+    {
+      "capture": 1017,
+      "path": "evidence/replay-furnace-silt/1017-op18-guard-rise.png",
+      "bytes": 503281,
+      "sha256": "63ab1e02c0295659661f03eab9b5e56039b5d8e803acc52971ba117d2262fee0"
+    },
+    {
+      "capture": 1019,
+      "path": "evidence/replay-furnace-silt/1019-op18-account-secured.png",
+      "bytes": 522193,
+      "sha256": "2b8c01fbe4db030cc5d88b2f39593652e9d1a13af930e1e2b515234bdd60e43f"
+    },
+    {
+      "capture": 1024,
+      "path": "evidence/replay-furnace-silt/1024-op18-close-to-lift.png",
+      "bytes": 527464,
+      "sha256": "5bbd7b16633d6a3115ac4c505af60681dfbc4fa539b652327da2378743fc071a"
+    },
+    {
+      "capture": 1026,
+      "path": "evidence/replay-furnace-silt/1026-op18-north-recovery.png",
+      "bytes": 376140,
+      "sha256": "315176e5288f12fe15caca43705e2ee1000850624fa643faa774be98d82bee89"
+    },
+    {
+      "capture": 1027,
+      "path": "evidence/replay-furnace-silt/1027-op18-credited-board.png",
+      "bytes": 151993,
+      "sha256": "2b28b7e54825dbc399d25f589412b2e200945720ad2b8a0137bf8effece68595"
+    },
+    {
+      "capture": 903,
+      "path": "evidence/replay-furnace-silt/903-op17-start.png",
+      "bytes": 498481,
+      "sha256": "20309e56e2c5e2dcbdcc67df03bc344486e5f29e47d3d3d3e7084db09e9a5158"
+    },
+    {
+      "capture": 904,
+      "path": "evidence/replay-furnace-silt/904-op17-pilotage-lane.png",
+      "bytes": 492717,
+      "sha256": "fd01ec3a66bd31ce2d86077a08aff6a91d997f8927742a88a0315285e4715ce8"
+    },
+    {
+      "capture": 908,
+      "path": "evidence/replay-furnace-silt/908-op17-valve-result.png",
+      "bytes": 488121,
+      "sha256": "21c8b422682eb429919fa5022a4a6c2a1f0198c632488fb3afc77b34e4ca7f3f"
+    },
+    {
+      "capture": 919,
+      "path": "evidence/replay-furnace-silt/919-op17-atlas-surveyed.png",
+      "bytes": 496498,
+      "sha256": "2c7302b07274de0fcce56e00cb01b4e507a7244fd24c74f6a86ebdac5555e4d2"
+    },
+    {
+      "capture": 923,
+      "path": "evidence/replay-furnace-silt/923-op17-atlas-receipt.png",
+      "bytes": 500911,
+      "sha256": "15d9d6d9fab15dae073853d400a5df42a5f4c14c1e6934f0ea713c161bb28fb5"
+    },
+    {
+      "capture": 926,
+      "path": "evidence/replay-furnace-silt/926-op17-east-of-bend.png",
+      "bytes": 490662,
+      "sha256": "133a2279bd13620d89aad7a9ae6557174301b6f2b062f5c6b308b7c1cbd94f07"
+    },
+    {
+      "capture": 928,
+      "path": "evidence/replay-furnace-silt/928-op17-atlas-east-entrance.png",
+      "bytes": 497128,
+      "sha256": "9495473453de5c1076479bbbf71594d8e77ee054b83957450d1a2693fc94b3fa"
+    },
+    {
+      "capture": 931,
+      "path": "evidence/replay-furnace-silt/931-op17-pocket-reveal.png",
+      "bytes": 490509,
+      "sha256": "b1adfe84d122bd7a0c52d39828c46bca6ca8f30ca5275f853b00fa0f5c22a693"
+    },
+    {
+      "capture": 944,
+      "path": "evidence/replay-furnace-silt/944-op17-atlas-active.png",
+      "bytes": 464215,
+      "sha256": "8eb75195ae4e3b42833fae2e9353a969e41ce4578ef24e81fd1fd9e655739132"
+    },
+    {
+      "capture": 945,
+      "path": "evidence/replay-furnace-silt/945-op17-atlas-status.png",
+      "bytes": 454204,
+      "sha256": "c7b02da5b699181030d239e6fb9b7c106f213ff5447c5a5cc89f86555673b895"
+    },
+    {
+      "capture": 949,
+      "path": "evidence/replay-furnace-silt/949-op17-reception-check.png",
+      "bytes": 504306,
+      "sha256": "d594ab64ec073cadcbea073504446df8d1c6719eaf561ab0878f35a576755c76"
+    },
+    {
+      "capture": 953,
+      "path": "evidence/replay-furnace-silt/953-op17-plan-out-of-camera.png",
+      "bytes": 489951,
+      "sha256": "82480878029ec5474d9e794fbc14b927f3a01e47ce8f8ee87b865592a316a23b"
+    },
+    {
+      "capture": 955,
+      "path": "evidence/replay-furnace-silt/955-op17-real-atlas-result.png",
+      "bytes": 524212,
+      "sha256": "e8c0c7334606480a5edf00275ed09ac02dea56e23f1ed25c7e115b223a45d88e"
+    },
+    {
+      "capture": 959,
+      "path": "evidence/replay-furnace-silt/959-op17-above-heat-return.png",
+      "bytes": 544739,
+      "sha256": "9ca21ea725cf68bcd9523b921ddd58d8d1842d0ca309ebd7badad94f403ba95a"
+    },
+    {
+      "capture": 960,
+      "path": "evidence/replay-furnace-silt/960-op17-past-last-patrol.png",
+      "bytes": 573065,
+      "sha256": "7b4ea0b811957eac0cb882701c00755f0449962ab9b58df7798dbcc67302ec6a"
+    },
+    {
+      "capture": 973,
+      "path": "evidence/replay-furnace-silt/973-op17-close-to-recovery.png",
+      "bytes": 533175,
+      "sha256": "ba838b0bc08cac7305dbca3382c476073a2289780b766e11b7fd6a31b0c81905"
+    },
+    {
+      "capture": 974,
+      "path": "evidence/replay-furnace-silt/974-op17-recovered.png",
+      "bytes": 424527,
+      "sha256": "8ec46d0beb02702208918de9329fed698ae715756322aa13c8a0e91e145f407b"
+    },
+    {
+      "capture": 975,
+      "path": "evidence/replay-furnace-silt/975-op17-board.png",
+      "bytes": 148754,
+      "sha256": "4cabda51fca894b25d5bcadcdb32b9230f5c9f560de32548addd21380dc8e019"
+    },
+    {
+      "capture": 980,
+      "path": "evidence/replay-furnace-silt/980-op18-between-bottom-ledges.png",
+      "bytes": 462802,
+      "sha256": "cf323be1831c06e10454f04a4be44666934b65b249d737f3e0d5f5e849abf118"
+    },
+    {
+      "capture": 982,
+      "path": "evidence/replay-furnace-silt/982-op18-spindle-approach.png",
+      "bytes": 465332,
+      "sha256": "667b56242d1bc8061dc39e5058b2b12cb48f9782d40bd3e03f1fc353cf9f90cf"
+    },
+    {
+      "capture": 994,
+      "path": "evidence/replay-furnace-silt/994-op18-east-of-spindle.png",
+      "bytes": 460495,
+      "sha256": "b888aca7bcd1efadfedf982da6a8c9dc6105f7e55794ecc191362b47b5440812"
+    },
+    {
+      "capture": 997,
+      "path": "evidence/replay-furnace-silt/997-op18-spindle-deep-clearance.png",
+      "bytes": 474552,
+      "sha256": "e976d3dca12b8d919b1202a2300fd44fbdde027ca4dfc8943430804e84a7bf7c"
+    }
+  ]
+}

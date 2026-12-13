@@ -34,3 +34,7 @@ Glass Fence and Needle Strait are cleared. The optional trawler photographs esta
 - Receiver actions: the chosen passive receiver's object menu sends LISTEN to that receiver instead of falling through to an automatically framed photo. The craft's separate PHOTO and LISTEN still exist. Source commit ba926a75bcb81b0fa6bff35132df588c097241c1.
 
 Neither change was rebuilt into the Web artifact used for the campaign. The prior notes and screenshots describe the played build, not acceptance of these two fixes.
+
+## Glass Reach checkpoint: Furnace Drift and Silt Archive
+
+Furnace Drift and Silt Archive are cleared, with 17 recovered operations and Lantern Lock next. See the [route notes](run-02-replay-furnace-silt.md) and [evidence manifest](run-02-furnace-silt-evidence.json) for the routes, the receiver workaround and 30 screenshots. The research-log copy now identifies cumulative research, rather than implying that a part from a previous dive was recovered again. Source commit be541eed50526beade45f3e1b8dbcff7291f70c6; not in the played build.
