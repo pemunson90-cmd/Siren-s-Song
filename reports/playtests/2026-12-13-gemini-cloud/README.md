@@ -42,3 +42,5 @@ Furnace Drift and Silt Archive are cleared, with 17 recovered operations and Lan
 ## Glass Reach departure checkpoint
 
 The service choice physically opened the central cut in Lantern Lock and carried forward into Last Boat Out. The game recorded one boat out. The chapter departure shows Shelf / Concealed / Service and 19 credits, with Hammerwake available as the current-branch continuation. There is no final ending yet. See the [route notes](run-02-replay-lantern-boat.md) and [evidence manifest](run-02-lantern-boat-evidence.json).
+
+Source-only follow-up at ecf58e43d630d7db86dd8acd616aef29319ed4e3 makes the existing current-branch choice primary while leaving Prism Grave available and Resume Dive first when a dive is in progress. Not rebuilt or played.
