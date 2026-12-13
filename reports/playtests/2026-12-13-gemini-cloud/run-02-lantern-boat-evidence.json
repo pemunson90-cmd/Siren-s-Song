@@ -221,5 +221,6 @@
       "bytes": 154993,
       "sha256": "806107e97a1ec3f8a7017cee9a6a1985ab24e4472d8830613ee5129e9ccf878a"
     }
-  ]
+  ],
+  "private_save_readback_verified": true
 }
