@@ -138,7 +138,10 @@ static func arrange(host)->void:
   if data.id in completed:recovered.append(wrapper)
  # --- Operations ---
  var ops=column();ops.add_child(heading(host,"OPERATIONS"))
- for label in ops_labels:label.reparent(ops)
+ for label in ops_labels:
+  label.reparent(ops)
+  # The old menu-wide minimum must not widen either archive column.
+  label.custom_minimum_size.x=0
  for wrapper in wrappers:
   if wrapper not in recovered:ops.add_child(wrapper)
  preload("res://src/presentation/arcs/arc_card.gd").group_rows(host,ops)
