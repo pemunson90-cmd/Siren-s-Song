@@ -23,3 +23,7 @@ Operations 07, 09 and 11 are recovered again via the Shelf route. The game displ
 ## Replay checkpoint: Confluence and the witness rescue
 
 Confluence is recovered again and The Concealed Record is cleared for the first time. Standing Down is a provisional fork, not the ending. After reopening, the game showed eleven credits and Op 15 Glass Fence. See the [route notes](run-02-replay-confluence.md) and [evidence manifest](run-02-confluence-evidence.json) for the failed attempt, successful rescue, and exact played build.
+
+## Mid-Glass Reach checkpoint: Sorley
+
+Glass Fence and Needle Strait are cleared. The optional trawler photographs established that Sorley's boy was alive; the separate rescue operation brought him out. The board shows 15 credits and Op 17 Furnace Drift next. See the [route notes](run-02-replay-sorley.md) and [evidence manifest](run-02-sorley-evidence.json) for the played routes, 37 screenshots, and the exact build.

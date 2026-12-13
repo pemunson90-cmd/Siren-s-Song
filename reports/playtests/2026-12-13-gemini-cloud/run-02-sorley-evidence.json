@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-13",
+  "run": "02",
+  "milestone": "Sorley rescued before Furnace Drift",
+  "newly_cleared_operations": [
+    "15",
+    "16",
+    "38",
+    "42"
+  ],
+  "optional_operations": [
+    "38",
+    "42"
+  ],
+  "campaign_recovered_count": 15,
+  "next_operation": "17 Furnace Drift",
+  "ending_observed": false,
+  "runtime": "Godot 4.6.3 Web",
+  "viewport_css_px": [
+    1092,
+    984
+  ],
+  "physical_fold_verified": false,
+  "exact_played_source_commit": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "published_source_equivalent_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "published_source_tree": "bdb1dae266243af58e3b924ac9b478a3e3c86f40",
+  "played_web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "source_only_tip_not_the_played_build": "4d383e69a9cc015d7b5f39b9649857e1bad631cb",
+  "private_save_readback_verified": true,
+  "save_published": false,
+  "receipts": [
+    {
+      "capture": 717,
+      "path": "evidence/replay-sorley/717-op15-account-secured.png",
+      "bytes": 443000,
+      "sha256": "c3563ac3e5bd0efc5849ea65db81cfcd0e75c24e0f39d03c871bc2badfdad63a"
+    },
+    {
+      "capture": 748,
+      "path": "evidence/replay-sorley/748-op15-clear-of-rim.png",
+      "bytes": 427793,
+      "sha256": "013576426c10767d5b900ebf6ee1082171d29efcf245eae7e5fcb251c80f09ce"
+    },
+    {
+      "capture": 752,
+      "path": "evidence/replay-sorley/752-op15-recorder-identified.png",
+      "bytes": 433680,
+      "sha256": "7cd9327fec921e0825d2a0fbfc6ba8ce1c466586dfa30f0e4532f79a0b3eadd6"
+    },
+    {
+      "capture": 754,
+      "path": "evidence/replay-sorley/754-op15-sorley-recorded.png",
+      "bytes": 429504,
+      "sha256": "375498e5c88ccdb9e93c0d2676efbb4a2be4fd00864b75a719ae7ee0c77a1713"
+    },
+    {
+      "capture": 758,
+      "path": "evidence/replay-sorley/758-op15-received-sorley.png",
+      "bytes": 443475,
+      "sha256": "a1a8b5e6e27c413a8702889dd4496dda1ffbf9dc5223a6d0228f6f922b26e2c0"
+    },
+    {
+      "capture": 761,
+      "path": "evidence/replay-sorley/761-op15-recovered.png",
+      "bytes": 347491,
+      "sha256": "431885f0ee2615dc5de9f7778b455d87f813a497ffdd87b46772dc5cb7644899"
+    },
+    {
+      "capture": 762,
+      "path": "evidence/replay-sorley/762-op16-brief.png",
+      "bytes": 108186,
+      "sha256": "d013e5aa0740cba6086fcb7e76e321afeaa3cb899bdcd80b3fe596be6f407bfa"
+    },
+    {
+      "capture": 781,
+      "path": "evidence/replay-sorley/781-op16-vane-released.png",
+      "bytes": 375957,
+      "sha256": "5ce83441803117716fa07a5e142adb68ad5d697cb32a59a3c0523923107e7c35"
+    },
+    {
+      "capture": 782,
+      "path": "evidence/replay-sorley/782-op16-north-climb.png",
+      "bytes": 386642,
+      "sha256": "72c86f91bac39d3ac19ffa70cb2f7305ccc1ff10cb27283502220fbc3f6561c8"
+    },
+    {
+      "capture": 793,
+      "path": "evidence/replay-sorley/793-op16-account-cover.png",
+      "bytes": 404450,
+      "sha256": "27840f4a5b855e73ac6a50f77a9a8e69b44e33d5fbed13a3cba5256bfbfdc0f3"
+    },
+    {
+      "capture": 796,
+      "path": "evidence/replay-sorley/796-op16-account-secured.png",
+      "bytes": 404494,
+      "sha256": "845ec7ea799991ba748a6583cd2f1f5f57157130983adc559cb00178d2179028"
+    },
+    {
+      "capture": 798,
+      "path": "evidence/replay-sorley/798-op16-past-patrol.png",
+      "bytes": 420572,
+      "sha256": "cd6ef2d527b1cd290b3a9695fda74addfd5d12e225ce2a40baf8c8d7b4ca0ab3"
+    },
+    {
+      "capture": 799,
+      "path": "evidence/replay-sorley/799-op16-south-through-listeners.png",
+      "bytes": 422495,
+      "sha256": "59610d1eb867e3fbb946fa65377f36c93d231133c8b801f89651e7d2c792ccb5"
+    },
+    {
+      "capture": 803,
+      "path": "evidence/replay-sorley/803-op16-recovery-planner.png",
+      "bytes": 92841,
+      "sha256": "9febecf289339a1def232e5f272fb3626e459540d5852634556152ea29e69f22"
+    },
+    {
+      "capture": 811,
+      "path": "evidence/replay-sorley/811-op16-clear-hold.png",
+      "bytes": 348581,
+      "sha256": "e09147c73d7e0efe592a958930812f34503c0cab5f73562c902bb1fe28fd7236"
+    },
+    {
+      "capture": 812,
+      "path": "evidence/replay-sorley/812-op16-recovered.png",
+      "bytes": 220400,
+      "sha256": "2ee7f750244f74a61faad6a4c1def50606d8a2a54a1fa6301efa61a89d108de7"
+    },
+    {
+      "capture": 815,
+      "path": "evidence/replay-sorley/815-op16-verified-reopen.png",
+      "bytes": 111841,
+      "sha256": "44730d1d2e4a1aec30b4eb60ea1fad105673a89f83150d0c1006e4d8e14cd737"
+    },
+    {
+      "capture": 816,
+      "path": "evidence/replay-sorley/816-op38-brief.png",
+      "bytes": 118770,
+      "sha256": "8c600c5e9dffbc45dc5dad55b8cd5da8dd9058a67239737fb088c69bf8b2ee9b"
+    },
+    {
+      "capture": 823,
+      "path": "evidence/replay-sorley/823-op38-pilot-account.png",
+      "bytes": 449892,
+      "sha256": "dd690550655872016750d570439a8394726771bb0bf65d62734f165e40e83e72"
+    },
+    {
+      "capture": 830,
+      "path": "evidence/replay-sorley/830-op38-trawler-photo.png",
+      "bytes": 435290,
+      "sha256": "0402f391b7c278ea49af4f59a2b984694c8adce45151671eafd919423727ae43"
+    },
+    {
+      "capture": 839,
+      "path": "evidence/replay-sorley/839-op38-screw-secured.png",
+      "bytes": 450411,
+      "sha256": "cfa974f22becd5ece510f8ce5e79f31aa60f391e403a687b2410f506ca8bad6b"
+    },
+    {
+      "capture": 850,
+      "path": "evidence/replay-sorley/850-op38-shallow-window.png",
+      "bytes": 449128,
+      "sha256": "0c03d9b7387ae7997f0935b8fd9b8146c59b8ac8156c67a14c4f18b8a44e8639"
+    },
+    {
+      "capture": 851,
+      "path": "evidence/replay-sorley/851-op38-window-life-confirmed.png",
+      "bytes": 474552,
+      "sha256": "6027a5324dc7cf829c578ba9802dc27992ef1657892134f67e0e4e073d95683d"
+    },
+    {
+      "capture": 854,
+      "path": "evidence/replay-sorley/854-op38-window-options.png",
+      "bytes": 428363,
+      "sha256": "0063daad527883f1b2352c1e685d11200abc1653cec576980bea84731e9add01"
+    },
+    {
+      "capture": 863,
+      "path": "evidence/replay-sorley/863-op38-recovered.png",
+      "bytes": 329679,
+      "sha256": "642e504546bc9f35560a1811aedc066c32ade82dd7365de8f978a619324892c6"
+    },
+    {
+      "capture": 864,
+      "path": "evidence/replay-sorley/864-op38-board.png",
+      "bytes": 126809,
+      "sha256": "a2f8929c5832750a3e342967591eed048e619c51e4416958640124445389f729"
+    },
+    {
+      "capture": 865,
+      "path": "evidence/replay-sorley/865-op42-brief.png",
+      "bytes": 303039,
+      "sha256": "85c9970dc74e3559cad86074f8f482efbe162b67371f3bae753296eab2151fd1"
+    },
+    {
+      "capture": 872,
+      "path": "evidence/replay-sorley/872-op42-pod-survey.png",
+      "bytes": 454220,
+      "sha256": "a917326b4f158c2fb863f10bfea37efd5e9b5eba032d3960c2f0d58f71adcbba"
+    },
+    {
+      "capture": 876,
+      "path": "evidence/replay-sorley/876-op42-first-rise.png",
+      "bytes": 437691,
+      "sha256": "1799c61e1f4d7a3a5dc0ce331a8b43eaeef4b8e9d265a001f30d108a82b4f4a3"
+    },
+    {
+      "capture": 880,
+      "path": "evidence/replay-sorley/880-op42-shallow-settled.png",
+      "bytes": 431246,
+      "sha256": "6cee773c7cfb31042f6eda30afc35d975b83580d3b16dc901d1f4ece7fd4dfaa"
+    },
+    {
+      "capture": 882,
+      "path": "evidence/replay-sorley/882-op42-winch-progress.png",
+      "bytes": 451307,
+      "sha256": "69cd8fb58bc4fea053504b6cb0cfa3b663c30079e9e0c74c8e8216170e342d00"
+    },
+    {
+      "capture": 883,
+      "path": "evidence/replay-sorley/883-op42-boy-away-from-window.png",
+      "bytes": 427397,
+      "sha256": "c7431d6f6f38639b1d05fc589e13a346bdf20719c52376f28a008ae702cf267d"
+    },
+    {
+      "capture": 894,
+      "path": "evidence/replay-sorley/894-op42-at-south-lift.png",
+      "bytes": 421798,
+      "sha256": "4af9381c8403950036fc63dbdec8a06407b82eebbfa3c3f3687b5e6dd746d56e"
+    },
+    {
+      "capture": 896,
+      "path": "evidence/replay-sorley/896-op42-actual-land-order.png",
+      "bytes": 410197,
+      "sha256": "9101eeb1a14c50410e9bd51569ed0a9c584c448555b8638efe1c35d714db36fc"
+    },
+    {
+      "capture": 897,
+      "path": "evidence/replay-sorley/897-op42-land-proof.png",
+      "bytes": 423452,
+      "sha256": "f64922fbad64be9aed3caa57bbae95b488998bfd556feaef7a1b9829d02a6c19"
+    },
+    {
+      "capture": 898,
+      "path": "evidence/replay-sorley/898-op42-recovered.png",
+      "bytes": 243161,
+      "sha256": "452ac0d158ad0f6abdd6d49e04c294f1d225421b7c60d3f740646978a2183c09"
+    },
+    {
+      "capture": 899,
+      "path": "evidence/replay-sorley/899-op42-board-charts.png",
+      "bytes": 107611,
+      "sha256": "652162fbe91d6cdef48dff35576b09a877b118310520d8b0b7737d2fa45b1da7"
+    }
+  ]
+}
