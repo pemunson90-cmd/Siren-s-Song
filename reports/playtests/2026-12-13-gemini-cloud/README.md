@@ -38,3 +38,7 @@ Neither change was rebuilt into the Web artifact used for the campaign. The prio
 ## Glass Reach checkpoint: Furnace Drift and Silt Archive
 
 Furnace Drift and Silt Archive are cleared, with 17 recovered operations and Lantern Lock next. See the [route notes](run-02-replay-furnace-silt.md) and [evidence manifest](run-02-furnace-silt-evidence.json) for the routes, the receiver workaround and 30 screenshots. The research-log copy now identifies cumulative research, rather than implying that a part from a previous dive was recovered again. Source commit be541eed50526beade45f3e1b8dbcff7291f70c6; not in the played build.
+
+## Glass Reach departure checkpoint
+
+The service choice physically opened the central cut in Lantern Lock and carried forward into Last Boat Out. The game recorded one boat out. The chapter departure shows Shelf / Concealed / Service and 19 credits, with Hammerwake available as the current-branch continuation. There is no final ending yet. See the [route notes](run-02-replay-lantern-boat.md) and [evidence manifest](run-02-lantern-boat-evidence.json).

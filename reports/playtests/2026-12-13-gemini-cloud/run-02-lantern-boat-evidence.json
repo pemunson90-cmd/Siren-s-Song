@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-13",
+  "run": "02",
+  "milestone": "Glass Reach departure",
+  "newly_cleared_operations": [
+    "19",
+    "20"
+  ],
+  "campaign_recovered_count": 19,
+  "current_branch_continuation": "Hammerwake",
+  "archive_next_label": "Prism Grave",
+  "ending_observed": false,
+  "runtime": "Godot 4.6.3 Web",
+  "viewport_css_px": [
+    1092,
+    984
+  ],
+  "physical_fold_verified": false,
+  "exact_played_source_commit": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "published_source_equivalent_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "published_source_tree": "bdb1dae266243af58e3b924ac9b478a3e3c86f40",
+  "played_web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "source_only_tip_not_the_played_build": "4d383e69a9cc015d7b5f39b9649857e1bad631cb",
+  "save_published": false,
+  "receipts": [
+    {
+      "capture": 1029,
+      "path": "evidence/replay-lantern-boat/1029-op18-reopen-17credits.png",
+      "bytes": 151376,
+      "sha256": "0736b38e2c1117df2f42e073b27f26df6e1569b24377df17fd41a3fb537ede51"
+    },
+    {
+      "capture": 1030,
+      "path": "evidence/replay-lantern-boat/1030-op19-briefing.png",
+      "bytes": 145092,
+      "sha256": "7ed68c5df04e5c256f7ead229bf409d30c9a00f1443ea226677f938b0f1f60f8"
+    },
+    {
+      "capture": 1033,
+      "path": "evidence/replay-lantern-boat/1033-op19-wide-chart.png",
+      "bytes": 540322,
+      "sha256": "675317b541b578db2dea7df76c167286fea45df1fcb2dfd01c42cbdc62a091e9"
+    },
+    {
+      "capture": 1034,
+      "path": "evidence/replay-lantern-boat/1034-op19-approach-lock.png",
+      "bytes": 542424,
+      "sha256": "75ccf807bf0b491675330179f4c4443976666ef61e21666629a969277a6081ac"
+    },
+    {
+      "capture": 1038,
+      "path": "evidence/replay-lantern-boat/1038-op19-detour-movement.png",
+      "bytes": 536620,
+      "sha256": "df6c088ec89acb1ef2fb4261d28cc68608b64314a3ca8d887173c092e9f08a43"
+    },
+    {
+      "capture": 1046,
+      "path": "evidence/replay-lantern-boat/1046-op19-east-end.png",
+      "bytes": 527284,
+      "sha256": "e3e006180443a82d8a3c7c02fa0befb81cf99afc0482ed0c0c4b2d3e3ceeeedc"
+    },
+    {
+      "capture": 1047,
+      "path": "evidence/replay-lantern-boat/1047-op19-north-of-lock.png",
+      "bytes": 531760,
+      "sha256": "7ae15592ae90f1b8d50969760310a8976988aaa2f1171549a0f25784140aac88"
+    },
+    {
+      "capture": 1058,
+      "path": "evidence/replay-lantern-boat/1058-op19-rise-risk.png",
+      "bytes": 548758,
+      "sha256": "11735f25659f31ed11edae83d4b638d6363edb4ccf860bb52f85d9252458aaad"
+    },
+    {
+      "capture": 1059,
+      "path": "evidence/replay-lantern-boat/1059-op19-middle-ready.png",
+      "bytes": 534064,
+      "sha256": "66f5ec81a8499b145cd3581143445a817942776e448c45e53d1732006abb437a"
+    },
+    {
+      "capture": 1061,
+      "path": "evidence/replay-lantern-boat/1061-op19-account-command.png",
+      "bytes": 408549,
+      "sha256": "45f3db2a2ea3e2872e2415dc202d2326174a1ce34a49ff721b6bfcc7cf41928c"
+    },
+    {
+      "capture": 1062,
+      "path": "evidence/replay-lantern-boat/1062-op19-account-received.png",
+      "bytes": 489844,
+      "sha256": "19c895e9999800a5621fa452873babd15009cc0e7ac00686449cdefccc4ce809"
+    },
+    {
+      "capture": 1066,
+      "path": "evidence/replay-lantern-boat/1066-op19-service-range.png",
+      "bytes": 535858,
+      "sha256": "9033c83d198930fc3a4558246513a1815b61cf159e0fea35f2f4e24cd23f4b4c"
+    },
+    {
+      "capture": 1068,
+      "path": "evidence/replay-lantern-boat/1068-op19-restore-action.png",
+      "bytes": 522437,
+      "sha256": "93158a33063e630b624e7762b075fe0a982f6de52cea5ba7cc85948a2ec834b5"
+    },
+    {
+      "capture": 1070,
+      "path": "evidence/replay-lantern-boat/1070-op19-plan-service.png",
+      "bytes": 86700,
+      "sha256": "1f5ea9b700445872e4d77a1e9780861dbe28d74e32177b5a0edf8ed89b3991cb"
+    },
+    {
+      "capture": 1073,
+      "path": "evidence/replay-lantern-boat/1073-op19-restore-labelled.png",
+      "bytes": 515531,
+      "sha256": "09279df5e216bb3d1bd0fb68d8e9942407cdf2a86c0c0e171ecdf26657a97b61"
+    },
+    {
+      "capture": 1074,
+      "path": "evidence/replay-lantern-boat/1074-op19-service-engaged.png",
+      "bytes": 534950,
+      "sha256": "df120df70801dce7c15dd1da02f22402633fbc80fb3c67ce88ca74956f54da53"
+    },
+    {
+      "capture": 1076,
+      "path": "evidence/replay-lantern-boat/1076-op19-work-contact.png",
+      "bytes": 566844,
+      "sha256": "1d291f5acbc6f122a27e19243ab71f457a5cc008b2cd8628ff66cde6f94f2ca3"
+    },
+    {
+      "capture": 1080,
+      "path": "evidence/replay-lantern-boat/1080-op19-clear-service-gate.png",
+      "bytes": 527553,
+      "sha256": "0701fac609a46931e0ece7bed08ed47e53373b8136ee07ef2ac35bd7f600e19e"
+    },
+    {
+      "capture": 1084,
+      "path": "evidence/replay-lantern-boat/1084-op19-south-return.png",
+      "bytes": 526486,
+      "sha256": "207985c47daf4767d3172391b8899df04fff7dea6458e683511398667dfb5c1f"
+    },
+    {
+      "capture": 1092,
+      "path": "evidence/replay-lantern-boat/1092-op19-clear-rock.png",
+      "bytes": 520869,
+      "sha256": "7dbf182c681e68a0c2da005b089f402f47b313f8f94eb9e1ea2feb60d741c3a2"
+    },
+    {
+      "capture": 1094,
+      "path": "evidence/replay-lantern-boat/1094-op19-lantern-recovered.png",
+      "bytes": 386395,
+      "sha256": "35817c376dbf276064d9cce9e0f090f1b83cf4c23d3480f0888e2fcc0cf9dc87"
+    },
+    {
+      "capture": 1095,
+      "path": "evidence/replay-lantern-boat/1095-op19-credited-board.png",
+      "bytes": 129344,
+      "sha256": "bf2d039216a80a6d783fd9d0bbcbf69a78dca502235d0599b11539d341dfeeca"
+    },
+    {
+      "capture": 1096,
+      "path": "evidence/replay-lantern-boat/1096-op20-last-boat-brief.png",
+      "bytes": 120608,
+      "sha256": "50a42397a2b391b062049ac1139ea56abd5c3bf99f64aa490126c55a460ae1d7"
+    },
+    {
+      "capture": 1099,
+      "path": "evidence/replay-lantern-boat/1099-op20-center-pass.png",
+      "bytes": 444084,
+      "sha256": "247e93e7c5b8d0a1245dde711f6f6c75f78407a7a98d0a879d0a085a74d6f742"
+    },
+    {
+      "capture": 1100,
+      "path": "evidence/replay-lantern-boat/1100-op20-north-side.png",
+      "bytes": 457970,
+      "sha256": "c50b88505b60941381b2cbc547151b90b17e1ce7d8679436e6b2986e0f7a4c48"
+    },
+    {
+      "capture": 1102,
+      "path": "evidence/replay-lantern-boat/1102-op20-register-wheel.png",
+      "bytes": 468953,
+      "sha256": "1f55a4f2a1365c0f035266f3984635d57dd349639c4908efebd13418167a905c"
+    },
+    {
+      "capture": 1104,
+      "path": "evidence/replay-lantern-boat/1104-op20-register-complete.png",
+      "bytes": 482053,
+      "sha256": "cb011755ed7dfb2a863f5d6a36693f172fabc675d4bafc0cf86c2289c7b05e8c"
+    },
+    {
+      "capture": 1107,
+      "path": "evidence/replay-lantern-boat/1107-op20-back-through-service.png",
+      "bytes": 460963,
+      "sha256": "37ff715075d52d507f5491d8d1df25b7e1175576cd84770e15baa28fa457c4ef"
+    },
+    {
+      "capture": 1111,
+      "path": "evidence/replay-lantern-boat/1111-op20-south-stop.png",
+      "bytes": 109832,
+      "sha256": "5eb71716a64645a462a70e2597a82b142e055717d6d4b11c7c5911e7d0ba1410"
+    },
+    {
+      "capture": 1112,
+      "path": "evidence/replay-lantern-boat/1112-op20-south-approach.png",
+      "bytes": 429554,
+      "sha256": "1560040adbd69410999438550c54f7d2bed82ad6b72f165d3641fb1310665cdc"
+    },
+    {
+      "capture": 1113,
+      "path": "evidence/replay-lantern-boat/1113-op20-actual-debrief.png",
+      "bytes": 49091,
+      "sha256": "1e0b65edea115bbb4da50b1d81c5c38fb2516f239ab1de78a83d5ccb0f4da9df"
+    },
+    {
+      "capture": 1114,
+      "path": "evidence/replay-lantern-boat/1114-op20-recovery-result.png",
+      "bytes": 364674,
+      "sha256": "2a1eed70b2f100e5261da42daba2bdb522554d8cbb576551bbb9271a000a701e"
+    },
+    {
+      "capture": 1115,
+      "path": "evidence/replay-lantern-boat/1115-op20-arc4-board.png",
+      "bytes": 154993,
+      "sha256": "806107e97a1ec3f8a7017cee9a6a1985ab24e4472d8830613ee5129e9ccf878a"
+    }
+  ]
+}
