@@ -76,5 +76,6 @@ static func valid(p:Dictionary)->bool:
   if grants_fitting(project) and (project in earned)!=(project in state.projects):return false
  return true
 static func detail(p:Dictionary)->String:
- if not p.has("research"):return "Research needs physically recovered material and a received regional account."
- return "RECOVERED MATERIAL %s\nCONSUMED IN RESEARCH %s\nOPTIONAL FITTINGS %s"%[", ".join(p.research.materials),", ".join(p.research.spent),", ".join(p.research.projects)]
+ const HEADING="CAMPAIGN RESEARCH LOG"
+ if not p.has("research"):return HEADING+"\nResearch needs physically recovered material and a received regional account."
+ return HEADING+"\nRESEARCH MATERIALS RECOVERED TO DATE: %s\nCONSUMED IN RESEARCH: %s\nRESEARCH UNLOCKS: %s"%[", ".join(p.research.materials) if not p.research.materials.is_empty() else "None",", ".join(p.research.spent) if not p.research.spent.is_empty() else "None",", ".join(p.research.projects) if not p.research.projects.is_empty() else "None"]
