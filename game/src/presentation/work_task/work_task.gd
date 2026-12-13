@@ -45,13 +45,23 @@ static func held_reason(sim,task:Dictionary)->String:
 	if not other.get("optional",false):return ""
 	return "%s HELD · %s is the chosen task · open %s to work it instead"%[action_verb(site(sim,task)),label(sim,site(sim,task)),label(sim,other)]
 
+static func receiver_index(sim,subject:Dictionary)->int:
+	if not pinnable(subject):return -1
+	var index=int(subject.index)
+	return index if is_passive_receiver(site(sim,{"index":index})) else -1
+
+static func is_passive_receiver(o:Dictionary)->bool:
+	return o.get("kind","")=="receiver" and o.get("site_id","")!="rendezvous"
+
 # CAMERA inside an object's own projection works only that object.
 static func object_reason(sim,index:int)->String:
-	var context=sim.camera_context();var target=int(context.get("target",-1))
+	var o=site(sim,{"index":index})
+	var context=sim.receiver_context(index) if is_passive_receiver(o) else sim.camera_context()
+	var target=int(context.get("target",-1))
 	if target==index:return "" if context.get("ready",false) else str(context.get("text",""))
 	var sites=sim.observable_sites()
 	if index<0 or index>=sites.size():return "No site"
-	var o=sites[index];var u=sim.units[sim.selected]
+	var u=sim.units[sim.selected]
 	if o.get("captured",false) and not o.get("repeatable",false):return "%s already complete"%label(sim,o)
 	var bands=bands_of(o)
 	if u.band not in bands:return "%s needs %s · %s is %s"%[label(sim,o),sim.Depth.NAMES[bands[0]],NAMES[sim.selected],sim.Depth.NAMES[u.band]]
@@ -108,7 +118,7 @@ static func short_reason(sim,index:int,reason:String)->String:
 	if u.band not in bands:return "NEEDS "+sim.Depth.NAMES[bands[0]]
 	var distance=u.pos.distance_to(o.pos);var reach=sim.Photo.reach(sim,sim.selected)
 	if distance>reach:return "RANGE %dm / %dm"%[roundi(distance),roundi(reach)]
-	if int(sim.camera_context().get("target",-1))!=index:return action_verb(o)+" AIMS ELSEWHERE"
+	if not is_passive_receiver(o) and int(sim.camera_context().get("target",-1))!=index:return action_verb(o)+" AIMS ELSEWHERE"
 	return reason
 
 # Observed moving load: confirmed motion, escort hold, last fix or arrival.

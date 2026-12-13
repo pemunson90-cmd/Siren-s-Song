@@ -317,6 +317,10 @@ func _start_mission(index: int) -> void:
 func _primary_action() -> void:
 	if decoy_armed or knock_armed:
 		decoy_armed=false;knock_armed=false;map_gesture.cancel();knock_press.clear();sim.message="Targeting cancelled";_refresh();return
+	# An explicit LISTEN order must never dispatch the craft's auto-framed PHOTO.
+	var receiver:int=mission_hud.object_receiver_index() if mission_hud!=null else -1
+	if receiver>=0:
+		_order("camera",{"receiver":receiver});return
 	# 119: an unfinished chosen task is never swapped for another optional job.
 	var held=WorkTaskView.held_reason(sim,mission_hud.task) if mission_hud!=null else ""
 	if not held.is_empty():mission_hud.task_result={"owner":WorkTaskView.NAMES[sim.selected],"ok":false,"text":held};_refresh();return
