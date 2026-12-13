@@ -27,3 +27,10 @@ Confluence is recovered again and The Concealed Record is cleared for the first 
 ## Mid-Glass Reach checkpoint: Sorley
 
 Glass Fence and Needle Strait are cleared. The optional trawler photographs established that Sorley's boy was alive; the separate rescue operation brought him out. The board shows 15 credits and Op 17 Furnace Drift next. See the [route notes](run-02-replay-sorley.md) and [evidence manifest](run-02-sorley-evidence.json) for the played routes, 37 screenshots, and the exact build.
+
+## Source-only fixes from Glass Reach
+
+- Archive: clear the inherited minimum width on the wrapped operations banners that clipped the controls when Sorley's teaser appeared. Source commit bbe9fe614deab621fca42a179caf30cac08cae07.
+- Receiver actions: the chosen passive receiver's object menu sends LISTEN to that receiver instead of falling through to an automatically framed photo. The craft's separate PHOTO and LISTEN still exist. Source commit ba926a75bcb81b0fa6bff35132df588c097241c1.
+
+Neither change was rebuilt into the Web artifact used for the campaign. The prior notes and screenshots describe the played build, not acceptance of these two fixes.
