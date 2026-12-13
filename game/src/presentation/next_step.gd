@@ -71,7 +71,11 @@ static func _objective(sim,site:Dictionary)->String:
 		reach=maxf(reach,r)
 		var d:float=u.pos.distance_to(site.pos)
 		if d<r and d<near_d:near=str(u.name).to_upper();near_d=d
-	if WorkTask.action_verb(site)=="WORK":
+	var action:String=WorkTask.action_verb(site)
+	if action in ["DECODE","LINK"]:
+		if not near.is_empty():return Words.TEXT.next_object_reach%[action,name,near]
+		return Words.TEXT.next_object_far%[action,name,roundi(reach)]
+	if action=="WORK":
 		if not near.is_empty():return Words.TEXT.next_machine_reach%[name,near]
 		return Words.TEXT.next_machine_far%[name,roundi(reach)]
 	if not near.is_empty():return (Words.TEXT.next_listen_reach if listen else Words.TEXT.next_photo_reach)%[name,near]

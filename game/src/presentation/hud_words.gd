@@ -157,6 +157,8 @@ const TEXT={
 	"next_search": "NEXT: search the dashed area for %s",
 	"next_machine_reach": "NEXT: WORK at %s (in reach of %s)",
 	"next_machine_far": "NEXT: WORK at %s: bring a craft within %d m",
+	"next_object_reach": "NEXT: %s at %s (in reach of %s)",
+	"next_object_far": "NEXT: %s at %s: bring a craft within %d m",
 	"next_photo_reach": "NEXT: photograph %s (in reach of %s)",
 	"next_photo_far": "NEXT: photograph %s: bring a craft within %d m",
 	"next_listen_reach": "NEXT: listen at %s (in reach of %s)",
