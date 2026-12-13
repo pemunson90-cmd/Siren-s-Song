@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-13",
+  "run_id": "gemini-cloud-20261213",
+  "platform": "Godot 4.6.3 Web, 1092x984 CSS pixels; not Fold hardware",
+  "base_source": "4c7951184a1f398bc62894bb244a99a96c3915ee",
+  "played_replacement_source": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "played_replacement_equivalent_tree_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "played_archive_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "source_fix_tip": "4d383e69a9cc015d7b5f39b9649857e1bad631cb",
+  "cleared_before_rollback": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    11,
+    12
+  ],
+  "last_entered_before_rollback": 13,
+  "credited_after_rollback": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "resume_operation": 5,
+  "ending_reached": false,
+  "excluded": [
+    "Web binaries",
+    "private browser profile and saves",
+    "unavailable transient captures"
+  ],
+  "evidence": [
+    {
+      "receipt": 113,
+      "path": "evidence/113-foundry-new-spawn.png",
+      "bytes": 481266,
+      "sha256": "672121375654a14c3331b4bb6b535c314bc0279e50fb0406e2fb507db06d6476"
+    },
+    {
+      "receipt": 114,
+      "path": "evidence/114-foundry-legal-movement.png",
+      "bytes": 467875,
+      "sha256": "d52bd265b6748909d1de6f136715c665b9c1f94ab9d89d05bf817128f02b33ab"
+    },
+    {
+      "receipt": 126,
+      "path": "evidence/126-foundry-result.png",
+      "bytes": 395878,
+      "sha256": "d8d5bbcc75b3cd2ad6715b7444ba6f35e2d507813b720f54d5ae15ebca766f87"
+    },
+    {
+      "receipt": 404,
+      "path": "evidence/404-concealed-restore-board.png",
+      "bytes": 125162,
+      "sha256": "0eb0a8a9fc5ccf6100ad57bda10a38aa0ec026c87435977c9cd919ffec24ca12"
+    },
+    {
+      "receipt": 405,
+      "path": "evidence/405-concealed-hard-saves.png",
+      "bytes": 271256,
+      "sha256": "9bcdab3aa09fb9c83937f170c6b11dae93c2bdd07db6b50f1566e4677c027374"
+    },
+    {
+      "receipt": 406,
+      "path": "evidence/406-concealed-fork-states.png",
+      "bytes": 242257,
+      "sha256": "470c44bc2053f8954ce20b016def20b8df312692a36da0dd2e161593f734eb7f"
+    }
+  ]
+}

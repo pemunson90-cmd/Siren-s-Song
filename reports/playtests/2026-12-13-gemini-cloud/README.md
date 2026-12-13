@@ -1,0 +1,13 @@
+# Gemini Web campaign playtest | December 13, 2026
+
+This branch is a standalone record and must not be merged. It does not replace the accepted game baseline. The game fixes are in the branch history. The played Web binaries and save snapshots are not published here.
+
+## Read first
+
+- [Historical run notebook](run-01-notebook.md): observed routes, failed attempts, recoveries, player friction and source findings.
+- [Machine-readable evidence](evidence.json): exact played build, reproducibility pins, observed coverage and hashes for retained screenshots.
+- [Retained screenshots](evidence/): the Cold Foundry repair and the rollback boundary. Later pre-rollback pictures that did not survive are not represented as files.
+
+The first run recovered operations 01 through 07, 09, 11 and 12, then entered 13. It did not reach an ending. A cloud rollback returned the live profile to the start of operation 05 with four credited operations. The owner approved replaying those lost operations and continuing on the same profile. Keep replay outcomes separate from the original run, and back up the playable state privately after each arc.
+
+The replacement export was verified in play at Cold Foundry. The last three source fixes were not built into the Web artifact. Web play at a Fold-like aspect ratio is not a physical Fold 7 test.
