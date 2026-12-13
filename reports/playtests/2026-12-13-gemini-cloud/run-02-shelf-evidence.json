@@ -66,5 +66,8 @@
       "path": "evidence/476-op06-six-credit-board.png",
       "bytes": 108986
     }
-  ]
+  ],
+  "published_source_equivalent_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "published_source_tree": "bdb1dae266243af58e3b924ac9b478a3e3c86f40",
+  "played_web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520"
 }

@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-13",
+  "run": "02",
+  "milestone": "Divergence departure",
+  "replayed_operations": [
+    "07",
+    "09",
+    "11"
+  ],
+  "campaign_recovered_count": 9,
+  "next_operation": "12 Confluence",
+  "ending_observed": false,
+  "runtime": "Godot 4.6.3 Web",
+  "viewport_css_px": [
+    1092,
+    984
+  ],
+  "physical_fold_verified": false,
+  "exact_played_source_commit": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "published_source_equivalent_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "published_source_tree": "bdb1dae266243af58e3b924ac9b478a3e3c86f40",
+  "played_web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "source_only_tip_not_the_played_build": "4d383e69a9cc015d7b5f39b9649857e1bad631cb",
+  "private_save_readback_verified": true,
+  "save_published": false,
+  "receipts": [
+    {
+      "capture": 488,
+      "path": "evidence/replay-divergence/488-op07-second-survey-result.png",
+      "bytes": 391582,
+      "sha256": "b2845aaa597ac7b6b53f9577d580c6650b33ce9225e6c5fdc66c590532c70357"
+    },
+    {
+      "capture": 493,
+      "path": "evidence/replay-divergence/493-op07-exact-stop.png",
+      "bytes": 390603,
+      "sha256": "86a21ba56d523ad7c014e2cc9a51736c028ee567e359ec506b89078dccfa4120"
+    },
+    {
+      "capture": 496,
+      "path": "evidence/replay-divergence/496-op07-replay-shelf-recovery.png",
+      "bytes": 204157,
+      "sha256": "b7a70c630caa37af1f12f405cd83cdc3404514de6593b20aad98fd7f4fbaccda"
+    },
+    {
+      "capture": 511,
+      "path": "evidence/replay-divergence/511-op09-alarm-heard.png",
+      "bytes": 1067872,
+      "sha256": "dfc7a0e39c59c6eefb1af575a8804299da743ae62619e712a7cc39dc45cfe39c"
+    },
+    {
+      "capture": 514,
+      "path": "evidence/replay-divergence/514-op09-both-replies.png",
+      "bytes": 1070212,
+      "sha256": "f7d59090eaa0b014da143726ab2ae584e05a30ecb211a1a7c84eca62a49f9e89"
+    },
+    {
+      "capture": 516,
+      "path": "evidence/replay-divergence/516-op09-replay-recovery.png",
+      "bytes": 557681,
+      "sha256": "2a7c7930cbf541cafc90f8879fa9252b7b4c25d38b16e2a0e2a7530cf40fb4b6"
+    },
+    {
+      "capture": 524,
+      "path": "evidence/replay-divergence/524-op11-backup-state.png",
+      "bytes": 442416,
+      "sha256": "e2db6736dee83a9e198f3009aa7bb67cfa0da46436e480ca4a70df67511cd3bc"
+    },
+    {
+      "capture": 543,
+      "path": "evidence/replay-divergence/543-op11-mast-transmission.png",
+      "bytes": 444247,
+      "sha256": "c7ef30c4f0207679c37d075dbdba081ab1addc593eba8c1ecd32c3a0e4bdd9e7"
+    },
+    {
+      "capture": 557,
+      "path": "evidence/replay-divergence/557-op11-north-escape.png",
+      "bytes": 42121,
+      "sha256": "dfa85a5bcb0fc43cc4a26fc416811678ab9407a370180e3db49b1a477d94259c"
+    },
+    {
+      "capture": 558,
+      "path": "evidence/replay-divergence/558-op11-debrief.png",
+      "bytes": 288619,
+      "sha256": "28c2e6fb8de73c4474d944e6341e5f146bbe39374bd0e176ae374a45cf1576af"
+    },
+    {
+      "capture": 559,
+      "path": "evidence/replay-divergence/559-arc2-board-nine.png",
+      "bytes": 101672,
+      "sha256": "1306e31a57d073b452a7d9edc2177436f6e867781ea89d66d2db938a5b04463d"
+    },
+    {
+      "capture": 561,
+      "path": "evidence/replay-divergence/561-arc2-reopened-board.png",
+      "bytes": 101676,
+      "sha256": "cfe3cf426993f19b77d4eb30cecdf82a9c3d98bb781efa80800a7651de2878d5"
+    }
+  ]
+}

@@ -15,3 +15,7 @@ The replacement export was verified in play at Cold Foundry. The last three sour
 ## Replay checkpoint: Shelf
 
 Operations 05 and 06 are recovered again. The campaign board confirms six credits and Op 07 next. No ending yet. See [replay route notes](run-02-replay-shelf.md) and the [replay evidence manifest](run-02-shelf-evidence.json). The private backup was verified separately.
+
+## Replay checkpoint: Divergence
+
+Operations 07, 09 and 11 are recovered again via the Shelf route. The game displayed nine credits and Op 12 Confluence next after reopening the campaign. No ending yet. Read the [Divergence route notes](run-02-replay-divergence.md) and [evidence manifest](run-02-divergence-evidence.json) for the three debriefs, the nine-credit board and the exact played build.
