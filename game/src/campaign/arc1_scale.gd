@@ -49,6 +49,8 @@ static func apply(m:Dictionary,id:int)->void:
 	var sx:float=target.x/maxf(1.0,current.x)
 	var sy:float=target.y/maxf(1.0,current.y)
 	m["world_size"]=target
+	# Expanded legacy maps use the same archived region shape as Split Channel.
+	m["region_revision"]=1
 	if m.has("start") and m.start is Vector2:m.start=_pt(m.start,sx,sy)
 	if m.has("extraction"):
 		if m.extraction is Vector2:m.extraction=_pt(m.extraction,sx,sy)
