@@ -41,7 +41,11 @@ func show_slot(index: int) -> void:
  front._button("IMPORT",show_import,"profile_import")
 func do_export() -> void:
  if transfer.route() == "local":
-  var path = model.export_profile(target);notice = "EXPORTED TO\n" + path if not path.is_empty() else model.warning;show_picker();return
+  var path = model.export_profile(target)
+  if path.is_empty():notice = model.warning
+  elif OS.has_feature("web"):notice = transfer.download_web_export(path)
+  else:notice = "EXPORTED TO\n" + path
+  show_picker();return
  var slot = target
  transfer.export_to(slot,func(message):notice = message;if front.screen == "profile_slot" and target == slot:show_picker())
 func show_rename() -> void:

@@ -64,6 +64,16 @@ func read_external(path: String) -> PackedByteArray:
  var ok = file.get_error() == OK
  file.close()
  return bytes if ok else PackedByteArray()
+# Called synchronously by the Web EXPORT button only after the store commits
+# its local snapshot. Download that file's bytes, not a second serialization.
+func download_web_export(path: String) -> String:
+ const LOCAL_ONLY = "Export kept in this game's profile files. No browser download was requested."
+ if not OS.has_feature("web") or not Engine.has_singleton("JavaScriptBridge"):return LOCAL_ONLY
+ var bytes = read_external(path)
+ if bytes.is_empty():return LOCAL_ONLY
+ Engine.get_singleton("JavaScriptBridge").download_buffer(bytes,path.get_file(),"application/octet-stream")
+ # Godot's download_buffer returns void; browser policy controls the outcome.
+ return "Browser download requested: %s\nA copy stays in this game's profile files. Check your browser downloads." % path.get_file()
 func export_to(index: int, done: Callable) -> void:
  # done(message). Nothing is written on cancel or error, and Ironman and validity refusals come from the store.
  var kind = route()
