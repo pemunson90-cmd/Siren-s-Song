@@ -54,3 +54,7 @@ Source-only Web profile export at 5e05d557559f0fba0e5cdd6c1621859ea03c295f keeps
 In Hammerwake, Quietus opened Lock A before releasing the freight sled, then witnessed its arrival. Pressure Stair required three local locks at different depths, followed by a return to Middle for recovery. The same campaign shows 21 recovered operations and continues to Choir Cut. No final ending yet. See the [route notes](run-02-replay-hammerwake-stair.md) and [44-capture evidence manifest](run-02-hammerwake-stair-evidence.json).
 
 **Source-only follow-up (not rebuilt or runtime-tested):** [Pressure Stair captures 1197 and 1215](run-02-replay-hammerwake-stair.md) show range without a bearing and a misleading SETTLING label at the wrong depth. The patch distinguishes the required band, a depth change in progress, range, and motion. Lock bearings use only already visible chart sites. The work gates, distances, and gameplay are unchanged. Original patch: 676e7c02456532651c527f9b1092c0bbd338dcce; published equivalent: f9d356df557be7ba5d70a6ba37205488e25dcf56.
+
+## Iron Choir departure
+
+In Choir Cut, Quietus seated the ballast at BYPASS, which kept the western service route open in Last Shift. The east voyage delivered the sled but Quietus ran out of air. The west retry recovered both at full hull. The same campaign shows 23 recovered and continues to Final Survey. No final ending yet. See the [route notes](run-02-replay-choir-last-shift.md) and [33-capture evidence manifest](run-02-choir-last-shift-evidence.json).

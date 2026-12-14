@@ -1,0 +1,223 @@
+{
+  "date_utc": "2026-12-14",
+  "run": "02",
+  "milestone": "Iron Choir departure",
+  "newly_cleared_operations": [
+    "25",
+    "26"
+  ],
+  "campaign_recovered_count": 23,
+  "current_branch_continuation": "Final Survey",
+  "ending_observed": false,
+  "runtime": "Godot 4.6.3 Web",
+  "viewport_css_px": [
+    1092,
+    984
+  ],
+  "physical_fold_verified": false,
+  "exact_played_source_commit": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "published_source_equivalent_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "published_source_tree": "bdb1dae266243af58e3b924ac9b478a3e3c86f40",
+  "played_web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "save_published": false,
+  "receipts": [
+    {
+      "capture": 1232,
+      "path": "evidence/replay-choir-last-shift/1232-op25-choir-cut-brief.png",
+      "bytes": 142535,
+      "sha256": "49e9fd08cf1c1b90b71b0900206d02955dc4d3b20cda5d6ea29643e94848d557"
+    },
+    {
+      "capture": 1252,
+      "path": "evidence/replay-choir-last-shift/1252-op25-round-southern-lip.png",
+      "bytes": 353240,
+      "sha256": "1beeafc096f0c0b5fa45b9bbf19c063b057a3583e1078320f1ab557d6fa66fa7"
+    },
+    {
+      "capture": 1253,
+      "path": "evidence/replay-choir-last-shift/1253-op25-native-retry-start.png",
+      "bytes": 142556,
+      "sha256": "e015a8b7332d1b961ba1296b8eb66c7a235b7c29f474b0453cf3ff6a417105b7"
+    },
+    {
+      "capture": 1255,
+      "path": "evidence/replay-choir-last-shift/1255-op25-safe-approach.png",
+      "bytes": 432410,
+      "sha256": "064db9f2bf95e042e1e25aeeb36d67c89305f906bdefdef35bcba6e66d54543b"
+    },
+    {
+      "capture": 1258,
+      "path": "evidence/replay-choir-last-shift/1258-op25-attach-north.png",
+      "bytes": 431471,
+      "sha256": "e541104382906ce3d20584bd47b7e4072d77b7bb5ea1a0a2ffa91f14368a13ff"
+    },
+    {
+      "capture": 1265,
+      "path": "evidence/replay-choir-last-shift/1265-op25-survey-slot.png",
+      "bytes": 458571,
+      "sha256": "63e2f2f60275c047cd4cdf36da90ac4de23dc91354136a8b09fdfa338aa442dc"
+    },
+    {
+      "capture": 1267,
+      "path": "evidence/replay-choir-last-shift/1267-op25-native-tow-distances.png",
+      "bytes": 429738,
+      "sha256": "213e4fd67e4687155764eb73966213398ac07c030a92f77dc2f48c767661f899"
+    },
+    {
+      "capture": 1272,
+      "path": "evidence/replay-choir-last-shift/1272-op25-retained-dive-board.png",
+      "bytes": 173592,
+      "sha256": "df77b47244e051daf560a9cf755ac6e8eed24a234015004ae9fafcf32f754a64"
+    },
+    {
+      "capture": 1273,
+      "path": "evidence/replay-choir-last-shift/1273-op25-resume-preserved-live-tow.png",
+      "bytes": 458603,
+      "sha256": "c05fa98973f32d8d660ac52124673ebf7bb05ad61c15f26591d027c0fae8a6cc"
+    },
+    {
+      "capture": 1276,
+      "path": "evidence/replay-choir-last-shift/1276-op25-chart-bypass.png",
+      "bytes": 455452,
+      "sha256": "cf51e434e3a40ae26952b8f5d32c636b8b29ca2269f344df479b52223f9fc707"
+    },
+    {
+      "capture": 1282,
+      "path": "evidence/replay-choir-last-shift/1282-op25-seat-bypass-work-status.png",
+      "bytes": 438976,
+      "sha256": "10c92f1417f74632e6b2d58b27017e01d87802a4608ca168a812f71f795b77d9"
+    },
+    {
+      "capture": 1287,
+      "path": "evidence/replay-choir-last-shift/1287-op25-bypass-work-underway.png",
+      "bytes": 456491,
+      "sha256": "5540359048c19c50310369ba8ad31bbdc327ea6b798e936afca7b32e33221bba"
+    },
+    {
+      "capture": 1288,
+      "path": "evidence/replay-choir-last-shift/1288-op25-bypass-seated.png",
+      "bytes": 446744,
+      "sha256": "6bc8b0ec296ad7600b6f1c8c57a85fa741b55cf979bbd154b70e79c6bb490818"
+    },
+    {
+      "capture": 1292,
+      "path": "evidence/replay-choir-last-shift/1292-op25-final-stop-plan.png",
+      "bytes": 106085,
+      "sha256": "6316ea680f267f60559a109956af48f709d308344c2b78a6cff9c0155a191b27"
+    },
+    {
+      "capture": 1293,
+      "path": "evidence/replay-choir-last-shift/1293-op25-extraction-result.png",
+      "bytes": 371298,
+      "sha256": "2529a75fc33ae943b620f5515d102b6fbc6e8cf40cecfb789030f584a419a4e8"
+    },
+    {
+      "capture": 1294,
+      "path": "evidence/replay-choir-last-shift/1294-op25-board-22.png",
+      "bytes": 174487,
+      "sha256": "1ab3e589cb2284450e5cfff8740133d7244e295df4d8bddf886e80e2efb83c9b"
+    },
+    {
+      "capture": 1295,
+      "path": "evidence/replay-choir-last-shift/1295-op26-last-shift-brief.png",
+      "bytes": 146311,
+      "sha256": "7d51415bfe531d67804f474834b649263e63ca962c08ee4948336683b82c75b7"
+    },
+    {
+      "capture": 1306,
+      "path": "evidence/replay-choir-last-shift/1306-op26-east-voyage-queued.png",
+      "bytes": 433555,
+      "sha256": "1b8e631c51e785b9bda99ff8aef5da563655c48340f89f9adac630643c946988"
+    },
+    {
+      "capture": 1309,
+      "path": "evidence/replay-choir-last-shift/1309-op26-return-to-escort-radius.png",
+      "bytes": 442169,
+      "sha256": "f7158e18cb9afd6a72d19523e76e61782257356f1dd9d97c4c9fb3b222c89454"
+    },
+    {
+      "capture": 1312,
+      "path": "evidence/replay-choir-last-shift/1312-op26-escort-eastern-progress.png",
+      "bytes": 453473,
+      "sha256": "b429377985636a496e9d0025a2123d1d2c65c48259867e2321019b9bd18cb3ed"
+    },
+    {
+      "capture": 1314,
+      "path": "evidence/replay-choir-last-shift/1314-op26-emp-past-interceptor.png",
+      "bytes": 452846,
+      "sha256": "358ec10977b4a5f4dc55e3fa6b3d989ab89837edb397c3342d6ca253300e7df7"
+    },
+    {
+      "capture": 1326,
+      "path": "evidence/replay-choir-last-shift/1326-op26-sled-at-east-dock.png",
+      "bytes": 428999,
+      "sha256": "97587ab6cf4c1bb775becbb19850bb710599e191caccea0ebc952a0fc1e3514c"
+    },
+    {
+      "capture": 1333,
+      "path": "evidence/replay-choir-last-shift/1333-op26-air-route-midleg.png",
+      "bytes": 459996,
+      "sha256": "07deb1a438f28becd96cb8acff2cc9b42e0765b6533c64fa539c50bdf2d22c39"
+    },
+    {
+      "capture": 1338,
+      "path": "evidence/replay-choir-last-shift/1338-op26-actual-air-outcome.png",
+      "bytes": 304257,
+      "sha256": "09ca871398549e772abf0e1aca21b53732d3d4f50b7a43996ff00e120c8a5b32"
+    },
+    {
+      "capture": 1339,
+      "path": "evidence/replay-choir-last-shift/1339-op26-retry-west-at-release.png",
+      "bytes": 436845,
+      "sha256": "c30a7c9e52482028676ce72b1229272603942298fc2c202fc379289d509d182a"
+    },
+    {
+      "capture": 1340,
+      "path": "evidence/replay-choir-last-shift/1340-op26-west-route-choice.png",
+      "bytes": 412496,
+      "sha256": "8a2099d74e131b38bf1969b2b10e2fd18958f7e15b769de557893ba889eeebda"
+    },
+    {
+      "capture": 1343,
+      "path": "evidence/replay-choir-last-shift/1343-op26-west-escort-through-midline.png",
+      "bytes": 441966,
+      "sha256": "ca8ab60cf59b89ff69c79e14d047104f3400e116c973a19f71ce0594b9c2ff2f"
+    },
+    {
+      "capture": 1345,
+      "path": "evidence/replay-choir-last-shift/1345-op26-west-arrival-turn.png",
+      "bytes": 453477,
+      "sha256": "3a70e0c0321c40023b3b8e585aaeb4433509a80647861aec98442bafd9b56b12"
+    },
+    {
+      "capture": 1347,
+      "path": "evidence/replay-choir-last-shift/1347-op26-northern-switchback.png",
+      "bytes": 441231,
+      "sha256": "6215653764754cd080902aabe99e90c9c22a2f65b62d7bc24263e89d5c9f3e02"
+    },
+    {
+      "capture": 1350,
+      "path": "evidence/replay-choir-last-shift/1350-op26-west-exact-extraction-route.png",
+      "bytes": 94127,
+      "sha256": "d2a38d89a4ee2e72b30930f3f8046e8de1af40003df63e707803a10700dd526e"
+    },
+    {
+      "capture": 1351,
+      "path": "evidence/replay-choir-last-shift/1351-op26-west-recovery.png",
+      "bytes": 51941,
+      "sha256": "0bbd68bb1c35337ab41771926bbcec485a3a9fbb4897907f411d78c091a3f5e0"
+    },
+    {
+      "capture": 1352,
+      "path": "evidence/replay-choir-last-shift/1352-op26-last-shift-debrief.png",
+      "bytes": 343210,
+      "sha256": "ef63f58113592f97a885f6b83d37cfa44fbb0ae6fae3f995795892c974308b84"
+    },
+    {
+      "capture": 1353,
+      "path": "evidence/replay-choir-last-shift/1353-op26-arc5-23-board.png",
+      "bytes": 179000,
+      "sha256": "193161b69878a6e4fae06f21ebc2c7021e4ad927b9df18cec58c19785d3ba027"
+    }
+  ]
+}
