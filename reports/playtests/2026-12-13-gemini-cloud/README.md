@@ -65,3 +65,10 @@ In Choir Cut, Quietus seated the ballast at BYPASS, which kept the western servi
 ## Calder Trench checkpoint
 
 The same Standard campaign has 27 recovered operations. Both Final Surveys, Calder Shut-In and The Human Gallery are complete. Beneath the Well was not credited: the first dive was lost and the cloud connection dropped during the retry. Files were recovered, but no browser state or final ending was verified after that disconnect. The verified save backup remains private. See the [route notes](run-02-replay-calder-well.md) and [13-capture public manifest](run-02-calder-well-evidence.json).
+
+
+## Campaign ending: MARKED
+
+Beneath the Well recovered at 05:46 with 86% hull and both drones aboard. END OF LINE recorded MARKED on the Shelf / Concealed / Service / Bypass route. The native credits played and the archive verified 28 recoveries. The playthrough stopped there. See the [ending report](run-02-marked-ending.md) and [21-capture evidence index](run-02-marked-ending-evidence.json).
+
+The 28-recovery hard save was verified in-game in the original cloud profile. The last verified private backup outside that profile is still the 27-recovery checkpoint. The ending evidence does not contain save data.

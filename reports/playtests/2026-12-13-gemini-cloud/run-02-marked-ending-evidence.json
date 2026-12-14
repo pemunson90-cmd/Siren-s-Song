@@ -1,0 +1,150 @@
+{
+  "format": "sirens-song-cloud-route-evidence-v1",
+  "ending": "MARKED",
+  "credits": 28,
+  "actual_completed_operation": 35,
+  "elapsed": "05:46",
+  "hull_pct": 86,
+  "life_support_pct": 62,
+  "air_remaining": "~6:17",
+  "path": [
+    "Shelf",
+    "Concealed",
+    "Service",
+    "Bypass"
+  ],
+  "software_commit": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "new_patch": null,
+  "contains_profile_or_actual_save": false,
+  "checkpoint": "Native Hard Save Slot 1, OP35/28; previously supported off-executor artifact verified at prior OP34/27. No ending save bytes included.",
+  "screenshot_allowlist": [
+    {
+      "path": "evidence/run-02-marked-ending/1635-op35-native-continue-verification.png",
+      "observation": "Same isolated native campaign: archive RECOVERED (27), before this completion.",
+      "bytes": 205022,
+      "sha256": "d5180a575634cc7ffbe597b6b0493faf29c9d26cfb374d840a8b97cd35341202"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1637-op35-native-replay-action.png",
+      "observation": "The previous uncredited active dive was actually present, with 29% hull and 4% air.",
+      "bytes": 206514,
+      "sha256": "a71cef52ab046729f127b1e30c3d2a73d016922ae3d385844226eb1f24a58bd7"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1660-op35-sluice-clear-low-damage.png",
+      "observation": "Feed Sluice genuinely completed and next native guidance became Casing Coupling.",
+      "bytes": 446975,
+      "sha256": "36c34af5d73d32196f572cb69b4f3cba0080d772ab5bf055b38d65900764baa6"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1671-op35-casing-secured.png",
+      "observation": "Completed Casing at 86% hull and about 9:00 air.",
+      "bytes": 453935,
+      "sha256": "ea890f64138a8358d720319b5fd0303dcb121d02fcc05d1b4da768792ed4631f"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1674-op35-middle-ping-ne-casing.png",
+      "observation": "High ping finds the junction and immediately prompts an S4 lock.",
+      "bytes": 452703,
+      "sha256": "6af4e8a36733ab9e32c3630af81a9a9d3cfbb6da3a4a24f0776b4f7625957ef7"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1679-op35-junction-shutter-preview.png",
+      "observation": "Actual Middle-band junction photo refusal explicitly asks for Deep.",
+      "bytes": 487591,
+      "sha256": "72372776c629591d80cec4237ba02579de80d546853c54f2df0e6566c3cfe5f6"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1689-op35-junction-exposure-result.png",
+      "observation": "Actual 62% B Deep junction exposure; next asks for Drill Feed Disconnect.",
+      "bytes": 455469,
+      "sha256": "3c62da5c4dad123dea24136382149f2e0e2054fb67284a4edf8074a037c544dd"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1693-op35-drill-low-ping.png",
+      "observation": "Low sonar revealed the west-side Drill Feed Disconnect.",
+      "bytes": 455518,
+      "sha256": "d258a2131280bdd78fc9f7df3c85051a7b799fd75dff33b096b00c8af2d15fb6"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1702-op35-drill-disconnect-result.png",
+      "observation": "Drill work secured and Calder West Collar armed.",
+      "bytes": 482615,
+      "sha256": "734d6a518087c2ce0aec51fa915b5333580f2610ba7b4510cf0a088a11aaf01a"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1705-op35-west-cold-front-return.png",
+      "observation": "Actual idle Middle Warden, 185 m from Quietus, on the west return lane.",
+      "bytes": 518964,
+      "sha256": "f95fca206345afa98508bd02e506e754f8c7952140aa4c1fa80b33e8420883ff"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1710-op35-southern-pass-withdrawal.png",
+      "observation": "Shallow route passed the south gap and moved west below the spur.",
+      "bytes": 467827,
+      "sha256": "460e5a36d1caf43a5aa09b1d0f705d34d5e3443ad1ba76c46ddf0abc3f0a4ab1"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1713-op35-west-collar-arrival.png",
+      "observation": "Exact STOP in the West Collar; native objective requires Middle at exit.",
+      "bytes": 469146,
+      "sha256": "66a61dfec0f18f776fabf1acf056f75fc23d0c535dbba21045827c3769370f24"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1716-op35-west-collar-recovery-result.png",
+      "observation": "Actual Trench Arc 6 departure card with recovery and final dive stats.",
+      "bytes": 51371,
+      "sha256": "d38e916bb84d55e9af6c4b56ee7d5729b20414ce61e7f327e801ee0f0d1b6892"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1717-op35-beneath-well-actual-debrief.png",
+      "observation": "END OF LINE first page: recovered people and evidence.",
+      "bytes": 412279,
+      "sha256": "7994dc0673942edcd0b489258cbf708552f9316cb0790c7d2a3889a2d758b2ea"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1720-ending-report-02.png",
+      "observation": "The actual named ending: FINAL ACCOUNT / MARKED and disclosure.",
+      "bytes": 410997,
+      "sha256": "d4da674c3278cdb2beca2a1eb578f2f03738ca16380a18486ffff0de1167c81f"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1725-ending-report-07.png",
+      "observation": "Actual recovered Bore photograph with 156 m range, surviving research and MARKED outcome.",
+      "bytes": 479799,
+      "sha256": "523504843e7ac81eeccbe1e431a340b0c67e512eba725a2f0fa9914c242d2125"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1726-ending-marked-final-stats.png",
+      "observation": "Explicit FORK OUTCOME / MARKED, final dive stats, and report navigation.",
+      "bytes": 419104,
+      "sha256": "4923d5210b79f6dc9d458b5a101cd99062dab7bd0e687a4e0730323282c146ec"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1727-ending-credits.png",
+      "observation": "Actual credits opened after End of Line.",
+      "bytes": 525500,
+      "sha256": "70fc53c79a8e618c1e539b3a281842fd62ae0cb0314c17b1c1e8eecf96c5f7a1"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1728-ending-return-from-credits.png",
+      "observation": "Native archive RECOVERED (28), ending review enabled, Deep Keel available only.",
+      "bytes": 183786,
+      "sha256": "4b8a7a6d16a40109049b0a9f6d07fc6a7fc1c5d87514b661979c0e9aa6359902"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1731-ending-native-hard-save-created.png",
+      "observation": "Native hard save committed: Op35, 28 recoveries; screenshot only, no save bytes.",
+      "bytes": 299534,
+      "sha256": "5770ba7ebc8778594749e6dd8d99f74b57abca235059a1cf0812b2102d97d0ca"
+    },
+    {
+      "path": "evidence/run-02-marked-ending/1733-ending-op35-credited-in-archive.png",
+      "observation": "Folded archive scroll visibly shows Op35 and Sorley's Boy as recovered.",
+      "bytes": 136419,
+      "sha256": "7c726a328349ac322223744cb5935ab9ce3c3ff9102ef2333ecc6330c8861bf9"
+    }
+  ],
+  "notes_sha256": "17c7b8c6de9e10ce758422f7c6e734aa902883709f6c0e9fcf4589738b4decc5"
+}
