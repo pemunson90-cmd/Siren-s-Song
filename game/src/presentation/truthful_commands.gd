@@ -170,14 +170,17 @@ static func local_reason(sim,c:Dictionary,band:int=-1)->String:
   elif c.has("pos"):why+=" / %dm away"%roundi(u.pos.distance_to(c.pos))
  return why
 
-static func work_band(info:Dictionary,c:Dictionary)->int:
- if not c.has("pos"):return -1
- var sites=info.get("sites",[]).duplicate()
- for key in ["load","artifact"]:
-  if not info.get(key,{}).is_empty():sites.append(info[key])
- for site in sites:
-  if site.has("band") and site.pos.distance_to(c.pos)<1.:return int(site.band)
- return -1
+static func choir_reason(sim,info:Dictionary,c:Dictionary,action:String)->String:
+ var why=local_reason(sim,c)
+ # This is the existing range detail, not a new bearing to unsighted work.
+ if action not in ["lock_a","lock_b","lock_c"] or " away" not in why:return why
+ for site in info.get("sites",[]):
+  if site.id!=action:continue
+  var offset:Vector2=site.pos-sim.units[sim.selected].pos
+  if not offset.is_zero_approx():
+   var compass=preload("res://src/presentation/compass.gd")
+   return why+" · BRG %03d"%compass.bearing(offset)
+ return why
 
 static func camera_busy(sim)->bool:
  var id=sim.selected
@@ -330,7 +333,7 @@ static func apply(hud)->void:
  var glass=sim.glass_context()
  for action in glass.get("actions",{}):hud.extra["glass_"+action].tooltip_text=local_reason(sim,glass.actions[action],int(glass.artifact.get("band",1)) if action=="recover" else 1)
  var choir=sim.choir_context()
- for action in choir.get("actions",{}):hud.extra["choir_"+action].tooltip_text=local_reason(sim,choir.actions[action],work_band(choir,choir.actions[action]))
+ for action in choir.get("actions",{}):hud.extra["choir_"+action].tooltip_text=choir_reason(sim,choir,choir.actions[action],action)
  if hud.subject.get("kind","")=="salvage":hud.extra.salvage.tooltip_text=local_reason(sim,sim.salvage_context(hud.subject.item),sim.Depth.cargo_band(sim,hud.subject.item))
  for pair in [["depth_up",-1],["depth_down",1]]:
   var why=depth_reason(sim,pair[1]);hud.extra[pair[0]].disabled=not why.is_empty();hud.extra[pair[0]].tooltip_text=why
