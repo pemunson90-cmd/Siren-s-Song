@@ -4,6 +4,7 @@ This branch is a standalone record and must not be merged. It does not replace t
 
 ## Read first
 
+- [Level-by-level design retrospective](design-retrospective.md): all 42 operations accounted for, played routes and difficulty, confusing mechanics, and design priorities.
 - [Historical run notebook](run-01-notebook.md): observed routes, failed attempts, recoveries, player friction and source findings.
 - [Machine-readable evidence](evidence.json): exact played build, reproducibility pins, observed coverage and hashes for retained screenshots.
 - [Retained screenshots](evidence/): the Cold Foundry repair and the rollback boundary. Later pre-rollback pictures that did not survive are not represented as files.
