@@ -1,0 +1,104 @@
+{
+  "run": "02",
+  "played_worker_source": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "published_equivalent": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "web_artifact_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "viewport_css_px": [
+    1092,
+    984
+  ],
+  "mode": "Standard",
+  "recovered_campaign_count": 27,
+  "credited_in_packet": [
+    31,
+    32,
+    33,
+    34
+  ],
+  "unresolved_operation": 35,
+  "last_verified_capture": 1632,
+  "ending_observed": false,
+  "private_backup_verified": true,
+  "save_published": false,
+  "private_evidence_capture_count": 54,
+  "captures": [
+    {
+      "capture_id": 1370,
+      "path": "evidence/run-02-calder-well/1370-op31-recovered-first-final-survey.png",
+      "bytes": 329118,
+      "sha256": "e79419e95e5d420fc12f586186cae4c618fedac2c64a6c897f5d6510ee080c26"
+    },
+    {
+      "capture_id": 1392,
+      "path": "evidence/run-02-calder-well/1392-op32-emergency-stop.png",
+      "bytes": 245840,
+      "sha256": "c770f9a629fcf93487909ea2ff2cd611affde170fb5ea925ec1afba40df33fdf"
+    },
+    {
+      "capture_id": 1400,
+      "path": "evidence/run-02-calder-well/1400-op32-recovered-survivor-record.png",
+      "bytes": 269426,
+      "sha256": "48245ab7bc028d780e277e83bd63744ba6ef4db3b69afe283856118ae83f953f"
+    },
+    {
+      "capture_id": 1420,
+      "path": "evidence/run-02-calder-well/1420-op33-real-drill-record.png",
+      "bytes": 375843,
+      "sha256": "b2f29baa6cb694e2195321332dd3cb51fe7fc0f55c9b1228e44e0e3abf61551d"
+    },
+    {
+      "capture_id": 1434,
+      "path": "evidence/run-02-calder-well/1434-op33-calder-debrief-or-ending.png",
+      "bytes": 254867,
+      "sha256": "70bde4010ceaf22e134c471b41da407dbb464539f77e77ca8a3a7dbc094891af"
+    },
+    {
+      "capture_id": 1449,
+      "path": "evidence/run-02-calder-well/1449-op34-glass-status-detail.png",
+      "bytes": 358107,
+      "sha256": "7822abec762c663c8f8bc68044b4af064325867ba17507c01847594aa6947d33"
+    },
+    {
+      "capture_id": 1458,
+      "path": "evidence/run-02-calder-well/1458-op34-glass-witness-film.png",
+      "bytes": 391762,
+      "sha256": "21ade23116d8fb4c1dfa5d3ad5dad7fc13ed94ea5581d674428e66d72b75410d"
+    },
+    {
+      "capture_id": 1482,
+      "path": "evidence/run-02-calder-well/1482-op34-recovered.png",
+      "bytes": 364743,
+      "sha256": "d8903e84007dd982c566db32029fd34d95d750503859ea4aeb51e1178cd40a48"
+    },
+    {
+      "capture_id": 1540,
+      "path": "evidence/run-02-calder-well/1540-op35-drill-west-approach.png",
+      "bytes": 348108,
+      "sha256": "991b6061918c12fe9ec59e151b04c6a7be719e5e07341251775d97f38aa6a9dd"
+    },
+    {
+      "capture_id": 1541,
+      "path": "evidence/run-02-calder-well/1541-op35-safe-board-27.png",
+      "bytes": 187142,
+      "sha256": "a92d86827be4ec7a00ea3bb67caf5cf283521cd433dcde2ba4eb375d60c427fc"
+    },
+    {
+      "capture_id": 1628,
+      "path": "evidence/run-02-calder-well/1628-op35-casing-after-feed-before-drill.png",
+      "bytes": 463942,
+      "sha256": "3a7770dbeebfe64626663b1bbcc0d7869f3bf04de3791159bd63b6c632ab6a6f"
+    },
+    {
+      "capture_id": 1629,
+      "path": "evidence/run-02-calder-well/1629-op35-casing-sequence-gate.png",
+      "bytes": 504719,
+      "sha256": "df30df5357857de3b4f41b8267898bb96d017414ff8a21213281a01b64fd3640"
+    },
+    {
+      "capture_id": 1632,
+      "path": "evidence/run-02-calder-well/1632-op35-middle-north-cap.png",
+      "bytes": 489514,
+      "sha256": "1442a2863d819be25abccddc23fd34ad594a369c3c7832f7eefc65272aa3a878"
+    }
+  ]
+}
