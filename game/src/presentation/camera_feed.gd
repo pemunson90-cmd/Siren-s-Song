@@ -69,6 +69,7 @@ static func acquisition_progress(state)->float:
 	return clampf(clock.elapsed/clock.duration,0,1) if clock.duration>0 else 0.
 func _ready() -> void:
 	clip_contents=true; mouse_filter=Control.MOUSE_FILTER_STOP
+	visibility_changed.connect(_retire_hidden_toggle)
 	footer_scroll=ScrollContainer.new();footer_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;add_child(footer_scroll)
 	footer_label=Label.new();footer_label.autowrap_mode=TextServer.AUTOWRAP_WORD;footer_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;footer_scroll.add_child(footer_label)
 	more_label=Label.new();more_label.mouse_filter=Control.MOUSE_FILTER_IGNORE;more_label.hide();add_child(more_label)
@@ -99,6 +100,11 @@ static func viewfinder_visible(state) -> bool:
 	if state==null:return false
 	if state.capture_unit>=0:return state.selected==state.capture_unit
 	return not Photo.preview(state,state.selected).is_empty()
+var toggle_seat=preload("res://src/presentation/retiring_control_seat.gd").new()
+func _retire_hidden_toggle() -> void:
+	if not is_visible_in_tree():
+		toggle_seat.update(Rect2())
+		toggle_rect=Rect2()
 var owned_pointers:Dictionary={}
 var owned_emulated_mouse:=false
 var details_touch=preload("res://src/presentation/touch_scroll.gd").new()
@@ -372,6 +378,10 @@ func _draw_quality(picture:Rect2,fs:int)->void:
 		draw_rect(Rect2(x,y+5,width,6),Color("25464b"))
 		draw_rect(Rect2(x,y+5,width*value,6),PHOSPHOR)
 func _draw() -> void:
+	toggle_rect=Rect2()
+	_paint_feed()
+	toggle_seat.update(Rect2(global_position+toggle_rect.position,toggle_rect.size))
+func _paint_feed() -> void:
 	if footer_scroll!=null:footer_scroll.hide()
 	if more_label!=null:more_label.hide()
 	_buttons=[]
