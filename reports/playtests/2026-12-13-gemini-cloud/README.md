@@ -58,3 +58,5 @@ In Hammerwake, Quietus opened Lock A before releasing the freight sled, then wit
 ## Iron Choir departure
 
 In Choir Cut, Quietus seated the ballast at BYPASS, which kept the western service route open in Last Shift. The east voyage delivered the sled but Quietus ran out of air. The west retry recovered both at full hull. The same campaign shows 23 recovered and continues to Final Survey. No final ending yet. See the [route notes](run-02-replay-choir-last-shift.md) and [33-capture evidence manifest](run-02-choir-last-shift-evidence.json).
+
+**Source-only follow-up (not rebuilt or runtime-tested):** [Choir Cut captures 1288 and 1293](run-02-replay-choir-last-shift.md) distinguish the socket where the ballast was seated from the recovery mouth where Quietus left. The patch reports placement, saved campaign commitment, and extraction separately; no mechanics or saved fields changed. Original patch: 4c937aca8e0ef8e92a648dbc760db9e187349cb2; published equivalent: 3ee0ecb49d92d40cfd21f9e58d19ff8eb64d736f.
