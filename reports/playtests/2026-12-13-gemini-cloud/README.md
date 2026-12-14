@@ -46,3 +46,5 @@ The service choice physically opened the central cut in Lantern Lock and carried
 Source-only follow-up at ecf58e43d630d7db86dd8acd616aef29319ed4e3 makes the existing current-branch choice primary while leaving Prism Grave available and Resume Dive first when a dive is in progress. Not rebuilt or played.
 
 Source-only camera copy at cd0a93c63cd7ed1ac68bfc2e7002aa5d7fc6df1f distinguishes the before-shot preview from an actual exposure. No change to film, noise, or capture rules. The fresh browser initially could not open the profile because the original browser still held it; the original board still showed all 19 credits. Play resumed in the original browser, without a restore or a new game.
+
+Source-only Web profile export at 5e05d557559f0fba0e5cdd6c1621859ea03c295f keeps the existing validated local file and requests a browser download. The played build saved only to browser-managed storage, with no ordinary download observed. The new code reports a request rather than guaranteeing it completed, and was not rebuilt or tested in the browser.
