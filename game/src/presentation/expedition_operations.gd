@@ -63,9 +63,12 @@ static func debrief(main)->bool:
   preload("res://src/presentation/economy_panel.gd").debrief_block(main) # WP-135: earned and spent right under the heading
   preload("res://src/presentation/witness_evacuation_view.gd").arrival(main)
   preload("res://src/presentation/warning_recipient_view.gd").arrival(main)
-  var consequence=preload("res://src/presentation/consequence_lines.gd").line(mission)
+  var lines=preload("res://src/presentation/consequence_lines.gd")
+  var committed_choir_choice=str(main.expedition.get("facts",{}).get("choir_choice",""))
+  var consequence=lines.line(mission,committed_choir_choice)
   if not consequence.is_empty():main._menu_text(consequence,20)
-  main._menu_text(mission.record,22)
+  # Choir Cut's standing record describes both options, not the recovered outcome.
+  if consequence.is_empty() or lines.choir_outcome(mission).is_empty():main._menu_text(mission.record,22)
   preload("res://src/presentation/archive/voice_feed.gd").debrief(main)
   var plant=preload("res://src/presentation/warning_chain_view.gd").debrief_text(main.sim)
   if not plant.is_empty():main._menu_text(plant,19)
