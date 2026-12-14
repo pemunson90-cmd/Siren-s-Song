@@ -1,0 +1,289 @@
+{
+  "date_utc": "2026-12-14",
+  "run": "02",
+  "milestone": "Iron Choir: Pressure Stair recovered",
+  "newly_cleared_operations": [
+    "23",
+    "24"
+  ],
+  "campaign_recovered_count": 21,
+  "current_branch_continuation": "Choir Cut",
+  "ending_observed": false,
+  "runtime": "Godot 4.6.3 Web",
+  "viewport_css_px": [
+    1092,
+    984
+  ],
+  "physical_fold_verified": false,
+  "exact_played_source_commit": "4f1e462e34ec68f0c5a4e543a19febbfb808f211",
+  "published_source_equivalent_commit": "05f43c9db6e51235a6770cc7ee56aa71ac8b7ad0",
+  "published_source_tree": "bdb1dae266243af58e3b924ac9b478a3e3c86f40",
+  "played_web_zip_sha256": "e7c905964572702c7fff2b0d16251885becbb32e5c99b30129a1d85caebeb520",
+  "save_published": false,
+  "receipts": [
+    {
+      "capture": 1121,
+      "path": "evidence/replay-hammerwake-stair/1121-op23-hammerwake-briefing.png",
+      "bytes": 88353,
+      "sha256": "3c67201c2545ff9daa1d2d45c280088d75f67bb76dd9ba7ffae5eccaa01fc97c"
+    },
+    {
+      "capture": 1122,
+      "path": "evidence/replay-hammerwake-stair/1122-op23-mission-brief.png",
+      "bytes": 157643,
+      "sha256": "6010444c21e87fe31748cfe41a381b89e480883e2941c7ad5e29d713c0ecec95"
+    },
+    {
+      "capture": 1124,
+      "path": "evidence/replay-hammerwake-stair/1124-op23-west-channel.png",
+      "bytes": 445581,
+      "sha256": "db412bc9ee2b97fcbf0aea4de570954c6f234adeac0a060269be6169714141b4"
+    },
+    {
+      "capture": 1127,
+      "path": "evidence/replay-hammerwake-stair/1127-op23-choir-work-choices.png",
+      "bytes": 417273,
+      "sha256": "5974126aa94e1585cfe22353e005f2706ea4761b67abbf0b8e9c1d8f0b6c2e7b"
+    },
+    {
+      "capture": 1131,
+      "path": "evidence/replay-hammerwake-stair/1131-op23-east-approach.png",
+      "bytes": 467073,
+      "sha256": "3e51c3dce3430103eb58c1927c3f684ac9091d921becc07c95fdc2ba038a2dc6"
+    },
+    {
+      "capture": 1134,
+      "path": "evidence/replay-hammerwake-stair/1134-op23-real-figure-photo.png",
+      "bytes": 454575,
+      "sha256": "a0dc1aeac854e8a2e4502aab57d48fdaa1d5ff56fdcf1ab6c267c8993c9be540"
+    },
+    {
+      "capture": 1140,
+      "path": "evidence/replay-hammerwake-stair/1140-op23-lock-a-result.png",
+      "bytes": 455535,
+      "sha256": "a90d04617fdad46c096286a17eee7f6c7351e5097a2dfb6bee04b64a0156312e"
+    },
+    {
+      "capture": 1147,
+      "path": "evidence/replay-hammerwake-stair/1147-op23-start-west-voyage.png",
+      "bytes": 453413,
+      "sha256": "8701ea85050e94b4fb51ddc68fa0fa455fff8390efcc6ffdbe72fe99f4bbeefc"
+    },
+    {
+      "capture": 1148,
+      "path": "evidence/replay-hammerwake-stair/1148-op23-freight-underway.png",
+      "bytes": 454070,
+      "sha256": "009878066180f8fa7ccbc2c6c966be233f2386d2a7cb1154989e25833087b8e3"
+    },
+    {
+      "capture": 1150,
+      "path": "evidence/replay-hammerwake-stair/1150-op23-escort-contact.png",
+      "bytes": 477705,
+      "sha256": "64a9b70389b20121bd28b3f5828748ec26ac5544ce95b5528a45025783f3bba6"
+    },
+    {
+      "capture": 1153,
+      "path": "evidence/replay-hammerwake-stair/1153-op23-gate-watch.png",
+      "bytes": 447995,
+      "sha256": "889aaf808aee7b83dee92678c6ac440178a23ab5b8d05a4a11bf796a0eda507f"
+    },
+    {
+      "capture": 1154,
+      "path": "evidence/replay-hammerwake-stair/1154-op23-sled-clears-lock.png",
+      "bytes": 448220,
+      "sha256": "7d693c9bfd82db23f80de07d58530f9176c293d7a0ddc740e59c708be04e5d9b"
+    },
+    {
+      "capture": 1155,
+      "path": "evidence/replay-hammerwake-stair/1155-op23-sled-arrival-observation.png",
+      "bytes": 446268,
+      "sha256": "2a8e90c20f1f3ea59337be86989d316104d877b3f4dfc2e205f55f4a8b58e980"
+    },
+    {
+      "capture": 1159,
+      "path": "evidence/replay-hammerwake-stair/1159-op23-south-stop.png",
+      "bytes": 109380,
+      "sha256": "1adfe50ac49f5fd64d298113b953a06b4d6f810fb08b387813269effbd89a290"
+    },
+    {
+      "capture": 1160,
+      "path": "evidence/replay-hammerwake-stair/1160-op23-recovery-result.png",
+      "bytes": 448767,
+      "sha256": "dd95f7a36d9b07197512e47c066303c6beec2cddc98c5415ff2898fce15def62"
+    },
+    {
+      "capture": 1161,
+      "path": "evidence/replay-hammerwake-stair/1161-op23-hammerwake-recovered.png",
+      "bytes": 409237,
+      "sha256": "cff13c25a1b356e0cd3676dec9e8b1015683df257ae646602ba7f6536898377f"
+    },
+    {
+      "capture": 1163,
+      "path": "evidence/replay-hammerwake-stair/1163-op23-20-credit-board.png",
+      "bytes": 158706,
+      "sha256": "2914a7b8b1faa489e446afd964223294981da6c6e9b44f3497354d6ff0b18caf"
+    },
+    {
+      "capture": 1168,
+      "path": "evidence/replay-hammerwake-stair/1168-op23-continue-20.png",
+      "bytes": 158706,
+      "sha256": "2914a7b8b1faa489e446afd964223294981da6c6e9b44f3497354d6ff0b18caf"
+    },
+    {
+      "capture": 1169,
+      "path": "evidence/replay-hammerwake-stair/1169-op24-pressure-stair-briefing.png",
+      "bytes": 128474,
+      "sha256": "1c5f0bc378c099c0257509ef9c5315c66b55a40bbfe2c6246d726d8cb3dc88e0"
+    },
+    {
+      "capture": 1173,
+      "path": "evidence/replay-hammerwake-stair/1173-op24-ab-depth.png",
+      "bytes": 418123,
+      "sha256": "649f7658af50861f88dd5e2a5ec31ab14b18fddb9ed94b35d0b2a2a72452a760"
+    },
+    {
+      "capture": 1176,
+      "path": "evidence/replay-hammerwake-stair/1176-op24-lamp-final.png",
+      "bytes": 445404,
+      "sha256": "0a6232abab405a19b05c1fd4df98e39d9db0fd1a182a92d6884aaf8bb83c08e1"
+    },
+    {
+      "capture": 1177,
+      "path": "evidence/replay-hammerwake-stair/1177-op24-lock-a-final-requirement.png",
+      "bytes": 443430,
+      "sha256": "7e6c7d922e7f3377db1a4cd897d8b2a13b2ee8175201f8668eaeaf799d5c742e"
+    },
+    {
+      "capture": 1178,
+      "path": "evidence/replay-hammerwake-stair/1178-op24-audible-work.png",
+      "bytes": 467097,
+      "sha256": "27071bdf6afe5f6ce81a9c13f864b9ba3f68a877278d5d57dc698b27df2e297c"
+    },
+    {
+      "capture": 1180,
+      "path": "evidence/replay-hammerwake-stair/1180-op24-lock-a-open.png",
+      "bytes": 457371,
+      "sha256": "fac4a9635f06ea95c5409a6fb2467a3337bc31e46713c8f39eaad26ceec2d681"
+    },
+    {
+      "capture": 1181,
+      "path": "evidence/replay-hammerwake-stair/1181-op24-west-escape.png",
+      "bytes": 460268,
+      "sha256": "938e781b28ce9cf28817b01719cc32f01de456b5eb7fc33dd367ca9d77031fea"
+    },
+    {
+      "capture": 1184,
+      "path": "evidence/replay-hammerwake-stair/1184-op24-center-gate-plan.png",
+      "bytes": 96601,
+      "sha256": "f644a20c6c41d6cc15c54a04d197fa91c9af1419fd2c5b1db2952d18638b21fb"
+    },
+    {
+      "capture": 1186,
+      "path": "evidence/replay-hammerwake-stair/1186-op24-above-first-gate.png",
+      "bytes": 457750,
+      "sha256": "0cf48cfe7000ee27e36c6e5a2845a8e30b90d49c4a0a8ec91f7efbfcbff9e466"
+    },
+    {
+      "capture": 1195,
+      "path": "evidence/replay-hammerwake-stair/1195-op24-shallow-soundings.png",
+      "bytes": 420649,
+      "sha256": "758a9695251cf73aa183b7ef929b420ea9fab60eff15a0cc5f24875887ebe5d8"
+    },
+    {
+      "capture": 1197,
+      "path": "evidence/replay-hammerwake-stair/1197-op24-lock-b-range-directionless.png",
+      "bytes": 384956,
+      "sha256": "648ca57e33133da617697bc9f9e75e9177b6676bd27119c30aa11d51dda19f78"
+    },
+    {
+      "capture": 1198,
+      "path": "evidence/replay-hammerwake-stair/1198-op24-west-shallow-gate-search.png",
+      "bytes": 420506,
+      "sha256": "b24c82adcf80a65406297614416c43b325d0c5399c4406e47f2f720363c40d86"
+    },
+    {
+      "capture": 1201,
+      "path": "evidence/replay-hammerwake-stair/1201-op24-ready-b.png",
+      "bytes": 385894,
+      "sha256": "15d244c34503daf9dc6f9c6a230cc34a2e45b50205e4fc4ae7168530de7e9972"
+    },
+    {
+      "capture": 1203,
+      "path": "evidence/replay-hammerwake-stair/1203-op24-b-open.png",
+      "bytes": 419879,
+      "sha256": "9e28949db22c0dbeaa285bf7b5633e93c1af62870ba4619d7e18a181af06a6ea"
+    },
+    {
+      "capture": 1204,
+      "path": "evidence/replay-hammerwake-stair/1204-op24-through-lock-b.png",
+      "bytes": 420028,
+      "sha256": "adaa6d646e257de6ecb6a4860d1a04b5861828e391eedfdffd6a6bdea554ca56"
+    },
+    {
+      "capture": 1210,
+      "path": "evidence/replay-hammerwake-stair/1210-op24-deep-pocket.png",
+      "bytes": 416358,
+      "sha256": "04e12bed99c33b47552afbab0300c639ef507ab1032cb626f4908a0702f34755"
+    },
+    {
+      "capture": 1215,
+      "path": "evidence/replay-hammerwake-stair/1215-op24-lock-c-distance.png",
+      "bytes": 400088,
+      "sha256": "4e7a999757362b2201c0aed369f9b4264095e7d1530ade03c6c3eb3f25b96094"
+    },
+    {
+      "capture": 1216,
+      "path": "evidence/replay-hammerwake-stair/1216-op24-east-third-wall.png",
+      "bytes": 425579,
+      "sha256": "55a4c7c4b230f0212243183f3a46d07e762f2a19773254e364696ef932c3dddb"
+    },
+    {
+      "capture": 1218,
+      "path": "evidence/replay-hammerwake-stair/1218-op24-c-local-action-picker.png",
+      "bytes": 397345,
+      "sha256": "170c6ff29d21aca5f7a16bb0f731783385e7f25aa6d38216968ff7806b168629"
+    },
+    {
+      "capture": 1220,
+      "path": "evidence/replay-hammerwake-stair/1220-op24-deep-work-progress.png",
+      "bytes": 428240,
+      "sha256": "9f65ecc32a36909ceb1de67eacc03dcd91f9979f35adb37523cf88c019c7f957"
+    },
+    {
+      "capture": 1221,
+      "path": "evidence/replay-hammerwake-stair/1221-op24-lock-stack-open.png",
+      "bytes": 431569,
+      "sha256": "e019d723f94ffcbb9da79b69c560bcd023a7db08e6cc47f5fddf87885969e4c2"
+    },
+    {
+      "capture": 1224,
+      "path": "evidence/replay-hammerwake-stair/1224-op24-via-first-gate.png",
+      "bytes": 441979,
+      "sha256": "a254d985bfddcd94d96619faf8b6e36104a98a6d3cbce20912a99513275dfe53"
+    },
+    {
+      "capture": 1226,
+      "path": "evidence/replay-hammerwake-stair/1226-op24-quietus-exact-stop.png",
+      "bytes": 105111,
+      "sha256": "dc1799e3bb0b8ee511ba2590d782ea38d78108481cb2376f2ea63646f55be648"
+    },
+    {
+      "capture": 1227,
+      "path": "evidence/replay-hammerwake-stair/1227-op24-recovered.png",
+      "bytes": 446887,
+      "sha256": "5063833addf1a200d8ee3aed82f0aa9a0687d4243d696594fff828799c2453f4"
+    },
+    {
+      "capture": 1230,
+      "path": "evidence/replay-hammerwake-stair/1230-op24-pressure-stair-debrief.png",
+      "bytes": 344946,
+      "sha256": "11841316fece2e7c4378436e42109ee7ee3e72ab7e2896617b6616be97208582"
+    },
+    {
+      "capture": 1231,
+      "path": "evidence/replay-hammerwake-stair/1231-op24-21-credit-board.png",
+      "bytes": 167330,
+      "sha256": "7a023850de3717fc6aef1ef4ca52f51896b9e2058034774d2bcbb13493dbe7a9"
+    }
+  ]
+}
