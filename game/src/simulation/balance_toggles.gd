@@ -22,7 +22,21 @@ const STARTER_DRONE_ARRAY="test_starter_drone_array" # Gemini: drone survey arra
 const FREE_REFITS="test_free_refits"             # Gemini: refits free on Standard and Accessible
 const WIDE_EXPEDITIONS="test_wide_expeditions"   # Gemini: expeditions draw from 4 regions
 const LOUD_SIREN_CUES="test_loud_siren_cues"     # Gemini: Siren role cues louder, fade with distance, 8 voices
-const KEYS=[SIGHT_BY_SPEED,SLOW_SILENT,NO_LOCK_SILENT,MERGE_PAUSES,NO_FORCED_PAUSES,PHOTO_GRADE_BONUS,STARTER_DRONE_ARRAY,FREE_REFITS,WIDE_EXPEDITIONS,LOUD_SIREN_CUES]
+# Pat, 14 Dec 2026, 10:16 PM ET ("All four", option 3: the Dec 10 review's waiting design calls as Options switches).
+# Each is a call from docs review SIRENS_SONG_REVIEW_20261210.md Part 1; off is the game as it was on main.
+# See docs/MODULES.md "Design call toggles".
+const WHEEL_RUNS_TIME="test_wheel_runs_time"       # Trial rule 1 off: an open wheel or panel no longer holds dive time
+const FIRST_DIVE_4S="test_first_dive_4s"           # Trial rule 2 off: the first Campaign dive gets the same 4 s lock warning
+const SURVEY_HUNT="test_survey_hunt"               # N-2: a survey sweep raises Hunt a little instead of a loud noise
+const ARC5_FORK="test_arc5_fork"                   # Arc 5: the Confluence channel decides which optional Iron Choir ops open
+const RILL_LINE="test_rill_line"                   # Endings: the Iron Choir people and plant choices say whether Rill's shift was counted
+const SORLEY_KNOWN_LINE="test_sorley_known_line"   # Endings: the Sorley line only for a player who has heard of him
+const SORLEY_LATER_CHARTS="test_sorley_later_charts" # Sorley's charts also cover Glass Reach ops 17 to 19
+const ROCK_BUZZ="test_rock_buzz"                   # The rock and ramming warnings also vibrate
+const EMP_CARD_DEPTH="test_emp_card_depth"         # The lock card offers EMP only when the pulse would reach across depth
+const OP5_VARY="test_op5_vary"                     # Op 05 Sirens start their patrol circuits at a random point each dive
+const DESIGN_KEYS=[WHEEL_RUNS_TIME,FIRST_DIVE_4S,SURVEY_HUNT,ARC5_FORK,RILL_LINE,SORLEY_KNOWN_LINE,SORLEY_LATER_CHARTS,ROCK_BUZZ,EMP_CARD_DEPTH,OP5_VARY]
+const KEYS=[SIGHT_BY_SPEED,SLOW_SILENT,NO_LOCK_SILENT,MERGE_PAUSES,NO_FORCED_PAUSES,PHOTO_GRADE_BONUS,STARTER_DRONE_ARRAY,FREE_REFITS,WIDE_EXPEDITIONS,LOUD_SIREN_CUES,WHEEL_RUNS_TIME,FIRST_DIVE_4S,SURVEY_HUNT,ARC5_FORK,RILL_LINE,SORLEY_KNOWN_LINE,SORLEY_LATER_CHARTS,ROCK_BUZZ,EMP_CARD_DEPTH,OP5_VARY]
 # Choices (int settings). 0 is the game as it was on main.
 const SHELF_MAPS="test_shelf_maps"   # 0 original 1600x960 Shelf, 1 Codex (all six enlarged), 2 Gemini (ops 1, 3-6 enlarged)
 const DIVE_LAYOUT="test_dive_layout" # 0 original, 1 Codex Fold 7 rails, 2 Gemini bottom dock

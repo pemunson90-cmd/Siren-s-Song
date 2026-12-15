@@ -402,6 +402,11 @@ func _balance_rows() -> void:
 		var pick := clampi(int(values.get(row[0], 0)), 0, names.size() - 1)
 		_button("%s: %s" % [row[1], names[pick]], func(): _set_value(row[0], (pick + 1) % names.size()); _settings_screen(), "setting_" + row[0])
 		_text(row[2][pick], 14)
+	# Pat, 14 Dec 2026, 10:16 PM ET ("All four", option 3): the Dec 10 review's design calls.
+	_text(Depth.DESIGN_NOTE, 14)
+	for row in Depth.DESIGN_TOGGLES:
+		_toggle_row(row[0], row[1])
+		_text(row[2], 14)
 func _toggle_row(key: String, label: String) -> void:
 	_button("%s: %s" % [label, "ON" if values[key] else "OFF"], func(): _set_value(key, not values[key]); _settings_screen(), "setting_" + key)
 func _toggle_mute()->void:

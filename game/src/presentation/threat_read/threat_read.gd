@@ -147,7 +147,11 @@ static func move_list(sim,craft:int,siren_pos:Vector2,siren_id:int=-1)->Array:
 	# WP-137 (Pat, 15 Nov 2026): offered only when a drop point in reach would draw the locking Siren off (siren_id from the row).
 	if decoys>0 and (siren_id<0 or sim.decoy_lock_point(craft,siren_id)!=Vector2.INF):moves.append({"order":"decoy","label":Table.TEXT.move_count%[_tool_word("decoy"),decoys]})
 	var pulses:int=_charges(sim,craft,"emp")
-	if pulses>0 and u.pos.distance_to(siren_pos)<=Tuning.EMP_RADIUS:moves.append({"order":"emp","label":Table.TEXT.move_count%[_tool_word("emp"),pulses]})
+	# Pat, 14 Dec 2026, 10:16 PM ET (option 3; review item 9 "the lock card's EMP offer ignores depth"): with LOCK CARD
+	# EMP COUNTS DEPTH on, the card uses the same reach the pulse does (weapon_orders.gd). Off is the game as it was.
+	var reach:float=Tuning.EMP_RADIUS
+	if siren_id>=0 and siren_id<sim.sirens.size() and preload("res://src/simulation/balance_toggles.gd").on("test_emp_card_depth"):reach*=sim.Depth.transmission(u,sim.sirens[siren_id])
+	if pulses>0 and u.pos.distance_to(siren_pos)<=reach:moves.append({"order":"emp","label":Table.TEXT.move_count%[_tool_word("emp"),pulses]})
 	return moves
 # A tool's name as the card writes it: the tool table's own name (equipment/field_tools.gd), in capitals.
 static func _tool_word(id:String)->String:

@@ -20,6 +20,9 @@ const RELAY_REPLAY_TIME = 3.0
 const RECON_TIME = 8.0
 const RECON_NOISE = 1100
 const RECON_NOISE_TIME = 2.0
+# Hunt added by a survey sweep when Settings > BALANCE TESTS "SURVEY SWEEP RAISES HUNT" is on (Pat, 14 Dec 2026,
+# option 3; review N-2 "a small Hunt rise"). AI-DESIGNED: under active sonar's 5. Pat's to tune.
+const SURVEY_HUNT = 2.0
 
 # Drive readout values, unchanged.
 const DRONE_QUIET_SPEED = 42

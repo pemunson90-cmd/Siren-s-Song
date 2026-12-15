@@ -32,6 +32,11 @@ static func campaign_resolve(progress:Dictionary)->Dictionary:
  var seed=facts.get("confluence_route","")
  var channel=late_channel(facts,seed)
  var result=resolve(progress,channel)
+ # Pat, 14 Dec 2026, 10:16 PM ET (option 3; review item 4, the story draft's Rill shift): with RILL'S SHIFT IN THE
+ # ENDING on, the ending says what became of Rill's crew from Names in the Bell. Not a vote. AI-DESIGNED wording, Pat's to rewrite.
+ if preload("res://src/simulation/balance_toggles.gd").on("test_rill_line"):
+  var people=facts.get("choir_people","");var plant=facts.get("choir_plant","")
+  result.story+=(" Rill counted his shift out at the service berth, all but the crew left running the plant." if plant=="reconnect" else " Rill counted his whole shift out at the service berth.") if people=="landed" else " Rill's count was never finished."
  if channel!=seed:
   # Causes: glass_choice service/sever, choir_choice bypass/isolate,
   # choir_plant reconnect/dismantle vote overt/concealed in LATE_CHANNEL_FACTS.
@@ -78,6 +83,9 @@ static func resolve(progress:Dictionary,channel:String="")->Dictionary:
    result.outcome="Everyone out. The water is closed to Quietus."
    result.story=first+"The call had gone out on a military post's channel. Brannock took every survivor aboard. The Sirens registered Quietus as a threat, and Quietus cannot dive near them again."
  var sorley=preload("res://src/campaign/sorley_rescue.gd").line(progress)
+ # Pat, 14 Dec 2026, 10:16 PM ET (option 3; review Sorley line): with SORLEY LINE ONLY IF YOU HEARD OF HIM on, an
+ # ending names Sorley's boy only when the player heard of him (the same test the ledger uses). Off is the game as it was.
+ if preload("res://src/simulation/balance_toggles.gd").on("test_sorley_known_line") and not preload("res://src/campaign/sorley_rescue.gd").known(progress):sorley=""
  if not sorley.is_empty():result.story+=" "+sorley
  return result
 
