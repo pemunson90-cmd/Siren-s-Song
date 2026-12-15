@@ -14,6 +14,7 @@ Steps, in order:
   nav:x,y[@speed[/maxsec]]  sail the selected craft there, replotting round rock as it is charted
   b:<band>        change depth band (shallow, middle, deep), sending anyway into uncharted water, and wait out the change
   s               print the readout only
+  L               print the job buttons on the order wheel and on charted objects
   S               print the whole state
 The full reply to every request goes to logs/LOG.jsonl through bot.py.
 """
@@ -307,6 +308,13 @@ def main():
                 print("   MSG", short(m, 200))
         elif kind == "s":
             readout(bot.send(session, log, {"command": "state"}))
+        elif kind == "L":
+            st = bot.send(session, log, {"command": "state"})
+            print("LOOK strip:", [short(x, 200) for x in st.get("strip", [])[-2:]])
+            for pg in st.get("controls", []):
+                if pg["page"] not in ("craft", "route", "acoustics", "tools"):
+                    print("  WHEEL", pg["name"], [(c["label"], c["enabled"], c.get("reason", "")[:100]) for c in pg["controls"] if c["label"] not in ("STATUS",) and not c["label"].startswith(("\u2191", "\u2193"))])
+            print("  OBJECT BUTTONS", short(st.get("object_controls"), 500))
         elif kind == "S":
             print(json.dumps(bot.send(session, log, {"command": "state"}), indent=1))
 

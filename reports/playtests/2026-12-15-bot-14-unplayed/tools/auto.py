@@ -34,6 +34,8 @@ def stuck(why, st=None):
     print("AUTO STOPS:", why); play.readout(st or S()); sys.exit(0)
 
 st = S()
+if st.get("screen") != "mission":
+    play.readout(st); sys.exit(0)
 for ob in [o for o in st["objectives"] if not o.get("optional")]:
     i = ob["index"]
     cur = lambda s: [o for o in s["objectives"] if o["index"] == i][0]
