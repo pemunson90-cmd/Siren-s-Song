@@ -1,6 +1,6 @@
 # Bot run of the 14 unplayed missions
 
-**Result: 13 of 14 missions finished. Mission 14, The Open Warning, was lost twice and is not finished.**
+**Result: all 14 missions can be finished. 13 finished in the first run. Mission 14, The Open Warning, was lost twice by the exposed course and finished on a third try by the sheltered course.**
 
 ## Provenance
 
@@ -9,7 +9,8 @@
 - **Logging rule:** the owner, 13 Dec 2026 12:03 AM ET: "When you're doing sims, there's no reason not to log everything." Every run is logged in full in `logs/`.
 - **Game played:** main at commit `8429254`, default settings, every BALANCE TESTS switch off.
 - **Run:** 15 Dec 2026, about 12:10 PM to 12:43 PM ET, on a cloud machine with no screen.
-- **Branch:** `claude/bot-run-14-unplayed-20261215`. Commits `ee05771`, `eb2ef85` and the commit that adds this report (the branch tip). Nothing merged, no PR, no game file changed, no fixes built.
+- **Third try at mission 14:** the owner, 15 Dec 2026 1:13 PM ET: "Yes", in answer to an offer of mission 14's sheltered course or another job. The main channel read that as both. Played about 1:16 PM ET, same game commit, same rules.
+- **Branch:** `claude/bot-run-14-unplayed-20261215`. Commits `ee05771`, `eb2ef85`, `04eff15` (first report) and the commit that adds the third try (the branch tip). Nothing merged, no PR, no game file changed, no fixes built.
 - **Which 14:** the missions the 13 Dec playthrough on `work/lilith-cloud-playthrough-20261213` never reached.
 
 ## What to know before reading the results
@@ -25,7 +26,7 @@
 |---|---|---|---|---|---|
 | 08 | Deep Rendezvous | 1 | Finished | 2:18 | 100% |
 | 10 | Wake Crossing | 2 | Try 1 abandoned, try 2 finished | 1:09 | 100% |
-| 14 | The Open Warning | 2 | **Lost twice** | 4:49 and 4:06 | n/a |
+| 14 | The Open Warning | 3 | **Lost twice**, try 3 finished | 2:20 | 73% |
 | 21 | Prism Grave | 1 | Finished | 3:14 | 45% |
 | 22 | Range Locker | 1 | Finished | 6:31 | 100% |
 | 27 | The Cold Hammer | 2 | Try 1 lost, try 2 finished | 2:52 | 52% |
@@ -38,7 +39,7 @@
 | 40 | Shelf Thread | 2 | Finished both times | 1:24 | 100% |
 | 41 | Confluence Survey | 1 | Finished | 2:24 | 65% |
 
-No crash, no frozen screen and no error in the game's own output in any of the 19 runs.
+No crash, no frozen screen and no error in the game's own output in any of the 20 runs.
 
 ## What broke, stalled or dragged
 
@@ -51,7 +52,7 @@ This happened in six missions. The screen says the record is secured, the bot sa
 - **14 The Open Warning.** Three visits to the recovery point, three different new steps (see section 2).
 - **21 Prism Grave, 22 Range Locker, 36 Deep Keel.** After the record is filed the screen says "RECORDS 1 / 1" and "Record secured. Continue the survey." Only at the recovery point does it say to find the material and winch it, "(not on the chart yet)".
 
-### 2. Mission 14, The Open Warning: not finished
+### 2. Mission 14, The Open Warning: lost twice, finished on the third try
 
 **Try 1, lost at 4:49.**
 - The bot sent the warning and recorded the pickup account. The counter read "RECORDS 2 / 2". The recovery point stayed shut: "locate LOCAL WARNING ACKNOWLEDGEMENT first".
@@ -63,7 +64,13 @@ This happened in six missions. The screen says the record is secured, the bot sa
 - The bot did the steps in the order it had learned and chose the EXPOSED course, the only one of the two that was lit.
 - 56 seconds later: "Warning recipient destroyed · the passage failed · retry the operation". The mission ended there.
 
-**Not tried:** the SHELTERED course. Its button says "Open the service gate first". The gate has no chart mark.
+**Try 3, finished at 2:20, hull 73%.** Added 15 Dec 2026 about 1:20 PM ET.
+- The bot sent the warning, recorded the reply, opened the service gate, chose the SHELTERED course, recorded the pickup account and recovered. The recipient arrived: "Recipient arrival received at pickup · recover Quietus".
+- **The gate has no chart mark.** Its button only appears once the submarine is near the reply's source, and says "Reach service release within 60m / 124m away". The bot found it from two of those distances. It sits about 60 m north of the reply's source.
+- **The submarine was hit three times by another hull at low speed** (5%, 6% and 3% of the hull): once on the way to the gate, once a second after the course was chosen, and once near the pickup. No Siren had locked on at any of those moments.
+- **The hull dropped from 86% to 73% in the last 8 seconds** with nothing in the message feed. This mission's end screen is a story screen and shows no damage list.
+- The guard beside the recovery point did not lock on in this try. The bot spent about 10 seconds there, against three visits in try 1.
+- The first press of the transmit button was refused again for aiming at the far-off optional target, the same as in try 2.
 
 ### 3. Hull damage the game does not explain
 
@@ -103,7 +110,6 @@ This happened in six missions. The screen says the record is secured, the bot sa
 
 ## What is left
 
-- Mission 14 by the SHELTERED course.
 - The second way through mission 30.
 - Everything listed under "Not covered" above.
 
