@@ -60,6 +60,7 @@ var unit_buttons: Array=[]
 var order_buttons: Dictionary={}
 var menu: PanelContainer
 var panel_box: VBoxContainer
+var menu_scroll_insets:MarginContainer
 var screen := "menu":
 	set(value):
 		screen = value
@@ -143,7 +144,7 @@ func _ready() -> void:
 	status_label=_label(hud,"",17)
 	log_label=_label(hud,"",16)
 	detail_label=_label(hud,"",16); detail_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	pause_button=_button(hud,"▶  RESUME",_pause)
+	pause_button=_button(hud,"RESUME",_pause)
 	for i in 3:
 		var id=i
 		unit_buttons.append(_button(hud,Names.UNIT_NAMES[i],func(): _order("select",{"unit":id})))
@@ -178,9 +179,13 @@ func _ready() -> void:
 	scroll_report_timer=Timer.new(); scroll_report_timer.one_shot=true; scroll_report_timer.wait_time=0.15; add_child(scroll_report_timer)
 	scroll_report_timer.timeout.connect(_report_targets)
 	scroll.get_v_scroll_bar().value_changed.connect(func(_value): scroll_report_timer.start())
-	panel_box=VBoxContainer.new(); panel_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL; panel_box.add_theme_constant_override("separation",14); scroll.add_child(panel_box)
+	menu_scroll_insets=MarginContainer.new();menu_scroll_insets.name="MenuScrollInsets"
+	menu_scroll_insets.size_flags_horizontal=Control.SIZE_EXPAND_FILL;scroll.add_child(menu_scroll_insets)
+	panel_box=VBoxContainer.new(); panel_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL; panel_box.add_theme_constant_override("separation",14); menu_scroll_insets.add_child(panel_box)
 	# WP-111: a fade and a "MORE BELOW" chip over the bottom edge while the menu text runs on below the screen.
 	preload("res://src/presentation/scroll_cue.gd").install(self,scroll)
+	var debrief_edges=preload("res://src/presentation/debrief_scroll_edges.gd").new()
+	debrief_edges.host=self;debrief_edges.source=scroll;add_child(debrief_edges)
 	menu_footer=HFlowContainer.new(); menu_footer.add_theme_constant_override("h_separation",12); menu_footer.add_theme_constant_override("v_separation",12); stack.add_child(menu_footer); menu_footer.hide()
 	route_editor=preload("res://src/presentation/route_program_panel.gd").new(); add_child(route_editor)
 	sound=Soundscape.new(); add_child(sound)
@@ -270,6 +275,12 @@ func _layout(cancel_gesture:bool=true) -> void:
 		panel_width=minf(panel_width,size.x-preload("res://src/presentation/layout_metrics.gd").MENU_MARGIN)  # WP-96: never wider than the screen less its margin
 		menu.position=Vector2((size.x-panel_width)/2,24); menu.size=Vector2(panel_width,size.y-48)
 		if screen=="reference" and get_meta("launch_costs_open",false):menu.position=Vector2(16,16);menu.size=size-Vector2(32,32)
+		var debrief_open:bool=screen=="debrief"
+		menu_scroll_insets.add_theme_constant_override("margin_right",16 if debrief_open else 0)
+		menu_scroll_insets.add_theme_constant_override("margin_top",12 if debrief_open else 0)
+		menu_scroll_insets.add_theme_constant_override("margin_bottom",12 if debrief_open else 0)
+		var photo_pair=panel_box.get_node_or_null("DebriefPhotoPair")
+		if photo_pair!=null:photo_pair.vertical=size.x<size.y
 		if archive_status_text!=null:archive_status_text.add_theme_font_size_override("font_size",maxi(17,roundi(h*.26*FrontendSettings.text_scale())))
 		for button in menu.find_children("*","Button",true,false):
 			button.custom_minimum_size.y=preload("res://src/presentation/layout_metrics.gd").dense_height(h) if button.has_meta("dense_height") else h; button.add_theme_font_size_override("font_size",maxi(17,roundi(h*0.29*FrontendSettings.text_scale())))
@@ -317,6 +328,10 @@ func _start_mission(index: int) -> void:
 func _primary_action() -> void:
 	if decoy_armed or knock_armed:
 		decoy_armed=false;knock_armed=false;map_gesture.cancel();knock_press.clear();sim.message="Targeting cancelled";_refresh();return
+	# An explicit LISTEN order must never dispatch the craft's auto-framed PHOTO.
+	var receiver:int=mission_hud.object_receiver_index() if mission_hud!=null else -1
+	if receiver>=0:
+		_order("camera",{"receiver":receiver});return
 	# 119: an unfinished chosen task is never swapped for another optional job.
 	var held=WorkTaskView.held_reason(sim,mission_hud.task) if mission_hud!=null else ""
 	if not held.is_empty():mission_hud.task_result={"owner":WorkTaskView.NAMES[sim.selected],"ok":false,"text":held};_refresh();return
@@ -775,7 +790,7 @@ func _report_targets() -> void:
 				ReleaseControls.debug_print(["SS_TARGET role_decoy center=",roundi(mapped.x),",",roundi(mapped.y)," viewport=",roundi(get_viewport_rect().size.x),",",roundi(get_viewport_rect().size.y)])
 		if mission_index==4:
 			for action in {"role_observer":Vector2(640,850),"role_home":Vector2(140,800)}:
-				var world:Vector2={"role_observer":Vector2(640,850),"role_home":Vector2(140,800)}[action]
+				var world:Vector2=preload("res://src/campaign/shelf_map.gd").world_point(sim.mission,{"role_observer":Vector2(640,850),"role_home":Vector2(140,800)}[action])
 				var mapped=ocean.global_position+ocean.world_offset+world*ocean.world_scale
 				ReleaseControls.debug_print(["SS_TARGET ",action," center=",roundi(mapped.x),",",roundi(mapped.y)," viewport=",roundi(get_viewport_rect().size.x),",",roundi(get_viewport_rect().size.y)])
 

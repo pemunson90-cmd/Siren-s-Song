@@ -32,9 +32,10 @@ static func context(sim,action:String,id:int=-1)->Dictionary:
  elif not u.alive:result.reason="Craft lost"
  elif action=="recover" and sim.ModuleRecovery.carried(sim,id)>=sim.ModuleRecovery.capacity(sim,id):result.reason=sim.ModuleRecovery.full_reason(sim,id,"No free cargo place · material needs one")
  elif busy(sim,id):result.active=true;result.elapsed=state.jobs[id].elapsed;result.reason="Industrial work in progress"
- elif u.band!=band or not u.transition.is_empty():result.reason="Settle at the work's physical depth"
- elif u.pos.distance_to(result.pos)>60 or not sim.Depth.clear(sim,u.pos,result.pos,u.band):result.reason="Reach within60m through clear local water"
- elif u.vel.length()>=2:result.reason="Settle below2m/s"
+ elif not u.transition.is_empty():result.reason="Finish changing depth / %.1fs"%u.transition.remaining
+ elif u.band!=band:result.reason="Needs "+sim.Depth.NAMES[band]
+ elif u.pos.distance_to(result.pos)>60 or not sim.Depth.clear(sim,u.pos,result.pos,u.band):result.reason="Reach within 60m through clear local water"
+ elif u.vel.length()>=2:result.reason="Settle below 2m/s"
  elif not sim.captures[id].is_empty() or not sim.module_recovery_status().jobs[id].is_empty() or sim.Glass.busy(sim,id) or sim.Witness.busy(sim,id) or sim.Delivery.busy(sim,id):result.reason="Finish this craft's other local work"
  elif action=="attach" and (load.state not in ["moored","free"] or (id!=0 and not yoke(sim,id))):result.reason="Bare Quietus or this drone's fitted traction yoke required"
  elif action=="release" and not towing(sim,id):result.reason="This craft has no attached load"

@@ -138,3 +138,21 @@ Use an existing switch first. A switch is not a save migration: retain optional-
 The source-known014 challenge/040 photo journeys are evidence, not extra production modules. No full campaign, blind-player, phone or human acceptance is implied by this index.
 
 081 extends the existing A11Y1 palette helpers into chart/render and warning consumers; no new module or save seam. Reduced motion/high contrast reuse their existing settings independently of `cue_table.ENABLED`; turn all three chart settings off for exact standard drawing. Named checks extend `a11y_cues_tests` (`cue_tests.gd`); optional `--chart-render` exercises Compatibility.
+
+## Playtest and Fold 7 toggles
+
+Added 2026-12-15 by Claude on Pat's ruling of 14 Dec 2026, 9:17 PM ET: "Cant we do 1 and 2 with toggles in options where they differ?" Sources: `codex/sirens-fold7-hud-20261211` (Codex, 11 Dec) and `work/lilith-cloud-playthrough-20261213` (Gemini 12 Dec, Lilith Dot 13 to 14 Dec). Keys live in `game/src/simulation/balance_toggles.gd`; rows and hints in `settings_depth.gd`; defaults in `settings_store.gd`. Off, and ORIGINAL on the two choices, is main's game.
+
+| Setting | What it changes | Where |
+|---|---|---|
+| NO FORCED PAUSES (GEMINI) | A new lock or a blocked leg no longer pauses the dive by itself; the primer and Field Manual follow | `trial_rules.gd`, `onboarding_text.gd` |
+| PHOTO GRADE BONUS SALVAGE (GEMINI) | First win: grade A pays 2 scrap and 1 alloy, grade B 1 scrap | `economy_table.gd`, `economy.gd`, `photo_pay.gd` |
+| STARTER DRONE ARRAY (GEMINI) | Op 1 win also grants the drone survey array | `early_reward.gd` |
+| FREE REFITS (GEMINI) | Swapping owned fittings is free on Standard and Accessible | `economy_table.gd` |
+| EXPEDITIONS IN 4 REGIONS (GEMINI) | Expedition pool adds Glass Reach, Iron Choir and Calder Trench ops | `run_table.gd`, `run_state.gd`, `run_records.gd` |
+| LOUDER SIREN CUES (GEMINI) | Role cues about 14 dB louder, distance fade, 8 voices instead of 5 | `siren_role_cues.gd`, `soundscape.gd` |
+| SHELF MAPS: ORIGINAL / CODEX / GEMINI | Codex enlarges all six Shelf maps (`shelf_map.gd`); Gemini enlarges ops 1 and 3 to 6 and staggers op 6 patrols (`arc1_scale.gd`); each with its own air and drone budgets | `operation_meta.gd`, `operation_catalog.gd` |
+| DIVE SCREEN LAYOUT: ORIGINAL / CODEX FOLD RAILS / GEMINI BOTTOM DOCK | Codex: on a near-square screen the chart fills and controls sit on top and bottom rails (`chart_label_layout.near_square`); Gemini: one bottom dock with craft tabs and orders, and a closed viewfinder gives its lane back | `quick_orders.gd`, `ocean_view.gd` |
+
+A new Shelf map applies from the next launch; a dive in progress keeps its saved map. Not toggled, because nothing on the other side competes with them: Codex's shorter copy, camera feed and overlay fixes, and Dot's fixes (glyph fallback, NEXT lines for decode, link and the Divergence carrier, LISTEN receiver, board and debrief labels, browser profile export, Choir depth and debrief lines, vacated optics and undo taps).
+

@@ -53,6 +53,9 @@ static func _read(rule:String):
 static func wheel_holds_time()->bool:return bool(_read("WHEEL_HOLDS_TIME"))
 static func first_dive_lock_seconds()->float:return float(_read("FIRST_DIVE_LOCK_SECONDS"))
 static func pause_at_route_end()->bool:return bool(_read("PAUSE_AT_ROUTE_END"))
-static func pause_on_every_lock()->bool:return bool(_read("PAUSE_ON_EVERY_LOCK"))
-static func pause_when_blocked()->bool:return bool(_read("PAUSE_WHEN_BLOCKED"))
+# Gemini, 12 Dec 2026, brought in on Pat's 14 Dec 2026 9:17 PM ET ask ("toggles in options where they differ"): Settings >
+# BALANCE TESTS "NO FORCED PAUSES" turns rules 4 and 5 off. Off (the default) keeps them as above.
+static func pause_on_every_lock()->bool:return bool(_read("PAUSE_ON_EVERY_LOCK")) and not _no_forced_pauses()
+static func pause_when_blocked()->bool:return bool(_read("PAUSE_WHEN_BLOCKED")) and not _no_forced_pauses()
+static func _no_forced_pauses()->bool:return preload("res://src/simulation/balance_toggles.gd").on("test_no_forced_pauses")
 static func time_speeds()->Array:return TIME_SPEEDS

@@ -22,9 +22,9 @@ const TEXT:={
 	"label":"SHUTTER",
 	"refused":"NO EXPOSURE · %s needs a TIGHT frame · tap WIDE to switch, or press again to expose anyway · no film spent",
 	# Beside the button, before the tap: the frame it would file now, and the shutter's reach.
-	"forecast":"FRAME ~%d%% · grade %s",
-	"forecast_none":"NO USABLE FRAME",
-	"heard":" · HEARD TO %dm",
+	"forecast":"PREVIEW: FRAME ~%d%% · grade %s",
+	"forecast_none":"PREVIEW: NO USABLE FRAME",
+	"heard":" · IF FIRED: HEARD TO %dm",
 	# The exposure the game will ask for is longer than the time left on a Siren's lock on this craft.
 	"lock_outlasts":"HOLD %d s · LOCK IN %d s",
 	# While an exposure runs: ends it where the craft is, with the film already spent.
@@ -32,7 +32,7 @@ const TEXT:={
 	"stopped":"EXPOSURE STOPPED · the film is spent",
 	"more":"MORE v · drag the text",
 	# WP-113: why a frame is or would be unusable (photo_grade/unusable_reason.gd), and what a second frame of a filed subject adds.
-	"unusable_now":"NO USABLE FRAME · %s",
+	"unusable_now":"PREVIEW: NO USABLE FRAME · %s",
 	"unusable_filed":"UNUSABLE · NOT FILED · %s",
 	"unusable_review":" · UNUSABLE · %s",
 	"unusable_old":"the frame did not resolve the subject",

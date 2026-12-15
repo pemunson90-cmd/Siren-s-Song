@@ -104,7 +104,9 @@ func refresh():
  var legacy=goals.any(func(goal):return goal.get("legacy",false))
  var drone=host.sim.selected>0;var unit=host.sim.units[host.sim.selected]
  # WP-110: the help line says SAME like the button does, and says what AT does (it used to explain only TO).
- info.text=unit.name+(" · DRIVE %s · %s PROFILE\n"%["QUIET42" if unit.get("drone_drive","transit")=="quiet" else "TRANSIT96","LOW" if unit.silent else "OPEN"]+Words.PROGRAM_HELP%"the drone" if drone else " · "+Words.PROGRAM_HELP%"the craft")+("\nLegacy course retained; editing rebuilds to its final goal." if legacy else "")
+ info.text=unit.name+(" (%s)"%("Low profile" if unit.silent else "Open") if drone else "")
+ info.text+="\n"+Words.PROGRAM_HELP%("the drone" if drone else "Quietus")
+ if legacy:info.text+="\nEditing rebuilds this route to its final point."
  for c in rows.get_children():rows.remove_child(c);c.queue_free()
  selected_row=null
  for n in goals.size():
@@ -117,7 +119,7 @@ func refresh():
  mode_button.text="TO: "+("-" if empty else mode_label(goals[selected_goal].mode,drone))
  arrival_button.text="AT: "+("-" if empty else ("STOP" if goals[selected_goal].stop else "PASS"))
  undo_button.disabled=host.sim.units[host.sim.selected].get("route_undo",[]).is_empty()
- point_info.text=error_text if not error_text.is_empty() else ("Tap preview to add the first destination." if empty else "POINT %d / %d · tap preview to move"%[selected_goal+1,goals.size()])
+ point_info.text=error_text if not error_text.is_empty() else ("Tap the chart to add a point." if empty else "Point %d of %d"%[selected_goal+1,goals.size()])
  preview.selected_goal=selected_goal;preview.queue_redraw();call_deferred("configure",host.size,host.ui_touch_height);call_deferred("show_selected_row")
 func mode_label(mode:String,drone:bool) -> String:
  return Words.program_mode(mode,drone) # WP-110: "inherit" reads SAME everywhere, for Quietus too

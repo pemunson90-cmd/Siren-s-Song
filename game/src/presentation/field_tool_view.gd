@@ -3,17 +3,23 @@ extends RefCounted
 const Tools=preload("res://src/equipment/field_tools.gd")
 const Effects=preload("res://src/simulation/field_tool_effects.gd")
 static func setup(hud)->void:
+ hud.extra.fleet_view=hud.host._button(hud,"FLEET VIEW",func():hud.open("fleet"),"fleet_view")
+ hud.extra.chart_details=hud.host._button(hud,"DETAILS",func():hud.host.ocean.tactical_overlay=not hud.host.ocean.tactical_overlay;hud.dismiss();hud.host.ocean.queue_redraw(),"chart_details")
  hud.extra.more_tools=hud.host._button(hud,"MORE\nTOOLS",func():hud.open("field_tools"),"more_tools")
  for id in Tools.field_ids():
   hud.extra[id]=hud.host._button(hud,Tools.spec(id).name.to_upper(),func():hud.host._order(id),id)
 static func controls(hud)->Array:
- if hud.page=="tools":return [hud.host.order_buttons.decoy,hud.host.order_buttons.emp,hud.host.order_buttons.recon,hud.host.order_buttons.knock]+([hud.extra.more_tools] if Tools.enabled else [])
+ if hud.page=="tools":
+  var b=hud.host.order_buttons
+  return [b.decoy,b.emp,b.knock,b.recon]+([hud.extra.more_tools] if Tools.enabled else []) if hud.inner_layout() else [b.decoy,b.emp,b.recon,b.knock]+([hud.extra.more_tools] if Tools.enabled else [])
  var result=[]
  if hud.page=="field_tools":
   for id in Tools.field_ids():result.append(hud.extra[id])
+  if hud.inner_layout():result.append_array([hud.extra.chart_details,hud.extra.fleet_view])
  return result
 static func refresh(hud)->void:
  var sim=hud.host.sim;var unit=sim.units[sim.selected]
+ hud.extra.chart_details.text="DETAILS ON" if hud.host.ocean.tactical_overlay else "DETAILS OFF"
  for id in Tools.field_ids():
   var spec=Tools.spec(id);var remaining=preload("res://src/presentation/truthful_commands.gd").stock(sim,id);var reason="READY"
   if not Tools.is_enabled(id):reason="UNAVAILABLE"

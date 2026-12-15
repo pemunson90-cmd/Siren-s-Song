@@ -69,7 +69,7 @@ static func debrief_text(mission:Dictionary,intel:Dictionary)->String:
 		if not all_keys.has(key):continue
 		if Intel.ok({"intel":intel},key):lines.append(Table.LATER_CHART_EFFECTS[key])
 		else:lines.append(Table.TEXT.chart_pending%Intel.label(key))
-	return Table.TEXT.head+"\n"+"\n".join(lines)
+	return (Table.TEXT.head_bonus if preload("res://src/campaign/economy_table.gd").photo_grade_bonus() else Table.TEXT.head)+"\n"+"\n".join(lines)
 
 static func debrief(host)->void:
 	var intel=host.get("photo_intel")

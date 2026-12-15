@@ -70,16 +70,16 @@ static func after_budget(context:Dictionary,row:Dictionary)->Dictionary:
  if not attempt.ok:return {}
  return Catalog.budget(attempt.fitted,row.unit)
 static func pct(value:float)->int:return roundi(value*100.0)
-# "POWER 3→4 / 5 · NOISE 100%→110%" for the changes a tap would make. Empty when the tap is refused.
+# "POWER 3 to 4 / 5 · NOISE 100% to 110%" for the changes a tap would make. Empty when the tap is refused.
 static func delta_text(context:Dictionary,row:Dictionary)->String:
  var after=after_budget(context,row)
  if after.is_empty():return ""
  var before=Catalog.budget(Catalog.canonical(context.get("slots",{})),row.unit)
- var parts=["POWER %d→%d / %d"%[before.power,after.power,after.power_cap]]
+ var parts=["POWER %d to %d / %d"%[before.power,after.power,after.power_cap]]
  if before.cargo!=after.cargo or (after.cargo_cap>0 and row.cargo>0):
-  parts.append("CARGO %d→%d / %d"%[before.cargo,after.cargo,after.cargo_cap])
- if pct(before.noise)!=pct(after.noise):parts.append("NOISE %d%%→%d%%"%[pct(before.noise),pct(after.noise)])
- if pct(before.endurance)!=pct(after.endurance):parts.append("ENDURANCE %d%%→%d%%"%[pct(before.endurance),pct(after.endurance)])
+  parts.append("CARGO %d to %d / %d"%[before.cargo,after.cargo,after.cargo_cap])
+ if pct(before.noise)!=pct(after.noise):parts.append("NOISE %d%% to %d%%"%[pct(before.noise),pct(after.noise)])
+ if pct(before.endurance)!=pct(after.endurance):parts.append("ENDURANCE %d%% to %d%%"%[pct(before.endurance),pct(after.endurance)])
  return " · ".join(parts)
 # One line per module: what it draws before anything is fitted.
 static func draw_text(row:Dictionary)->String:

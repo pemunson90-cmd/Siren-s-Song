@@ -12,6 +12,8 @@ static func grant(previous:Dictionary,operation:int,outcome:String)->Dictionary:
  if not Table.enabled or outcome!="won":return previous.duplicate(true)
  var have=owned(previous)
  for g in Table.GRANTS:
+  # Gemini's starter drone array (12 Dec 2026) is granted only with its BALANCE TESTS switch on (Pat, 14 Dec 2026).
+  if g.module=="drone_survey_array" and not preload("res://src/simulation/balance_toggles.gd").on("test_starter_drone_array"):continue
   if g.operation==operation and g.module not in have:
    have.append(g.module)
    return {"granted":true,"modules":have}

@@ -119,7 +119,7 @@ func _ready() -> void:
 	for bed in [ambience,engine,tension]: bed.stream_paused=true
 	lock_voice=AudioStreamPlayer.new();lock_voice.stream=stream("alert");lock_voice.bus=ALERTS_BUS;lock_voice.volume_db=-6;add_child(lock_voice)
 	rock_voice=AudioStreamPlayer.new();rock_voice.bus=ALERTS_BUS;add_child(rock_voice)
-	for n in 5:
+	for n in 8:
 		var bus_name="SirenVoice%d"%n; var index=_bus(bus_name,EFFECTS_BUS)
 		var panner: AudioEffectPanner
 		if AudioServer.get_bus_effect_count(index)==0:
@@ -262,9 +262,17 @@ func _play_recording(cue:String,relative_position:Vector2,sound_override:String)
 	if not cues.has(recording):return
 	for i in voices.size():
 		var voice=voices[i]
+		# Gemini, 12 Dec 2026 (BALANCE TESTS "LOUDER SIREN CUES", off by default): 8 voices, louder cues, distance fade.
+		# Off keeps the first 5 voices and the original gains, as before.
+		var loud:bool=preload("res://src/simulation/balance_toggles.gd").on("test_loud_siren_cues")
+		if not loud and i>=5:break
 		if not voice.playing:
 			_route_voice(i,cue)
-			panners[i].pan=clampf(relative_position.x/550.0,-0.8,0.8);voice.volume_db=float(RoleCues.CUES[recording].gain_db) if RoleCues.CUES.has(recording) else DEFAULT_VOICE_GAIN_DB;voice.stream=cues[recording];voice.play();return
+			panners[i].pan=clampf(relative_position.x/550.0,-0.8,0.8)
+			var base_db:float=RoleCues.gain_db(recording,DEFAULT_VOICE_GAIN_DB)
+			var dist:float=relative_position.length()
+			var atten_db:float=lerpf(0.0,16.0,clampf((dist-180.0)/1420.0,0.0,1.0)) if loud and dist>0.01 else 0.0
+			voice.volume_db=base_db-atten_db;voice.stream=cues[recording];voice.play();return
 func apply_bus_levels() -> void:
 	var ambience_index=AudioServer.get_bus_index(AMBIENCE_BUS); var effects_index=AudioServer.get_bus_index(EFFECTS_BUS)
 	AudioServer.set_bus_mute(ambience_index,muted or music_volume<=0); AudioServer.set_bus_mute(effects_index,muted or effects_volume<=0)

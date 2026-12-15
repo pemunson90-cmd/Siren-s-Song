@@ -6,12 +6,28 @@ extends RefCounted
 const PAGES := ["audio", "display", "controls", "balance"] # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): BALANCE TESTS page
 const PAGE_LABELS := {"audio": "AUDIO", "display": "DISPLAY", "controls": "CONTROLS", "balance": "BALANCE TESTS"}
 # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): balance test toggles, each [settings key, label, one-line hint]. All off is today's game.
-const BALANCE_NOTE := "Trial changes to silent running and automatic pauses. All off is the normal game."
+const BALANCE_NOTE := "Trial changes to try one at a time. All off, and ORIGINAL on the two choices, is the normal game."
 const BALANCE_TOGGLES := [
 	["test_sight_by_speed", "SIREN SIGHT FOLLOWS REAL SPEED", "Seen from 180 m when slow up to 290 m at cruise, not by the silent button."],
 	["test_slow_silent", "SLOWER SILENT RUNNING", "Silent running moves at 32 m/s instead of 42 m/s."],
 	["test_no_lock_silent", "NO GO SILENT ON THE LOCK CARD", "The lock card stops offering GO SILENT as a way out."],
 	["test_merge_pauses", "MERGE BACK-TO-BACK PAUSES", "An automatic pause within 2 s of the last one shows its message and keeps the dive running."], # Pat, 11 Dec 2026 ("Add it")
+	# Pat, 14 Dec 2026, 9:17 PM ET ("toggles in options where they differ"): Gemini's 12 Dec balance changes.
+	["test_no_forced_pauses", "NO FORCED PAUSES (GEMINI)", "A new lock or a blocked leg no longer pauses the dive by itself. Tactical aids in Controls still can."],
+	["test_photo_grade_bonus", "PHOTO GRADE BONUS SALVAGE (GEMINI)", "On a first win, a grade A photo pays 2 scrap and 1 alloy, grade B 1 scrap."],
+	["test_starter_drone_array", "STARTER DRONE ARRAY (GEMINI)", "Winning Op 1 also grants the drone survey array (drone reach 330 m to 460 m)."],
+	["test_free_refits", "FREE REFITS (GEMINI)", "Swapping owned fittings costs nothing on Standard and Accessible. Survival and Ironman still pay."],
+	["test_wide_expeditions", "EXPEDITIONS IN 4 REGIONS (GEMINI)", "Expeditions draw from Shelf, Glass Reach, Iron Choir and Calder Trench, not the Shelf only."],
+	["test_loud_siren_cues", "LOUDER SIREN CUES (GEMINI)", "Siren role cues play about 14 dB louder, fade with distance, and up to 8 play at once."],
+]
+# Pat, 14 Dec 2026: [settings key, label, one-line hint per choice]. Each press steps to the next choice.
+const BALANCE_CHOICES := [
+	["test_shelf_maps", "SHELF MAPS", ["The six Shelf operations at their original size.",
+		"Codex: all six Shelf maps enlarged to fill the Fold 7 inner screen, with more air and drone time.",
+		"Gemini: Ops 1 and 3 to 6 enlarged for the Fold 7, Op 6 Siren patrols staggered, more air and drone time."]],
+	["test_dive_layout", "DIVE SCREEN LAYOUT", ["The dive screen as it was.",
+		"Codex: on the Fold 7 inner screen the chart fills the screen and the controls sit on fixed rails top and bottom.",
+		"Gemini: one bottom dock with craft tabs, DEPTH, TOOLS, RECALL, PHOTO, GO SILENT and PING SONAR."]],
 ]
 # Mixer rows: key, label, slider id suffix. "music" keeps its key (ambience and tension bed) so old files load.
 const MIXER := [["master", "MASTER VOLUME"], ["music", "AMBIENCE VOLUME"], ["alerts", "ALERTS AND THREAT CUES VOLUME"],

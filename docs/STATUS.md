@@ -2,7 +2,7 @@
 
 The one live status file. Keep it short. Update it in the change that alters the base, the active work, the top weaknesses, the blockers or the next action. History is in git and in [CHANGELOG.md](../CHANGELOG.md).
 
-Updated: 2026-11-15
+Updated: 2026-12-15
 
 ## Current integrated base
 
@@ -11,6 +11,7 @@ Updated: 2026-11-15
 
 ## Active work
 
+- 2026-12-15 (Claude, on Pat's 14 Dec 9:17 PM ET ruling): Codex's Fold 7 screen work, Gemini's balance changes and Lilith Dot's playthrough fixes are on `claude/sirens-playtest-fold7-20261215`, with every difference behind Settings > BALANCE TESTS (see [MODULES](MODULES.md) "Playtest and Fold 7 toggles"). All off and ORIGINAL is main's game. Next: Pat plays the toggles and picks.
 - Chartered overhaul run `overhaul-20261111` on branch `fable/overhaul-20261111`, in phase 9, paused on 15 November at `8210bdc4` and later docs. Done: `.fable/PROGRESS.md`; open problems: `.fable/ISSUES.md`; next steps (started by `/siren-s-start-opus`): `.fable/HANDOFF.md`. Debug APK of `8210bdc4` built locally and signed with the pinned development key.
 - Parked: item 134, route flow (superseded by the release controls of item 127; reopen only if a critic finds route stops again).
 

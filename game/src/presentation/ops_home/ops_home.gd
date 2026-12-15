@@ -122,23 +122,30 @@ static func arrange(host)->void:
   elif node.get_meta(GROUP_META,"")=="note":notes.append(node)
   elif node is HFlowContainer and node.get_children().any(func(c):return action(c)=="settings"):reach=node
   else:extras.append(node)
- # Which card is the next thing to do, and which open rows exist (for the current-branch shortcut).
- var next=null;var open_rows={};var datas={}
+ # Keep the first available alternative, but prefer the existing current-branch pick.
+ var first=null;var open_rows={};var datas={}
  for node in cards:
   var data=card_data(host,node);datas[node]=data
   if data.id not in completed and not node.disabled:
-   if next==null:next=node
+   if first==null:first=node
    if not open_rows.has(data.id):open_rows[data.id]=node
+ var branch_id=preload("res://src/presentation/current_branch.gd").pick(completed,open_rows.keys())
+ var branch_row=open_rows.get(branch_id)
+ var target=branch_row if branch_row!=null else first
+ var branch_preferred=branch_row!=null and branch_row!=first
  var wrappers=[];var recovered=[];var later_available=false
  for node in cards:
   var data=datas[node]
   if data.id>=6 and data.id not in completed:later_available=true
-  var wrapper=card(host,node,data,node==next)
+  var wrapper=card(host,node,data,node==target)
   wrappers.append(wrapper)
   if data.id in completed:recovered.append(wrapper)
  # --- Operations ---
  var ops=column();ops.add_child(heading(host,"OPERATIONS"))
- for label in ops_labels:label.reparent(ops)
+ for label in ops_labels:
+  label.reparent(ops)
+  # The old menu-wide minimum must not widen either archive column.
+  label.custom_minimum_size.x=0
  for wrapper in wrappers:
   if wrapper not in recovered:ops.add_child(wrapper)
  preload("res://src/presentation/arcs/arc_card.gd").group_rows(host,ops)
@@ -165,10 +172,10 @@ static func arrange(host)->void:
  if resume!=null:
   resume.text=Table.named(Table.TEXT.resume,"%02d"%(host.mission_index+1),str(host.sim.mission.title)) if host.sim!=null and host.sim.mission!=null else Table.TEXT.resume
   resume.reparent(top);resume.size_flags_horizontal=Control.SIZE_EXPAND_FILL
- var target=next
  var primary_text=Table.TEXT.complete+"\n"+Table.TEXT.complete_note
  if target!=null:
-  var next_data=datas[target];primary_text=Table.named(Table.TEXT.next,next_data.num,next_data.name)
+  var next_data=datas[target]
+  primary_text=Table.named("CONTINUE CURRENT BRANCH" if branch_preferred else Table.TEXT.next,next_data.num,next_data.name)
  # While a dive is in flight RESUME DIVE stands alone: a second button naming the same operation would only restart it.
  var primary=null
  if resume==null:
@@ -184,18 +191,20 @@ static func arrange(host)->void:
   # Both buttons are exactly two lines (heading, then the operation) whatever the width: a long title is trimmed, never wrapped,
   # so the row keeps one height with or without Resume.
   if control!=null:control.autowrap_mode=TextServer.AUTOWRAP_OFF;control.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;control.clip_text=true
- var branch_id=preload("res://src/presentation/current_branch.gd").pick(completed,open_rows.keys())
- var branch=null
- if branch_id>=0 and open_rows[branch_id]!=next:
-  var branch_row=open_rows[branch_id]
-  branch=host._button(cont,"CONTINUE CURRENT BRANCH · "+str(branch_row.get_meta("card_title","")),func():
-   if is_instance_valid(branch_row):branch_row.pressed.emit()
-  ,"current_branch")
+ var secondary=null
+ if branch_preferred:
+  # Preserve the other launch shortcut when swapping the main recommendation.
+  # A resumable dive still keeps the main slot and the existing branch shortcut.
+  var row=branch_row if resume!=null else first
+  var label="CONTINUE CURRENT BRANCH" if resume!=null else "ALSO AVAILABLE"
+  secondary=host._button(cont,label+" · "+str(datas[row].name),func():
+   if is_instance_valid(row):row.pressed.emit()
+  ,"current_branch" if resume!=null else "other_operation")
  var continue_head=HBoxContainer.new();continue_head.add_theme_constant_override("separation",Table.GAP)
  var continue_label=heading(host,"CONTINUE");continue_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;continue_label.size_flags_vertical=Control.SIZE_SHRINK_CENTER;continue_head.add_child(continue_label)
  # TITLE is offered once, in the bottom reach row (critic 14 Nov saw it twice).
  cont.add_child(top);cont.move_child(top,0)
- if branch!=null:cont.move_child(branch,1)
+ if secondary!=null:cont.move_child(secondary,1)
  # "Resuming keeps this dive's equipment..." speaks of a dive in progress: it is read only beside RESUME. Without a
  # dive it keeps its space (so RESUME appearing never moves the rows) but is not drawn.
  if hint!=null:hint.reparent(cont);hint.modulate.a=1.0 if resume!=null else 0.0

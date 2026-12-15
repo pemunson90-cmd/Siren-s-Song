@@ -21,7 +21,7 @@ const GOALS := {
 const HINTS := {
 	# Pat, 10 Dec 2026 ("Yes to all", side by side item 3): op 01's first tip card is the ping (PING SONAR on the row above the status line).
 	"ping": {"text": "Tap PING SONAR, above the status line, to send one sonar pulse. Its echoes show the rock and any Siren in reach. Sirens hear every ping.", "ops": [0]},
-	"move": {"text": "Tap QUIETUS or a drone, then tap open water to plan a route: that water tap also closes the order wheel. Time starts stopped. Tap ▶ RUN (top left) to let it run, and || PAUSE to stop it again whenever you like.", "ops": [0]},
+	"move": {"text": "Tap QUIETUS or a drone, then tap open water to plan a route: that water tap also closes the order wheel. Time starts stopped. Tap RUN (top left) to let it run, and || PAUSE to stop it again whenever you like.", "ops": [0]},
 	"pause": {"text": "The control in the top left corner (top right when the HUD is mirrored) shows || PAUSE while time runs: tap it to stop time, then plan, inspect and change orders for as long as you like.", "ops": [0]},
 	"drone": {"text": "Send a drone ahead to look. Drones are expendable. Quietus is not.", "ops": [0]},
 	"sweep": {"text": "A Siren heard noise and is walking to that spot. The cue gives its bearing and seconds. Time is stopped. Slow down or tap GO SILENT, and keep rock between you and it.", "ops": [0, 1, 2, 3]},
@@ -46,8 +46,10 @@ static func goal(index: int) -> String:
 # Operation 01 only, until it is recovered: what the opening briefing leaves out (drones, silent running, what kills you).
 # Pat, 10 Dec 2026 ("Yes to all", side by side item 3): the primer names PING SONAR first.
 const PRIMER := "PING SONAR shows the water around you. Sirens hear every ping.\nQuietus is slow and quiet when SILENT is on, fast and loud when it is off.\nDrones scout ahead for you. Once deployed they stay out.\nWhen a Siren notices you, time pauses: stop, or put rock between you."
+# Lilith Dot, 13 Dec 2026: the primer with Settings > BALANCE TESTS > NO FORCED PAUSES on.
+const PRIMER_NO_FORCED_PAUSES := "PING SONAR shows the water around you. Sirens hear every ping.\nQuietus is slow and quiet when SILENT is on, fast and loud when it is off.\nDrones scout ahead for you. Once deployed they stay out.\nIf a Siren notices you, tap PAUSE and put rock between you. For automatic pauses, turn on Tactical Aids under Settings > Controls."
 static func primer(index: int, completed: Array) -> String:
-	return PRIMER if index == 0 and not 0 in completed else ""
+	return (PRIMER_NO_FORCED_PAUSES if preload("res://src/simulation/balance_toggles.gd").on("test_no_forced_pauses") else PRIMER) if index == 0 and not 0 in completed else ""
 static func hint_text(id: String) -> String:
 	return HINTS.get(id, {}).get("text", "")
 static func applies(id: String, operation: int) -> bool:

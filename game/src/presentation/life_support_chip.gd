@@ -11,7 +11,7 @@ extends RefCounted
 # rendezvous, knockdown, sonar history and Hunt help layouts on small screens
 # (full matrix run 43229665195), so it was replaced. The paused control keeps
 # its place and size while paused too (WP-36, visual review C3). WP-48: WP-94: the control's first line is always the tap's action
-# ("▶ RUN" while stopped, "|| PAUSE" while time runs), then the state and the reading ("PAUSED · O₂ ~3:10"), see _plate_lines; a thin gauge along its inside bottom edge shows the
+# ("RUN" while stopped, "|| PAUSE" while time runs), then the state and the reading ("PAUSED · O₂ ~3:10"), see _plate_lines; a thin gauge along its inside bottom edge shows the
 # life support left (accent, amber below 50 percent, red below 25) so the limit never leaves
 # the screen. The gauge is a draw layer inside the pause control, not a panel or chip, so it
 # takes no space and no tap.
@@ -45,10 +45,10 @@ static func forms(sim)->Array:
 # WP-48/WP-94: candidates run from the fullest wording to the action alone; each is tried at the layout's text
 # size and the first whose every line fits the plate's width and height is used.
 static func _plate_lines(hud,b:Button,first:String,action:String,readings:Array)->Array:
- # WP-94: the first line is always the action a tap performs ("▶ RUN" / "|| PAUSE"); only the lines under it give way.
+ # WP-94: the first line is always the action a tap performs ("RUN" / "|| PAUSE"); only the lines under it give way.
  # The state and the oxygen reading share the second line when they fit, then three lines. The plate keeps its
  # size in every state, so when those do not fit the reading gives way (WP-106: the state word never does).
- # WP-106: the state word is never dropped (round 8: "▶ RUN" over "O₂ ~3:25" read as "running", "|| PAUSE" as "paused").
+ # WP-106: the state word is never dropped (round 8: "RUN" over "O₂ ~3:25" read as "running", "|| PAUSE" as "paused").
  # The oxygen reading is what gives way: the gauge and the craft label still carry life support.
  var candidates=[]
  # The last, shortest reading is the bare time left ("PAUSED · ~3:10"): the gauge under it says what it counts.

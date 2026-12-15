@@ -83,24 +83,26 @@ func _card_text()->String:
 func refresh(owner):
  host=owner;position=Vector2.ZERO;size=host.size
  var cue=host.hud.get_node_or_null("FirstSirenCue") if host.get("hud")!=null else null
- note=cue.note_text() if cue!=null and host.screen=="mission" else ""
+ note=cue.note_text() if cue!=null and host.screen=="mission" and not host.advanced_orders else ""
  update_state(host.sim,host.screen=="mission")
  host.ocean.lock_card_source=int(rows[0].source) if not rows.is_empty() else -1
  var h=host.ui_touch_height
- var width=minf(size.x-32,h*UiStyle.LOCK_CARD_WIDTH)
+ var edge:float=host.ocean.optics_left_edge()
+ var maximum:=maxf(1.,size.x-32. if edge<=0. else edge-28.)
+ var width=minf(maximum,h*UiStyle.LOCK_CARD_WIDTH)
  var tall=h*.85
  # WP-131: grow to the longest line of text (never past LOCK_CARD_MAX_WIDTH touch heights or the screen) so a
  # large font does not break the card into one word per line.
  if not rows.is_empty():
   var longest:=0.
   for line in card_text.split("\n"):longest=maxf(longest,ThemeDB.fallback_font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,_font_size(h)).x)
-  width=clampf(longest+h*.9+24.,width,maxf(width,minf(size.x-32,h*UiStyle.LOCK_CARD_MAX_WIDTH)))
+  width=clampf(longest+h*.9+24.,width,maxf(width,minf(maximum,h*UiStyle.LOCK_CARD_MAX_WIDTH)))
  if not rows.is_empty():
   var text_h=ThemeDB.fallback_font.get_multiline_string_size(card_text,HORIZONTAL_ALIGNMENT_LEFT,maxf(1.,width-h*.9-12.),_font_size(h)).y
   tall=maxf(tall,text_h+h*.25)
  button_top=tall
  tall+=_fit_buttons(h,width)
- banner=Rect2(Vector2((size.x-width)/2,h+24),Vector2(width,tall))
+ banner=Rect2(Vector2(12. if edge>0. else (size.x-width)/2,h+24),Vector2(width,tall))
 # Sets up the move buttons from the card's moves (only while paused) and flows them into rows that fit the card's
 # width; returns the height they add under the text. Rows' offsets are kept in each button's "offset" meta.
 func _fit_buttons(h:float,width:float)->float:

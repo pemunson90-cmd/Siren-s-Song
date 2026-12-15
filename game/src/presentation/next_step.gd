@@ -71,30 +71,37 @@ static func _objective(sim,site:Dictionary)->String:
 		reach=maxf(reach,r)
 		var d:float=u.pos.distance_to(site.pos)
 		if d<r and d<near_d:near=str(u.name).to_upper();near_d=d
-	if WorkTask.action_verb(site)=="WORK":
+	var action:String=WorkTask.action_verb(site)
+	if action in ["DECODE","LINK"]:
+		if not near.is_empty():return Words.TEXT.next_object_reach%[action,name,near]
+		return Words.TEXT.next_object_far%[action,name,roundi(reach)]
+	if action=="WORK":
 		if not near.is_empty():return Words.TEXT.next_machine_reach%[name,near]
 		return Words.TEXT.next_machine_far%[name,roundi(reach)]
 	if not near.is_empty():return (Words.TEXT.next_listen_reach if listen else Words.TEXT.next_photo_reach)%[name,near]
 	return (Words.TEXT.next_listen_far if listen else Words.TEXT.next_photo_far)%[name,roundi(reach)]
 # The available recovery mouth nearest Quietus ({} when none is open).
-static func _corridor(sim)->Dictionary:
+static func _corridor(sim,available_only:bool=false)->Dictionary:
 	var best:Dictionary={};var best_d:=INF
 	for c in sim.extraction_corridors():
+		if available_only and not c.get("available",true):continue
 		var d:float=sim.units[0].pos.distance_to(c.pos)
 		if d<best_d:best=c;best_d=d
 	return best
 static func _home(sim)->Dictionary:
-	var c:Dictionary=_corridor(sim)
-	if c.is_empty():return {"text":"","site":{}}
+	# Divergence has no ordinary required photo. Its recovery gate is the carrier fix.
+	var carrier_gate:bool=sim.mission.id==6 and sim.mission.get("expedition_revision",0)==1
+	var c:Dictionary=_corridor(sim,carrier_gate)
+	if c.is_empty():return {"text":Words.TEXT.next_carrier_search if carrier_gate else "","site":{}}
 	var q:Dictionary=sim.units[0]
 	var middle:String=sim.Depth.NAMES[MIDDLE]
 	var ring:String=str(c.get("name","")).to_upper() if sim.mission.has("expedition_revision") else Words.TEXT.next_ring_name
 	var line:String=""
-	if q.pos.distance_to(c.pos)>=RECOVERY_REACH:line=Words.TEXT.next_ring%[ring,roundi(RECOVERY_REACH)]
+	if q.pos.distance_to(c.pos)>=RECOVERY_REACH:line=Words.TEXT.next_carrier_stop%ring if carrier_gate else Words.TEXT.next_ring%[ring,roundi(RECOVERY_REACH)]
 	elif not c.get("available",true):line=sim.corridor_blocked_reason(c) # WP-172: at a mouth that is not open, say why
 	elif not q.transition.is_empty():line=Words.TEXT.next_settle%middle
 	elif q.band!=MIDDLE:line=(Words.TEXT.next_rise if q.band>MIDDLE else Words.TEXT.next_sink)%middle
-	elif q.vel.length()>=EXTRACT_SPEED:line=Words.TEXT.next_slow%roundi(EXTRACT_SPEED)
+	elif q.vel.length()>=EXTRACT_SPEED:line=Words.TEXT.next_carrier_stop%ring if carrier_gate else Words.TEXT.next_slow%roundi(EXTRACT_SPEED)
 	elif not sim.carrier_recovery_reason(c).is_empty():line=Words.TEXT.next_material%[ring,roundi(RECOVERY_REACH)]
 	elif sim.mission.has("module_recovery"):
 		for module in ModuleRecovery.departure(sim,c).left:

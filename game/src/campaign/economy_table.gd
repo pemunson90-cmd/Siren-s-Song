@@ -24,6 +24,12 @@ const CAP=99
 # Pat, 11 Dec 2026 9:12 PM ET ("Yes to all", review item 2): a first-time win pays 1 alloy.
 const INCOME={"first":{"scrap":3,"cells":2,"alloy":1},"replay":{"scrap":1,"cells":1,"alloy":0},"lost":{"scrap":0,"cells":1,"alloy":0},
  "module_scrap":2,"artifact_alloy":3}
+# Gemini, 12 Dec 2026, each behind its Settings > BALANCE TESTS switch (Pat, 14 Dec 2026, "toggles in options where
+# they differ"; off is the game as it was): bonus salvage for grade A/B photos on first wins, and free refits on
+# Standard and Accessible (Survival and Ironman keep refit costs).
+const PHOTO_GRADE_BONUS={"A":{"scrap":2,"alloy":1},"B":{"scrap":1,"alloy":0},"C":{"scrap":0,"alloy":0}}
+static func photo_grade_bonus()->bool:return preload("res://src/simulation/balance_toggles.gd").on("test_photo_grade_bonus")
+static func standard_free_refit()->bool:return preload("res://src/simulation/balance_toggles.gd").on("test_free_refits")
 # Manufacturing: scrap = BASE + power of the fitting; alien-derived fittings also take alloy.
 const ITEM_BASE_SCRAP=2
 # AI-DESIGNED standard drone manufacturing price; same price for either bay/chassis.

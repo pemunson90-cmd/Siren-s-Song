@@ -13,6 +13,11 @@ const CUES={
 	"role_interceptor":{"seconds":.3,"gain_db":-27.,"hz":[390.,160.],"noise":.18,"curve":1.3,"pulses":2},
 	"role_warden":{"seconds":.46,"gain_db":-28.,"hz":[120.,185.],"noise":.03,"curve":.9,"pulses":1},
 }
+# Gemini, 12 Dec 2026: louder role cues, used only with Settings > BALANCE TESTS "LOUDER SIREN CUES" on (Pat, 14 Dec 2026).
+const LOUD_GAIN_DB={"role_patroller":-11.5,"role_hunter":-11.0,"role_sentinel":-12.5,"role_sweeper":-11.5,"role_buoy":-13.5,"role_relay":-12.5,"role_interceptor":-11.0,"role_warden":-12.5}
+static func gain_db(recording:String,fallback:float)->float:
+	if preload("res://src/simulation/balance_toggles.gd").on("test_loud_siren_cues") and LOUD_GAIN_DB.has(recording):return float(LOUD_GAIN_DB[recording])
+	return float(CUES[recording].gain_db) if CUES.has(recording) else fallback
 const PASSIVE_ROLES=[Names.ROLE_PATROLLER,Names.ROLE_HUNTER,Names.ROLE_SENTINEL,Names.ROLE_WARDEN]
 var mission_ref:Dictionary={}
 var last_clock:float=-1.

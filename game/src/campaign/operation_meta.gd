@@ -58,7 +58,13 @@ static func region(id:int,route:String="deep")->String:
  var r:Dictionary=ROWS.get(id,{})
  return r.get("route_regions",{}).get(route,r.get("region",DEFAULT_REGION))
 static func hunt_cap(id:int)->float:return Hunt.CAPS[id] if id>=0 and id<Hunt.CAPS.size() else DEFAULT_HUNT_CAP
+# Larger Shelf maps carry larger budgets. Pat, 14 Dec 2026: picked by Settings > BALANCE TESTS > SHELF MAPS.
+const CODEX_SHELF_ENDURANCE={0:[300.0,300.0],1:[450.0,360.0],2:[290.0,240.0],3:[300.0,300.0],4:[400.0,300.0],5:[510.0,410.0]}   # Codex, 11 Dec 2026
+const GEMINI_SHELF_ENDURANCE={0:[300.0,280.0],2:[300.0,260.0],3:[320.0,280.0],4:[400.0,320.0],5:[480.0,380.0]}   # Gemini, 12 Dec 2026
 static func endurance(id:int)->Dictionary:
+ var pick:int=preload("res://src/simulation/balance_toggles.gd").choice("test_shelf_maps")
+ var alt:Dictionary=CODEX_SHELF_ENDURANCE if pick==1 else GEMINI_SHELF_ENDURANCE if pick==2 else {}
+ if alt.has(id):return {"oxygen_seconds":alt[id][0],"drone_seconds":alt[id][1]}
  var r:Dictionary=ROWS.get(id,{})
  if not r.has("oxygen_seconds"):return DEFAULT_ENDURANCE.duplicate()
  return {"oxygen_seconds":r.oxygen_seconds,"drone_seconds":r.drone_seconds}
