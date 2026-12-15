@@ -7,7 +7,8 @@ static var enabled=true
 const GRANTS=[
  {"operation":1,"module":"quietus_tele_lens","explanation":"Tele lens: shoot farther through a narrower frame; shutter noise is unchanged."},
  {"operation":3,"module":"quietus_baffles","explanation":"Acoustic baffles: 45% less propulsion sound at the same speed. Hide while you move."},
- {"operation":5,"module":"low_light_back","explanation":"Low-light film back: an 8 second still exposure sharpens dark subjects without a flash. Shares the optics mount with the Tele lens."}]
+ {"operation":5,"module":"low_light_back","explanation":"Low-light film back: an 8 second still exposure sharpens dark subjects without a flash. Shares the optics mount with the Tele lens."},
+ {"operation":0,"module":"drone_survey_array","explanation":"Drone survey array: extends a drone's passive and chart reach from 330m to 460m. Fit it on a drone sensor mount."}]
 const GRANT=GRANTS[0]
 static func modules()->Array:
  var result=[]

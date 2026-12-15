@@ -106,6 +106,8 @@ static func make(id:int,history:Dictionary={})->Dictionary:
  preload("res://src/campaign/photo_intel.gd").apply_effects(m,id,history)
  preload("res://src/campaign/sorley_rescue.gd").chart_reward(m,history)
  preload("res://src/campaign/arcs/choir_fork.gd").apply(m,history)
+ preload("res://src/campaign/shelf_map.gd").apply(m,id)   # SHELF MAPS: CODEX
+ preload("res://src/campaign/arc1_scale.gd").apply(m,id)   # SHELF MAPS: GEMINI
  preload("res://src/simulation/contact_reports.gd").configure(m)
  preload("res://src/campaign/radio_operations.gd").brief(m)
  return m

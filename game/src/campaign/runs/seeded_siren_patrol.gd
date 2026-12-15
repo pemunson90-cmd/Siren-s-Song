@@ -10,7 +10,7 @@ const STATION_TETHER_FRACTION=.65
 const LAUNCH_CLEARANCE=350.0
 const ARRIVAL_DISTANCE=35.0
 static func apply(sim,seed:int)->void:
-	if not ENABLED or sim.mission.id not in Table.POOL:return
+	if not ENABLED or sim.mission.id not in Table.WIDE_POOL:return
 	for i in sim.sirens.size():
 		var original:Dictionary=sim.sirens[i]
 		if original.get("patrol_points",[]).is_empty():continue

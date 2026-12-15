@@ -40,7 +40,9 @@ static func valid_counts(value)->bool:
 static func valid_summary(value)->bool:
 	if not value is Dictionary or value.size()!=10 or not value.has_all(["seed","depth","total","status","loadout","scarcity","hunt_stage","spent","gained","operations"]):return false
 	if not value.seed is int or value.seed<0 or value.seed>Table.MAX_SEED:return false
-	var initial=State.new_run(value.seed)
+	# Pat, 14 Dec 2026 (Gemini's 4-region expeditions behind a toggle): a summary matches the pool its run was drawn from.
+	var initial=State.new_run(value.seed,false)
+	if value.get("total")!=initial.operations.size() or value.get("loadout")!=initial.loadout:initial=State.new_run(value.seed,true)
 	for key in ["loadout","scarcity","hunt_stage"]:
 		if value[key]!=initial[key] or typeof(value[key])!=typeof(initial[key]):return false
 	if not value.total is int or value.total!=initial.operations.size() or not value.depth is int or value.depth<0 or value.depth>value.total:return false

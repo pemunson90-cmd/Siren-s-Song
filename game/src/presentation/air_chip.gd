@@ -22,7 +22,7 @@ static func make(hud)->Label:
 static func node(hud)->Label:
  return hud.get_node_or_null(NAME)
 static func shown(hud)->bool:
- return ENABLED and not hud.host.advanced_orders and LifeChip.active(hud)
+ return ENABLED and (hud.inner_layout() or not hud.host.advanced_orders and LifeChip.active(hud))
 # The one place the words come from, so the layout can size the chip for the widest of them.
 static func lines(sim)->String:
  var low=float(sim.oxygen)<LifeChip.CRITICAL

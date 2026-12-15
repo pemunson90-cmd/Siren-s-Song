@@ -31,6 +31,7 @@ static func footer(host)->void:
  if row.is_empty():return
  row.sort_custom(func(a,b):return FOOTER_ACTIONS.find(str(a.get_meta("action","")))<FOOTER_ACTIONS.find(str(b.get_meta("action",""))))
  for button in row:
+  if button.text.begins_with("OPERATIONS ARCHIVE"):button.text="OPERATIONS"
   box.remove_child(button);host.menu_footer.add_child(button)
   button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;button.mouse_filter=Control.MOUSE_FILTER_STOP
  host.menu_footer.show()

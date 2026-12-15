@@ -267,20 +267,21 @@ func _draw() -> void:
 # WP-127: the tap mode, a small label above the selected craft.
 func mode_visible() -> bool:
 	var sim = host.sim
-	return sim.outcome.is_empty() and not host.advanced_orders and not panel.visible and sim.units[sim.selected].alive and host.screen == "mission"
+	return (not host.mission_hud.inner_layout() or host.ocean.tactical_labels()) and sim.outcome.is_empty() and not host.advanced_orders and not panel.visible and sim.units[sim.selected].alive and host.screen == "mission"
 func mode_rect() -> Rect2:
 	var text := tap_mode_text(); var face := ThemeDB.fallback_font
-	var width := face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, mode_font).x + 2 * MODE_MARGIN
-	var tall := face.get_height(mode_font) + MODE_MARGIN
-	var at: Vector2 = host.ocean.screen_position(host.sim.units[host.sim.selected].pos)
-	var chart := Rect2(Vector2.ZERO, Vector2(host.ocean.chart_width(), size.y))
-	var rect := Rect2(at + Vector2(host.ui_touch_height * .2 - width, -host.ui_touch_height * 1.7 - tall), Vector2(width, tall)) # above the craft's ring and left of its readout: the extraction label sits below it at a dive's start
-	rect.position.x = clampf(rect.position.x, chart.position.x + 4, maxf(4.0, chart.size.x - width - 4))
-	rect.position.y = clampf(rect.position.y, 4.0, maxf(4.0, chart.size.y - tall - 4))
-	return rect
+	var extent:=Vector2(face.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,mode_font).x+2*MODE_MARGIN,face.get_height(mode_font)+MODE_MARGIN)
+	var hud=host.mission_hud
+	var at:Vector2=host.ocean.screen_position(host.sim.units[host.sim.selected].pos)
+	var chart:Rect2=hud.chart_label_bounds().grow(-4.)
+	if not chart.has_area():return Rect2()
+	var blocked:Array=[chart_label_rect()]+hud._tip_avoid()+host.ocean.notice_rects
+	if host.ocean.goal_marker!=null and host.ocean.goal_marker.visible and host.ocean.goal_marker.info.has("rect"):blocked.append(Rect2(host.ocean.goal_marker.info.rect))
+	return preload("res://src/presentation/chart_label_layout.gd").seat(at+Vector2(host.ui_touch_height*.2-extent.x,-host.ui_touch_height*1.7-extent.y),extent,chart,blocked)
 func _draw_mode() -> void:
 	if not mode_visible(): return
 	var rect := mode_rect(); var face := ThemeDB.fallback_font
+	if not rect.has_area():return
 	draw_rect(rect, Color(.018, .055, .075, .82)); draw_rect(rect, Color("6bd5cb", .6), false, 1.0)
 	draw_string(face, rect.position + Vector2(MODE_MARGIN, face.get_ascent(mode_font) + MODE_MARGIN * .5), tap_mode_text(), HORIZONTAL_ALIGNMENT_LEFT, -1, mode_font, Color("bfeee8"))
 # WP-166 (Pat, 16 Nov 2026): the chart draws one depth at a time, the selected craft's. A small label says which, kept clear of every control,
@@ -293,24 +294,12 @@ func chart_label_rect() -> Rect2:
 	var text := chart_label_text(); var face := ThemeDB.fallback_font
 	var width := face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, mode_font).x + 2 * MODE_MARGIN
 	var tall := face.get_height(mode_font) + MODE_MARGIN
-	var avoid: Array = hud._tip_avoid() + hud._card_rects()
-	var controls: Array = hud.command_controls() + [hud.close_button, hud.focus_button, host.pause_button, host.advanced_button, host.speed_button] + host.zoom_buttons + [hud.order_dock]
-	for c in controls:
-		if is_instance_valid(c) and c.is_visible_in_tree(): avoid.append(Rect2(c.global_position - global_position, c.size).grow(4.0))
-	if panel.visible: avoid.append(Rect2(panel.global_position - global_position, panel.size))
-	var chart_w: float = host.ocean.chart_width(); var top: float = maxf(hud.threat_floor(), host.pause_button.position.y + host.pause_button.size.y + 6.0)
-	var floor_y: float = hud.intent.position.y if hud.intent.visible else size.y
-	var spots := [Vector2(6, top), Vector2(chart_w - width - 6, top), Vector2(6, floor_y - tall - 6), Vector2(chart_w - width - 6, floor_y - tall - 6), Vector2(chart_w * .5 - width * .5, top), Vector2(chart_w * .5 - width * .5, floor_y - tall - 6)]
-	var best := Rect2(spots[0], Vector2(width, tall)); var least := INF
-	for at in spots:
-		var rect := Rect2(at, Vector2(width, tall)); var covered := 0.0
-		for area in avoid:
-			var over: Rect2 = rect.intersection(area); covered += over.size.x * over.size.y
-		if covered < least: least = covered; best = rect
-		if covered == 0.0: break
-	return best
+	var y:float=(hud.header_band_bottom() if hud.inner_layout() else hud.left_status_floor())+4.
+	if y+tall>hud.card_floor()-4.:return Rect2()
+	return Rect2(Vector2(host.ocean.chart_origin().x+12.,y),Vector2(width,tall))
 func _draw_chart_label() -> void:
-	if host.screen != "mission" or not host.sim.outcome.is_empty() or host.advanced_orders: return
+	if host.screen != "mission" or not host.sim.outcome.is_empty() or (host.advanced_orders and not host.mission_hud.inner_layout()): return
 	var rect := chart_label_rect(); var face := ThemeDB.fallback_font
+	if not rect.has_area():return
 	draw_rect(rect, Color(.018, .055, .075, .72)); draw_rect(rect, Color("6bd5cb", .45), false, 1.0)
 	draw_string(face, rect.position + Vector2(MODE_MARGIN, face.get_ascent(mode_font) + MODE_MARGIN * .5), chart_label_text(), HORIZONTAL_ALIGNMENT_LEFT, -1, mode_font, Color("bfeee8"))

@@ -1,4 +1,5 @@
 extends RefCounted
+const WorldRegion=preload("res://src/simulation/world_region.gd")
 const Names=preload("res://src/names.gd")
 const OperationsCatalog=preload("res://src/campaign/operation_catalog.gd")
 # Raw exchange records remain with their own receiver until a local handoff.
@@ -82,7 +83,7 @@ static func valid(data:Dictionary)->bool:
  if not state.carriers[0].is_empty():return false
  for item in state.wrecks:
   var wreck=state.wrecks[item]
-  if item not in ["blackwater_buffer_1","blackwater_buffer_2"] or not wreck is Dictionary or wreck.size()!=2 or not wreck.get("pos") is Vector2 or not wreck.pos.is_finite() or not Rect2(0,0,1600,960).has_point(wreck.pos) or not _packets(wreck.get("packets"),mission.objectives) or wreck.packets.is_empty():return false
+  if item not in ["blackwater_buffer_1","blackwater_buffer_2"] or not wreck is Dictionary or wreck.size()!=2 or not wreck.get("pos") is Vector2 or not wreck.pos.is_finite() or not WorldRegion.contains(wreck.pos,WorldRegion.size_of(mission)) or not _packets(wreck.get("packets"),mission.objectives) or wreck.packets.is_empty():return false
  var claimed=[]
  for job in state.jobs:
   if not job is Dictionary:return false

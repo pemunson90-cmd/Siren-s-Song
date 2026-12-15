@@ -35,5 +35,5 @@ static func line(mission:Dictionary)->String:
  if not route.is_empty():
   for corridor in mission.get("corridors",[]):
    if str(corridor.get("route",""))==route and not str(corridor.get("name","")).is_empty():
-    return text+" Out by "+str(corridor.name).capitalize()+"."
+    return text+"\nRecovery: "+str(corridor.name).capitalize()
  return text

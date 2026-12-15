@@ -68,7 +68,7 @@ static func _spend_button(host,text:String,cost:Dictionary,action:Callable,id:St
 	return button
 # One plain line of what the player holds, and the first time per visit where each kind comes from.
 static func currency_text(e:Dictionary)->String:
-	return HAVE_LINE%" · ".join(Table.RES.map(func(key):return "%d %s"%[e.stock.get(key,0),Table.NAMES[key].to_lower()]))
+	return HAVE_LINE%", ".join(Table.RES.map(func(key):return "%d %s"%[e.stock.get(key,0),Table.NAMES[key].to_lower()]))
 static func currency(host,fresh:bool)->void:
 	currency_line(host)
 	if fresh:currency_hint(host)
@@ -183,7 +183,7 @@ static func begin(host,index:int)->void:
 		host._save_archive()
 static func briefing_line(host)->String:
 	if not Table.enabled:return ""
-	return "%s · %s · NEXT LAUNCH %s"%[Economy.balance_text(host.economy),Options.label(host.economy),Economy.fmt(launch_cost(host))]+("\nEMPTY DRONE BAYS: "+", ".join(Economy.Losses.state(host.economy).drones.map(func(id):return "A" if id==1 else "B")) if Economy.Losses.active(host.economy) and not Economy.Losses.state(host.economy).drones.is_empty() else "")
+	return "%s | %s | Launch: %s"%[Economy.balance_text(host.economy),Options.label(host.economy),Economy.fmt(launch_cost(host))]+("\nEMPTY DRONE BAYS: "+", ".join(Economy.Losses.state(host.economy).drones.map(func(id):return "A" if id==1 else "B")) if Economy.Losses.active(host.economy) and not Economy.Losses.state(host.economy).drones.is_empty() else "")
 # ---- settlement ------------------------------------------------------------
 # Called once per debrief before campaign recovery changes research material.
 static func settle(host,first_recovery:bool,fleet_before:Dictionary)->void:
@@ -195,8 +195,13 @@ static func settle(host,first_recovery:bool,fleet_before:Dictionary)->void:
 	artifact=artifact and state.artifact.get("id","") not in host.expedition.get("research",{}).get("materials",[])
 	var recovered=mission.get("module_recovery",{}).get("result",{}).get("recovered",[])
 	var cond_before:Dictionary=host.economy.cond.duplicate()
+	var best_q:float=-1.0
+	for rec in preload("res://src/presentation/photo_pay/photo_pay.gd").records(mission):
+		best_q=maxf(best_q,float(rec.o.get("photo_quality",0.0)))
+	var best_grade:String=preload("res://src/photo_grade/grade_on_secure.gd").letter(best_q) if best_q>=0.0 else ""
 	var applied:Dictionary=Economy.settle(host.economy,{"outcome":host.sim.outcome,"hull":host.sim.hull,"alive":[host.sim.DroneBay.home(host.sim.units[1]),host.sim.DroneBay.home(host.sim.units[2])],
 		"mission":mission,"first":first_recovery and won,"recovered":recovered.size() if first_recovery and won else 0,"artifact":artifact,
+		"best_photo_grade":best_grade,
 		"blackwater_handoff":preload("res://src/simulation/blackwater_delivery.gd").handoff_paid(mission),
 		"key":"%d|%s|%d"%[host.mission_index,host.sim.outcome,roundi(host.sim.elapsed*100.)]})
 	# WP-119: what this settlement credited, kept for the result's block (a result drawn again keeps the first settlement's numbers).
@@ -238,7 +243,10 @@ static func dive_block(host)->Array:
 	out.append(Words.CAMPAIGN_BALANCE%_words(e.stock).replace("free","nothing"))
 	return out
 static func debrief_block(host)->void:
-	for line in dive_block(host):host._menu_text(line,17)
+	for line in dive_block(host):
+		if line==Words.CAMPAIGN_TITLE:continue
+		var compact:String=preload("res://src/presentation/public_copy.gd").short_hud(line)
+		host._menu_text("• "+compact,17)
 # ---- the supplies screen -----------------------------------------------------
 # WP-62: on a wide screen what you hold and what the next launch costs are the left column, and the repairs and
 # purchases the right (PrepColumns, as on Fittings). A narrow screen keeps the one list in its old order.
@@ -263,7 +271,7 @@ static func show(host)->void:
 static func _holdings(host,fresh:bool)->void:
 	var e=host.economy
 	currency(host,fresh)
-	host._menu_text("PRESET · %s · %s%s"%[Options.label(e),Economy.preset(e).note," · IRONMAN" if e.ironman else ""],16)
+	host._menu_text("PRESET: %s%s. %s"%[Options.label(e)," (IRONMAN)" if e.ironman else "",Economy.preset(e).note],16)
 	# A dive that can be resumed is the current state; the default "No dive yet" report would be false.
 	var diving=host.active_started and host.sim.outcome.is_empty()
 	if diving:host._menu_text(host.CampaignFlow.in_progress_line(host),14)
@@ -290,8 +298,8 @@ static func _preset_controls(host)->void:
 static func _launch_note(host)->void:
 	var note=MarginContainer.new();note.add_theme_constant_override("margin_left",UiStyle.PREP_TEXT_INSET);note.add_theme_constant_override("margin_right",UiStyle.PREP_TEXT_INSET)
 	var note_box=VBoxContainer.new();note.add_child(note_box);host.panel_box.add_child(note)
-	PrepColumns.into(host,note_box,func():host._menu_text("NEXT LAUNCH REFIT · %s\nA craft keeps what it carried last launch for free. A bare standard Quietus always launches free."%
-		Economy.fmt(launch_cost(host)),15))
+	var refit_note:String="Swapping owned fittings is free on %s."%Options.label(host.economy) if (Table.standard_free_refit() and not host.economy.ironman and host.economy.preset!="survival") else "A craft keeps what it carried last launch for free. A bare standard Quietus always launches free."
+	PrepColumns.into(host,note_box,func():host._menu_text("NEXT LAUNCH COST: %s\n%s"%[Economy.fmt(launch_cost(host)),refit_note],15))
 # Repairs, manufacturing, research, unlocks and the free refits.
 static func _purchases(host)->void:
 	var e=host.economy
@@ -328,7 +336,7 @@ static func _repairs(host)->void:
 			host._menu_text("%s · LOST THIS DIVE"%Table.LABELS[target],14);continue
 		var cost=Economy.repair_cost(e,target)
 		if cost.is_empty():
-			host._menu_text("%s · CONDITION %d%%"%[Table.LABELS[target],e.cond[target]],14)
+			host._menu_text("%s: %d%% condition"%[Table.LABELS[target],e.cond[target]],14)
 			continue
 		_spend_button(host,"REPAIR %s · %d%%"%[Table.LABELS[target],e.cond[target]],cost,func():Economy.repair(e,target),"eco_repair_"+target)
 static func _manufacturing(host)->void:

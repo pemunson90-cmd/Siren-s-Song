@@ -14,6 +14,9 @@ const DEFAULTS := {
 	"alerts": 0.8, "messages": 0.8, "haptic_strength": 2, "drag_preset": 1, "hold_preset": 1,
 	# Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7): balance test toggles (simulation/balance_toggles.gd), all off = today's game. Optional keys.
 	"test_sight_by_speed": false, "test_slow_silent": false, "test_no_lock_silent": false, "test_merge_pauses": false,
+	# Pat, 14 Dec 2026, 9:17 PM ET ("toggles in options where they differ"): Gemini and Codex trial versions, all off / 0 = main's game.
+	"test_no_forced_pauses": false, "test_photo_grade_bonus": false, "test_starter_drone_array": false, "test_free_refits": false,
+	"test_wide_expeditions": false, "test_loud_siren_cues": false, "test_shelf_maps": 0, "test_dive_layout": 0,
 }
 var path := "user://settings.json"
 var warning := ""
@@ -36,13 +39,16 @@ static func sanitize(raw: Variant) -> Dictionary:
 		out.text_scale = best
 	var frame_cap = raw.get("frame_cap", out.frame_cap)
 	if (frame_cap is int or frame_cap is float) and float(frame_cap) in [30.0, 60.0]: out.frame_cap = roundi(float(frame_cap))
+	for key in ["test_shelf_maps", "test_dive_layout"]: # Pat, 14 Dec 2026: trial version choices, 0..2
+		var c = raw.get(key, 0)
+		if (c is int or c is float) and is_finite(float(c)) and int(c) >= 0 and int(c) <= 2: out[key] = int(c)
 	for key in ["haptic_strength", "drag_preset", "hold_preset"]:
 		var v = raw.get(key, out[key])
 		if (v is int or v is float) and is_finite(float(v)) and float(v) == floorf(float(v)):
 			var lo := 1 if key == "haptic_strength" else 0
 			var hi := 3 if key == "haptic_strength" else 2
 			if int(v) >= lo and int(v) <= hi: out[key] = int(v)
-	for key in ["high_contrast", "reduced_motion", "haptics", "safe_palette", "audio_captions", "night_mode", "auto_pause_notice", "auto_pause_lock", "mirrored_hud", "auto_pause_loss", "test_sight_by_speed", "test_slow_silent", "test_no_lock_silent", "test_merge_pauses"]: # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7: balance tests)
+	for key in ["high_contrast", "reduced_motion", "haptics", "safe_palette", "audio_captions", "night_mode", "auto_pause_notice", "auto_pause_lock", "mirrored_hud", "auto_pause_loss", "test_sight_by_speed", "test_slow_silent", "test_no_lock_silent", "test_merge_pauses", "test_no_forced_pauses", "test_photo_grade_bonus", "test_starter_drone_array", "test_free_refits", "test_wide_expeditions", "test_loud_siren_cues"]: # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7: balance tests)
 		if raw.get(key) is bool: out[key] = raw[key]
 	return out
 func load_settings() -> Dictionary:

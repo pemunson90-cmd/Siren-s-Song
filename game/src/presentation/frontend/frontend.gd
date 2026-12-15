@@ -396,6 +396,12 @@ func _balance_rows() -> void:
 	for row in Depth.BALANCE_TOGGLES:
 		_toggle_row(row[0], row[1])
 		_text(row[2], 14)
+	# Pat, 14 Dec 2026: the two trial version choices (Shelf maps, dive layout). A new Shelf map applies from the next launch.
+	for row in Depth.BALANCE_CHOICES:
+		var names: Array = preload("res://src/simulation/balance_toggles.gd").CHOICES[row[0]]
+		var pick := clampi(int(values.get(row[0], 0)), 0, names.size() - 1)
+		_button("%s: %s" % [row[1], names[pick]], func(): _set_value(row[0], (pick + 1) % names.size()); _settings_screen(), "setting_" + row[0])
+		_text(row[2][pick], 14)
 func _toggle_row(key: String, label: String) -> void:
 	_button("%s: %s" % [label, "ON" if values[key] else "OFF"], func(): _set_value(key, not values[key]); _settings_screen(), "setting_" + key)
 func _toggle_mute()->void:
