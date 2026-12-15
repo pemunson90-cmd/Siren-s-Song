@@ -731,3 +731,23 @@ Asked by the coordinator whether to bring in Lilith Dot's playthrough fixes (opt
 
 How it is applied: both are on main. Every place where they, or Gemini's balance changes, differ from main or from each other is a Settings > BALANCE TESTS row, off (or ORIGINAL) by default; see [MODULES](MODULES.md) "Playtest and Fold 7 toggles". Codex's remediation commits were left out.
 
+
+## 2026-12-15: open review calls wait for his playtest
+
+Pat answered the coordinator's follow-up on the Dec 10 review's open calls on 15 Dec 2026 at 12:04 AM ET, verbatim:
+
+> 1. Thats not english to me. Remember this game was like 90% agentic. I just led.
+> 2. I'll read eventually
+> 3. Not yet
+> 4. Ill have to play first unless you can make that simple
+
+The coordinator then asked whether "2 of 3 late choices picks your ending" is okay, whether the Rill credit should be made real or dropped from the notes, and whether factory tripwires stay on ops 04 and 12 or go everywhere. Pat answered at 12:05 AM ET, verbatim: "All Fine til i test"
+
+The mapping of items 2 and 3 above to their questions is the coordinator's account of its own list; items 1 and 4 are recorded as he wrote them.
+
+How it is applied, all pending his playtest:
+- Ending votes: the 2-of-3 late-choice majority (`campaign/endings.gd` `late_channel`) stands provisionally. Still marked AI-DESIGNED.
+- Rill note: left as it is. The RILL'S SHIFT IN THE ENDING switch stays off by default.
+- Factory tripwires: stay on ops 04 and 12 only.
+- Story text length (endings and the op 05 "THE SONG CONTINUES" block): "I'll read eventually". Nothing cut.
+- Credits creator line: "Not yet". Left blank.
