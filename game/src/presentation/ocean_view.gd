@@ -37,7 +37,7 @@ var siren_ray=preload("res://assets/craft/siren_ray.png")
 var phase := 0.0
 var world_scale := 1.0
 var world_offset := Vector2.ZERO
-var ocean: ImageTexture
+var ocean: Texture2D
 var regional_style:Dictionary={}
 # QUALITY: only named decorative layers change; evidence and terrain remain intact.
 var quality_tier:String=Quality.STANDARD:
@@ -151,6 +151,16 @@ func _ready() -> void:
 	texture_repeat=CanvasItem.TEXTURE_REPEAT_ENABLED
 	optical_feed=preload("res://src/presentation/camera_feed.gd").new(); add_child(optical_feed)
 	goal_marker=preload("res://src/presentation/goal_bearing/goal_bearing.gd").new();goal_marker.ocean=self;add_child(goal_marker)
+	ocean=_floor_texture()
+# Dec 10 review item 11 (Pat, 14 Dec 2026 10:16 PM ET, "All four"): the sea floor was drawn pixel by pixel at every
+# start. It is now a baked picture of the same pixels (made once from the code below), kept for the whole run.
+# The code stays as the fallback if the picture is ever missing.
+const FLOOR_PICTURE:="res://assets/materials/ocean_floor_noise.png"
+static var _floor_cache:Texture2D
+static func _floor_texture()->Texture2D:
+	if _floor_cache!=null:return _floor_cache
+	if ResourceLoader.exists(FLOOR_PICTURE):_floor_cache=load(FLOOR_PICTURE)
+	if _floor_cache!=null:return _floor_cache
 	var noise=FastNoiseLite.new()
 	noise.seed=7319; noise.frequency=0.024; noise.fractal_octaves=4
 	var img=Image.create(800,480,false,Image.FORMAT_RGB8)
@@ -159,7 +169,8 @@ func _ready() -> void:
 			var n=noise.get_noise_2d(x,y)*0.5+0.5
 			var trench=sin(x*0.014+y*0.007+noise.get_noise_2d(x*0.5,y*0.5)*4)*0.5+0.5
 			img.set_pixel(x,y,Color(0.025+n*0.028,0.065+n*0.075+trench*0.015,0.085+n*0.075))
-	ocean=ImageTexture.create_from_image(img)
+	_floor_cache=ImageTexture.create_from_image(img)
+	return _floor_cache
 func map_position(screen: Vector2) -> Vector2:
 	_sync_camera(); return chart_camera.to_world(screen)
 func screen_position(world: Vector2) -> Vector2:

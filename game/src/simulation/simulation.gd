@@ -540,7 +540,7 @@ func _build_navigation() -> void:
 	var acoustic_shapes=rock_shapes.duplicate()
 	for r in Depth.structures(self,geometry_band):acoustic_shapes.append(PackedVector2Array([r.position,Vector2(r.end.x,r.position.y),r.end,Vector2(r.position.x,r.end.y)]))
 	acoustic_paths.configure(acoustic_shapes,world_size(),Thermal.fronts(mission,1))
-	band_navigation={1:navigation}
+	band_navigation={1:navigation};_nav_regions.clear()
 	for band in [0,2]:
 		var grid=AStarGrid2D.new();grid.region=Rect2i(Vector2i.ZERO,cells);grid.cell_size=Vector2(TILE,TILE);grid.offset=Vector2(20,20);grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES;grid.update()
 		for y in cells.y:
@@ -582,6 +582,7 @@ func path(a: Vector2, b: Vector2, player_course:bool=false) -> Array:
 	var first=nearest_navigation_cell(a)
 	var last=nearest_navigation_cell(b)
 	if first.x<0 or last.x<0: return result
+	if not _same_nav_region(first,last): return result
 	var grid_path=navigation.get_point_path(first,last)
 	var raw: Array=[]
 	# A legal off-grid start may need the first grid point to round a corner.
@@ -1736,6 +1737,40 @@ func _record_secured_core(record: Dictionary,unit_id:int=-1) -> void:
 			_noise(origin,1150,"FACTORY RESPONSE",8.0); events.append({"type":"factory","pos":origin})
 			message="The Siren base answers the camera. A heavy pulse from its frames · plan your recovery route."
 
+# Dec 10 review item 10 (Pat, 14 Dec 2026 10:16 PM ET, "All four"): a Siren step could run up to 64 path searches,
+# and a search toward water it can't reach made the grid search flood the whole reachable area each time. Open grid
+# cells are labelled once per grid by 4-neighbour flood fill. With DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES a diagonal step
+# needs both side cells open, so these labels are exactly the cells the grid search can reach. Cells in different
+# regions return the same empty route as before, without the search. Routes and Siren choices are unchanged.
+var _nav_regions:Dictionary={}
+func _same_nav_region(first:Vector2i,last:Vector2i)->bool:
+	var key=navigation.get_instance_id()
+	if not _nav_regions.has(key):_nav_regions[key]=_label_nav_regions(navigation)
+	var labels:PackedInt32Array=_nav_regions[key]
+	var width=navigation.region.size.x
+	var a=labels[first.y*width+first.x]; var b=labels[last.y*width+last.x]
+	return a<0 or b<0 or a==b
+static func _label_nav_regions(grid:AStarGrid2D)->PackedInt32Array:
+	var size=grid.region.size
+	var labels=PackedInt32Array();labels.resize(size.x*size.y);labels.fill(-2)
+	var next=0
+	for start in size.x*size.y:
+		if labels[start]!=-2:continue
+		if grid.is_point_solid(Vector2i(start%size.x,start/size.x)):labels[start]=-1;continue
+		labels[start]=next
+		var stack:PackedInt32Array=[start]
+		while not stack.is_empty():
+			var at=stack[stack.size()-1];stack.resize(stack.size()-1)
+			var x=at%size.x;var y=at/size.x
+			for step in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
+				var nx=x+step.x;var ny=y+step.y
+				if nx<0 or ny<0 or nx>=size.x or ny>=size.y:continue
+				var n=ny*size.x+nx
+				if labels[n]!=-2:continue
+				if grid.is_point_solid(Vector2i(nx,ny)):labels[n]=-1;continue
+				labels[n]=next;stack.append(n)
+		next+=1
+	return labels
 func nearest_navigation_cell(point: Vector2) -> Vector2i:
 	var cells=WorldRegion.grid_size(mission)
 	var center=Vector2i(clampi(int(point.x/40),0,cells.x-1),clampi(int(point.y/40),0,cells.y-1))
