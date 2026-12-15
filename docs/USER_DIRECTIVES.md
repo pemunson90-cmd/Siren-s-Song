@@ -724,3 +724,10 @@ Recorded 2026-12-12 from the test purge brief, which quotes Pat. Dec 4, verbatim
 Dec 9, verbatim: "all tests must be audited before they are run every time without fail. I want the literal actual bare minimum amount of testing. If there are duplicate tests. If there are redundant tests. If there are tests that are written just to fail to prove something. I want all of those fucking destroyed. They go to the archive with a note as to why they suck."
 
 How it is applied: one existing check stays, `scripts/toolchain/test-resume-state.gd` (launch plus same-build back-out and resume). Every other test, test runner and test-only workflow moved to `_scrap-20261212/` with one line each in `_scrap-20261212/WHY.md`. No new tests unless Pat asks. See [docs/TESTING.md](TESTING.md).
+
+## 2026-12-14: both playtest branches, with toggles where they differ
+
+Asked by the coordinator whether to bring in Lilith Dot's playthrough fixes (option 1) or Codex's Fold 7 screen work (option 2), Pat answered on 14 Dec 2026 at 9:17 PM ET, verbatim: "Cant we do 1 and 2 with toggles in options where they differ?" He then said "Yes, install" (9:18 PM ET) to installing Godot and the Android tools on the cloud computer.
+
+How it is applied: both are on main. Every place where they, or Gemini's balance changes, differ from main or from each other is a Settings > BALANCE TESTS row, off (or ORIGINAL) by default; see [MODULES](MODULES.md) "Playtest and Fold 7 toggles". Codex's remediation commits were left out.
+
