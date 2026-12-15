@@ -430,11 +430,14 @@ func command_controls() -> Array:
 # WP-122: true when a job (a charted operation, an uplink, a listening post) holds the camera context and a different photo
 # subject is also ready for this craft. The wheel then shows PHOTO and the job as two segments.
 func operation_beside_photo(sim)->bool:
+ if object_receiver_index()>=0:return false
  var rule=preload("res://src/simulation/photo_context.gd")
  var held=sim.camera_context()
  if int(held.get("target",-1))<0 or rule.is_photo(sim,held):return false
  var photo=sim.photo_context()
  return rule.is_photo(sim,photo) and photo.get("ready",false) and int(photo.target)!=int(held.target)
+func object_receiver_index()->int:
+ return WorkTask.receiver_index(host.sim,subject) if host.advanced_orders and page=="object" else -1
 func _page_controls() -> Array:
  match page:
   "cache":return Cache.controls(self)
@@ -939,7 +942,10 @@ func refresh():
  host.order_buttons.camera.tooltip_text=""
  if page=="object" and WorkTask.pinnable(subject):
   host.order_buttons.camera.tooltip_text=WorkTask.object_reason(sim,int(subject.index))
-  if int(photographic.get("target",-1))!=int(subject.index):host.order_buttons.camera.disabled=true
+  if object_receiver_index()>=0:
+   host.order_buttons.camera.text="LISTEN"
+   host.order_buttons.camera.disabled=not host.order_buttons.camera.tooltip_text.is_empty()
+  elif int(photographic.get("target",-1))!=int(subject.index):host.order_buttons.camera.disabled=true
  elif page!="object":
   var held=WorkTask.held_reason(sim,task)
   if not held.is_empty():host.order_buttons.camera.disabled=true;host.order_buttons.camera.tooltip_text=held

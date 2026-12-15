@@ -6,7 +6,7 @@ const BUTTON_TEXT="FIELD MANUAL\nHow to move, stay quiet, use drones and take ph
 const OPERATION_ID="operation"
 const TOPICS=[
 	{"id":"moving","title":"MOVING","lines":[
-		"Tap || PAUSE (top left) to stop time and plan for as long as you like. Tap Quietus or a drone, then tap open water to place a straight leg: that one water tap also closes the order wheel. Nothing moves until you tap ▶ RUN.",
+		"Tap || PAUSE (top left) to stop time and plan for as long as you like. Tap Quietus or a drone, then tap open water to place a straight leg: that one water tap also closes the order wheel. Nothing moves until you tap RUN.",
 		"A craft does not steer around rock. A red leg crosses charted rock and can crash. Tap the marker a second time to send a route across rock anyway. A ring of dots marks a sonar echo whose shape is unknown; routes avoid it.",
 		"A thin cyan outline marks the edge of surveyed water. Pale rock strokes show only measured faces; gaps between strokes may still be uncharted. A route without a red warning can cross uncharted water. Each depth has its own chart and passages.",
 		"With a route set, each water tap adds a point. To start a new route, open the ROUTE page and tap REPLACE ROUTE; UNDO brings the old one back.",
@@ -16,8 +16,8 @@ const TOPICS=[
 	{"id":"quiet","title":"STAYING QUIET","lines":[
 		"Speed makes noise. Fast movement is heard from farther away.",
 		"GO SILENT is slower and quieter: Sirens see Quietus from 290m, or from 180m when it runs silent. GO LOUD gives the speed back. Settings > BALANCE TESTS can change this: sight that follows real speed (180m at silent speed up to 290m at cruise), slower silent running (32 m/s instead of 42) and a lock card that stops offering GO SILENT. The segment names what a tap does and its small line says how things stand; tap it once to read the cost, tap again to confirm.",
-		"A Siren that hears noise goes to that spot, then searches. When one notices you, or starts to lock on, time pauses and shows its bearing and the seconds left.",
-		"Break line of sight, slow down or GO SILENT (unless BALANCE TESTS took it off the lock card), then tap ▶ RUN.",
+		"A Siren that hears noise goes to that spot, then searches. When one notices you, or starts to lock on, time pauses and shows its bearing and the seconds left. With Settings > BALANCE TESTS > NO FORCED PAUSES on, time keeps running: tap PAUSE to plan, or turn on PAUSE ON FIRST NOTICE and PAUSE ON LOCK WARNING under Settings > Controls.",
+		"Break line of sight, slow down or GO SILENT (unless BALANCE TESTS took it off the lock card), then tap RUN.",
 		"Cover blocks sonar, enemy sight and torpedoes. Keep rock between you and a Siren.",
 	]},
 	{"id":"drones","title":"DRONES","lines":[
@@ -50,8 +50,8 @@ const TOPICS=[
 	{"id":"home","title":"GOING HOME","lines":[
 		"Return Quietus to its extraction point once the records are secured.",
 		"Quietus carries limited life support (O₂), and some actions spend it. Plan your way back before you spend it.",
-		"The ▶ RUN / || PAUSE control stays available all the way home.",
-		"The game also pauses when a craft reaches the end of its route, and time stands still while the command wheel, a status sheet or the FLEET panel is open.",
+		"The RUN / || PAUSE control stays available all the way home.",
+		"The game also pauses when a craft reaches the end of its route (not with NO FORCED PAUSES on), and time stands still while the command wheel, a status sheet or the FLEET panel is open.",
 	]},
 	{"id":OPERATION_ID,"title":"THIS OPERATION","lines":[]},
 ]

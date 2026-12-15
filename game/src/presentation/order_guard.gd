@@ -25,6 +25,7 @@ var go_button: Button
 var cancel_button: Button
 var undo_button: Button
 var mode_font := 16
+var undo_seat=preload("res://src/presentation/retiring_control_seat.gd").new()
 func setup(owner) -> void:
 	host = owner; mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -174,6 +175,7 @@ func do_undo() -> void:
 	host._order("order_undo", {"goals": record.goals, "hold": record.hold})
 func reset() -> void:
 	pending = {}; undo = {}; uncharted_ok = {}
+	undo_seat.clear()
 func blocks(point: Vector2) -> bool:
 	return (panel.visible and panel.get_global_rect().has_point(point)) or (undo_button.visible and undo_button.get_global_rect().has_point(point))
 # WP-127: UNDO belongs to a route that is still being flown. Once the route it would undo has ended (the craft reached its last stop,
@@ -218,6 +220,7 @@ func refresh(bounds: Vector2, h: float, font: int, floor_y: float) -> void:
 		undo_button.add_theme_font_size_override("font_size", undo_font)
 		undo_button.custom_minimum_size = Vector2(h * 3.2, h); undo_button.reset_size()
 		undo_button.position = Vector2((bounds.x - undo_button.size.x) / 2, maxf(host.mission_hud.threat_floor(), maxf(h * 2, floor_y - undo_button.size.y - 10)))
+	undo_seat.update(undo_button.get_global_rect() if undo_button.is_visible_in_tree() else Rect2())
 	queue_redraw()
 # Wrapped containers settle their minimum height after the width is assigned.
 func _fit_panel() -> void:

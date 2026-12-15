@@ -53,4 +53,4 @@ static func draw_chart(ci,sim)->void:
 		Palette.ring(ci,s.pos,s.r,Palette.color("warning",Color(0.95,0.7,0.35,0.7)),1.6/scale,"warning")
 		ci._label(s.pos+Vector2(0,-float(s.r)),"OBSERVED SIREN",Palette.color("warning",AMBER),14)
 	Palette.ring(ci,rings.craft,rings.heard,Palette.color("heard",Color(0.55,0.85,0.95,0.28)),1.2/scale,"heard")
-	ci._label(rings.craft+Vector2(0,float(rings.heard)),"OWN SHUTTER",Palette.color("ink",INK),14)
+	ci._label(rings.craft+Vector2(0,float(rings.heard)),"OWN SHUTTER IF FIRED",Palette.color("ink",INK),14)

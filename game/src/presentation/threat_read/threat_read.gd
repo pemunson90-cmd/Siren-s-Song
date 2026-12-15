@@ -1,7 +1,7 @@
 extends RefCounted
 # THREAT READ: makes being caught readable on the chart. Presentation only.
 #  1. Shutter reach: while a photograph is framed or exposed, the same shutter
-#     radius the camera panel prints ("SHUTTER heard to Nm") is drawn around the
+#     radius the camera panel prints ("SHUTTER heard to Nm if fired") is drawn around the
 #     craft with metres, ticks and a label, and known contacts inside it are named.
 #  2. Lock countdown: each living craft under a fresh received lock warning gets
 #     the threat line with its remaining time; lock_warning.gd's card states the rest.

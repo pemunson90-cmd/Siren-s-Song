@@ -169,7 +169,12 @@ static func _compute(sim,uid:int,o:Dictionary,cfg:Dictionary)->Dictionary:
 			out.plain=reach_of(sim,uid,o,str(key.id),false)
 			out.flash=reach_of(sim,uid,o,str(key.id),true) if flash_ok else 0.0
 			var extra:String=Table.TEXT.reach_flash%roundi(out.flash) if flash_ok and out.flash>out.plain+1.0 else ""
-			lines.append({"text":Table.TEXT.reach%[str(key.label),roundi(out.plain),extra],"warn":false})
+			if out.plain>0.0:
+				lines.append({"text":Table.TEXT.reach%[str(key.label),roundi(out.plain),extra],"warn":false})
+			elif out.flash>0.0:
+				lines.append({"text":Table.TEXT.reach_flash_only%[str(key.label),roundi(out.flash)],"warn":false})
+			else:
+				lines.append({"text":Table.TEXT.reach_unavailable%str(key.label),"warn":true})
 	if int(u.band)!=1:lines.append({"text":BandHint.line(sim,uid),"warn":false})
 	lines.append({"text":heard,"warn":true})
 	return out

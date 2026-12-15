@@ -18,7 +18,7 @@ const TEXT={
 	"running": "RUNNING",
 	# WP-94: the plate's first line is what a tap does now, never the state. A play mark while stopped, a pause mark
 	# while time runs or a menu holds it (a tap then stops the dive for good).
-	"act_run": "▶ RUN",
+	"act_run": "RUN",
 	"act_pause": "|| PAUSE",
 	# WP-103: while something other than the player holds time, the plate's first line is what a tap does then, never
 	# "|| PAUSE". A pending route prompt keeps its marker (a tap on the plate says so and changes nothing); an open
@@ -39,10 +39,10 @@ const TEXT={
 	"extract_slow": "Extraction: slow %s to under %d m/s to recover",
 	"join": " · ",
 	# Last line of a tip card while the dive is stopped: GOT IT only closes the card, the plate restarts time.
-	# WP-106: the strip line while the dive is stopped: the first thing ▶ RUN will do, most urgent first.
-	"run_lock": "After ▶ RUN: a lock lands in %.1f s",
-	"run_orders": "After ▶ RUN: orders run for %s",
-	"run_none": "After ▶ RUN: no craft has orders",
+	# WP-106: the strip line while the dive is stopped: the first thing RUN will do, most urgent first.
+	"run_lock": "After RUN: a lock lands in %.1f s",
+	"run_orders": "After RUN: orders run for %s",
+	"run_none": "After RUN: no craft has orders",
 	# WP-118 (round 9 critics): the strip's standing line while time runs and a launched craft has no orders (route_notes.gd).
 	"idle_one": "%s HAS NO ORDERS",
 	"idle_many": "%s HAVE NO ORDERS",
@@ -64,8 +64,8 @@ const TEXT={
 	"tag_stop": "ROUTE KEPT · ALL STOP",
 	"tag_task": "ROUTE KEPT · ON A TASK",
 	# WP-106: sentences of a tip that say time is stopped, and what they read as once time runs (onboarding_hints.gd).
-	"hint_run_swaps": {"sweep": ["Time is stopped. ", ""], "warning": [", so time is stopped", ""], "move": ["Time starts stopped. Tap ▶ RUN (top left) to let it run, and || PAUSE", "Tap || PAUSE (top left)"]},
-	"hint_stopped":"GOT IT only closes this note. Time stays stopped until you tap ▶ RUN.",
+	"hint_run_swaps": {"sweep": ["Time is stopped. ", ""], "warning": [", so time is stopped", ""], "move": ["Time starts stopped. Tap RUN (top left) to let it run, and || PAUSE", "Tap || PAUSE (top left)"]},
+	"hint_stopped":"GOT IT only closes this note. Time stays stopped until you tap RUN.",
 	# A toggle segment names the action a tap performs (first line) and the state it is in now (small second line).
 	"silent_off": "GO SILENT",
 	"silent_on": "GO LOUD",
@@ -157,6 +157,8 @@ const TEXT={
 	"next_search": "NEXT: Search the dashed area for %s.",
 	"next_machine_reach": "NEXT: Use Work at %s with %s.",
 	"next_machine_far": "NEXT: Move within range of %s (%d m).",
+	"next_object_reach": "NEXT: Use %s at %s with %s.",
+	"next_object_far": "NEXT: Move within %s range of %s (%d m).",
 	"next_photo_reach": "NEXT: Photograph %s with %s.",
 	"next_photo_far": "NEXT: Move within %s photo range (%d m).",
 	"next_listen_reach": "NEXT: Listen at %s with %s.",
@@ -167,6 +169,8 @@ const TEXT={
 	"next_salvage": "NEXT: Bring %s to %s after salvage.",
 	"next_material": "NEXT: Bring the carrier to %s (%d m) at middle depth.",
 	"next_ring": "NEXT: Bring Quietus to %s (%d m).",
+	"next_carrier_search": "NEXT: Identify either carrier by listening nearby or with local SURVEY.",
+	"next_carrier_stop": "NEXT: Tap %s, choose PLAN ROUTE, and set a STOP inside the ring.",
 	"next_ring_name": "EXTRACTION",
 	"next_rise": "NEXT: Rise to %s for recovery.",
 	"next_sink": "NEXT: Dive to %s for recovery.",

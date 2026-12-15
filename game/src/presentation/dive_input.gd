@@ -11,6 +11,12 @@ extends RefCounted
 # methods. main.gd keeps thin methods with the engine's names that forward here.
 const Words=preload("res://src/presentation/hud_words.gd")
 const ReleaseControls=preload("res://src/presentation/release_controls.gd")
+static func _retired_control_at(host,point:Vector2) -> bool:
+	var guard=host.mission_hud.guard
+	var feed=host.ocean.optical_feed
+	return (guard!=null and guard.undo_seat.blocks_chart_press(point)) or (feed!=null and feed.toggle_seat.blocks_chart_press(point))
+static func _primary_press(event:InputEvent) -> bool:
+	return (event is InputEventScreenTouch and event.pressed and not event.canceled) or (event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT)
 static func input(host,event:InputEvent) -> void:
 	if host.debug_console!=null and host.debug_console.input(event):host.get_viewport().set_input_as_handled();return
 	if host.debug_console!=null and host.debug_console.panel.visible:return
@@ -36,8 +42,8 @@ static func gui_input(host,event: InputEvent) -> void:
 		if host.mission_hud.blocks(event.position+host.global_position):return
 	if event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN] and event.pressed and Rect2(host.ocean.position,host.ocean.size).has_point(event.position):
 		host.map_gesture.cancel(); host.ocean.zoom_at(1.2 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1.0/1.2,event.position-host.ocean.position); host._view_changed(); host.accept_event(); return
-	var pressed=(event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT)
-	if pressed and Rect2(host.ocean.position,host.ocean.size).has_point(event.position) and host._map_event(event,true): host.accept_event()
+	if _primary_press(event) and Rect2(host.ocean.position,host.ocean.size).has_point(event.position):
+		if _retired_control_at(host,event.position+host.global_position) or host._map_event(event,true):host.accept_event()
 static func map_event(host,event: InputEvent,local_event: bool=false) -> bool:
 	if event.device==InputEvent.DEVICE_ID_EMULATION: return false
 	if event is InputEventScreenTouch and event.canceled: host.map_gesture.cancel(); host.knock_press.clear(); return true
@@ -121,6 +127,7 @@ static func press_through(host,event:InputEvent,origin:Vector2) -> bool:
 	# A craft's own fleet chip takes the press first, as it does when no wheel is open.
 	if host.mission_hud.fleet.handle_input(press):return true
 	if not host.ocean.get_global_rect().has_point(point) or host.mission_hud.blocks(point):return false
+	if _retired_control_at(host,point):return true
 	return map_event(host,press)
 static func target_knockdown(host,point: Vector2,intended:int=-2) -> void:
 	var chosen=host.ocean.knock_aim_key(point-host.ocean.global_position) if intended==-2 else intended

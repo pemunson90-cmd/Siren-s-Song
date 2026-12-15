@@ -50,8 +50,12 @@ func _ready()->void:
  caption=Label.new();caption.text=consequence.get("story","");caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(caption)
  actions=HBoxContainer.new();add_child(actions)
  if host!=null:
+  var history=preload("res://src/campaign/campaign_consequences.gd").context(host.expedition)
   for next in preload("res://src/campaign/expedition_campaign.gd").continuations(host.expedition,11):
-   _action("CONTINUE",func():host._briefing(next),"next_expedition")
+   var mission=preload("res://src/campaign/missions.gd").make(next,history)
+   var title:String=mission.get("title","OPERATION %02d"%(next+1))
+   var label="OPTIONAL\n"+title.trim_prefix("OPTIONAL / ") if title.begins_with("OPTIONAL / ") else "CONTINUE\n"+title
+   _action(label,func():host._briefing(next),"next_expedition")
   if not host.recovered_evidence.is_empty():_action("FIELD RECORD",func():host._evidence_gallery(0),"evidence")
   _action("RETRY",func():host._briefing(11),"retry")
   _action("ARCHIVE",host._show_campaign,"back")

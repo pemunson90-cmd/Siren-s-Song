@@ -753,7 +753,19 @@ func photo_context() -> Dictionary:
 	return context
 func camera_context() -> Dictionary:
 	return Pricing.annotate(self,PhotoRules.camera_hint(self,BandPhoto.gate(self,preload("res://src/simulation/photo_context.gd").resolve(self,_camera_context_base()))))
-func _camera_context_base() -> Dictionary:
+# Explicit receiver selection shares the usual job rules, not the photographic fallback.
+func receiver_context(index:int) -> Dictionary:
+	if index<0 or index>=mission.objectives.size() or mission.objectives[index].get("kind","")!="receiver":
+		return {"target":index,"ready":false,"text":"No passive receiver selected"}
+	var site=mission.objectives[index]
+	if site.captured and not site.get("repeatable",false):
+		return {"target":index,"ready":false,"text":"%s already complete"%Photo.label(site)}
+	var context=_camera_context_base(index)
+	if int(context.get("target",-1))!=index:
+		var reason="Finish this craft's active work first" if capture_feedback(selected).unit>=0 else str(context.get("text","Receiver unavailable"))
+		return {"target":index,"ready":false,"text":reason}
+	return Pricing.annotate(self,PhotoRules.camera_hint(self,BandPhoto.gate(self,context)))
+func _camera_context_base(receiver:int=-1) -> Dictionary:
 	var closed:String=BandPhoto.unready(self,units[selected])
 	if not closed.is_empty():return {"ready":false,"target":-1,"text":closed}
 	if Shelf.applies(mission):return Shelf.receiver(self)
@@ -773,6 +785,7 @@ func _camera_context_base() -> Dictionary:
 		return {"target":-1,"ready":false,"text":"No exact source located · listen from another position or spend local RECON" if facts.is_empty() and mission.id!=8 else "Observed %s · choose an available named recovery corridor"%", ".join(facts)}
 	var unit=units[selected]; var best=-1; var nearest=-1; var distance=INF; var reshoot=-1; var best_score:=INF
 	for id in mission.objectives.size():
+		if receiver>=0 and id!=receiver:continue
 		var objective=mission.objectives[id]
 		if not preload("res://src/campaign/sorley_rescue.gd").camera_candidate(self,objective):continue
 		if _photo_only and (Operations.own_origin(objective) or not Photo.applies(objective)):continue # WP-122
@@ -796,7 +809,7 @@ func _camera_context_base() -> Dictionary:
 			if best<0:best=id;best_score=aim_score
 			elif Photo.applies(objective) and Photo.applies(mission.objectives[best]) and _framed_over(objective,mission.objectives[best],aim_score,best_score):best=id;best_score=aim_score # WP-171
 	if best<0 and reshoot>=0:best=reshoot
-	if best<0 and (nearest<0 or not Operations.own_origin(mission.objectives[nearest])):
+	if receiver<0 and best<0 and (nearest<0 or not Operations.own_origin(mission.objectives[nearest])):
 		var sighted=Photo.siren_candidate(self,selected)
 		if sighted>=0:return {"target":-2,"siren":sighted,"ready":true,"text":"READY · S%d %s · PHOTO %.0fs · observe its form and movement from clear water"%[sighted+1,str(sirens[sighted].get("type",Names.ROLE_PATROLLER)).to_upper(),8.0]}
 	if nearest<0 and best<0: return {"target":-1,"ready":false,"text":Delivery.status(self).text if Delivery.applies(mission) else "Archive aboard · return Quietus to extraction."}
