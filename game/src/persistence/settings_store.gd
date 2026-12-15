@@ -17,6 +17,10 @@ const DEFAULTS := {
 	# Pat, 14 Dec 2026, 9:17 PM ET ("toggles in options where they differ"): Gemini and Codex trial versions, all off / 0 = main's game.
 	"test_no_forced_pauses": false, "test_photo_grade_bonus": false, "test_starter_drone_array": false, "test_free_refits": false,
 	"test_wide_expeditions": false, "test_loud_siren_cues": false, "test_shelf_maps": 0, "test_dive_layout": 0,
+	# Pat, 14 Dec 2026, 10:16 PM ET ("All four", option 3): the Dec 10 review's design calls, all off = main's game.
+	"test_wheel_runs_time": false, "test_first_dive_4s": false, "test_survey_hunt": false, "test_arc5_fork": false,
+	"test_rill_line": false, "test_sorley_known_line": false, "test_sorley_later_charts": false, "test_rock_buzz": false,
+	"test_emp_card_depth": false, "test_op5_vary": false,
 }
 var path := "user://settings.json"
 var warning := ""
@@ -48,7 +52,7 @@ static func sanitize(raw: Variant) -> Dictionary:
 			var lo := 1 if key == "haptic_strength" else 0
 			var hi := 3 if key == "haptic_strength" else 2
 			if int(v) >= lo and int(v) <= hi: out[key] = int(v)
-	for key in ["high_contrast", "reduced_motion", "haptics", "safe_palette", "audio_captions", "night_mode", "auto_pause_notice", "auto_pause_lock", "mirrored_hud", "auto_pause_loss", "test_sight_by_speed", "test_slow_silent", "test_no_lock_silent", "test_merge_pauses", "test_no_forced_pauses", "test_photo_grade_bonus", "test_starter_drone_array", "test_free_refits", "test_wide_expeditions", "test_loud_siren_cues"]: # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7: balance tests)
+	for key in ["high_contrast", "reduced_motion", "haptics", "safe_palette", "audio_captions", "night_mode", "auto_pause_notice", "auto_pause_lock", "mirrored_hud", "auto_pause_loss", "test_sight_by_speed", "test_slow_silent", "test_no_lock_silent", "test_merge_pauses", "test_no_forced_pauses", "test_photo_grade_bonus", "test_starter_drone_array", "test_free_refits", "test_wide_expeditions", "test_loud_siren_cues"] + preload("res://src/simulation/balance_toggles.gd").DESIGN_KEYS: # Pat, 10 Dec 2026 ("Yes to all ... toggles in the menu", side by side item 7: balance tests)
 		if raw.get(key) is bool: out[key] = raw[key]
 	return out
 func load_settings() -> Dictionary:

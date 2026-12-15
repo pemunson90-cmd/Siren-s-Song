@@ -156,3 +156,22 @@ Added 2026-12-15 by Claude on Pat's ruling of 14 Dec 2026, 9:17 PM ET: "Cant we 
 
 A new Shelf map applies from the next launch; a dive in progress keeps its saved map. Not toggled, because nothing on the other side competes with them: Codex's shorter copy, camera feed and overlay fixes, and Dot's fixes (glyph fallback, NEXT lines for decode, link and the Divergence carrier, LISTEN receiver, board and debrief labels, browser profile export, Choir depth and debrief lines, vacated optics and undo taps).
 
+
+## Design call toggles
+
+Pat, 14 Dec 2026, 10:16 PM ET, "All four" (option 3: the waiting design calls from `/mnt/project-files/sirens-song/review/SIRENS_SONG_REVIEW_20261210.md` Part 1, built as switches so he decides by playing). Keys are `BalanceToggles.DESIGN_KEYS` (`simulation/balance_toggles.gd`), rows are `DESIGN_TOGGLES` (`presentation/frontend/settings_depth.gd`) under Settings > BALANCE TESTS. Every row defaults off, and all off is the game as it was.
+
+| Row | Key | What on does | Where |
+|---|---|---|---|
+| OPEN WHEEL KEEPS TIME RUNNING | `test_wheel_runs_time` | Trial rule 1 off: time runs while the order wheel is open | `trial_rules.gd` |
+| FIRST DIVE LOCK WARNING 4 S | `test_first_dive_4s` | Trial rule 2 off: the first dive uses the normal 4 s lock warning | `trial_rules.gd` |
+| SURVEY SWEEP RAISES HUNT | `test_survey_hunt` | Review N-2: a sweep adds 2 Hunt (`Tuning.SURVEY_HUNT`, AI-designed) instead of the loud noise | `orders/sensor_orders.gd` |
+| ARC 5 FORK FROM CONFLUENCE | `test_arc5_fork` | Open channel opens ops 26 and 29, quiet channel opens 27 and 28; the other two shut (split AI-designed) | `campaign/operation_catalog.gd` |
+| RILL'S SHIFT IN THE ENDING | `test_rill_line` | One ending line from `choir_people` (and `choir_plant`); not a vote; wording AI-designed | `campaign/endings.gd` |
+| SORLEY LINE ONLY IF YOU HEARD OF HIM | `test_sorley_known_line` | Ending names Sorley's boy only when `SorleyRescue.known` | `campaign/endings.gd` |
+| SORLEY CHARTS REACH LATER OPS | `test_sorley_later_charts` | Rescue charts also mark a 160 m water strip toward the account in ops 17 to 19 | `campaign/sorley_rescue.gd` |
+| ROCK WARNING VIBRATES | `test_rock_buzz` | The rock warning (terrain only) also buzzes | `frontend/settings_depth.gd` |
+| LOCK CARD EMP COUNTS DEPTH | `test_emp_card_depth` | Lock card offers EMP only inside the pulse's real, depth-scaled reach | `threat_read/threat_read.gd` |
+| OP 05 SIRENS VARY EACH DIVE | `test_op5_vary` | Each patrolling Siren in op 05 starts at a random point of its route | `campaign/operation_catalog.gd` |
+
+Not built as switches: trial rule 3 (Pat ruled it off, 14 Nov); rules 4 and 5 and merge pauses (already switches); alloy pace (settled, #274); ending vote ratification, story text length, the op 05 lore block and the credits line (Pat reads and rules); which Siren works sense the craft (needs new design); spare drones (cargo tracking keys on unit id); EMP refusal (Pat ruled 12 Nov); repeat photo cost (Pat ruled 14 Nov); archived branch names (repo cleanup, needs his yes); any warning about rams or the interceptor (Pat ruled out, 10 Dec 9:48 PM ET).

@@ -16,9 +16,24 @@ const LEFT="Sorley's boy was not brought home. No recovered landing is recorded.
 # economy migration or new grant flag: earlier supplies remain with their owner.
 const PASSAGES={15:Rect2(920,240,160,3160),16:Rect2(240,240,160,2320)}
 static func chart_reward(m:Dictionary,history:Dictionary)->void:
+ _later_charts(m,history)
  if not enabled or not rescued(history) or not PASSAGES.has(m.id):return
  m["pilotage_passages"]=[PASSAGES[m.id]]
  m.brief+="\nSORLEY / PILOTAGE: "+("central strait" if m.id==15 else "western outside passage")+" pre-charted in MIDDLE. Confirmed water marks terrain clearance only; currents and Sirens remain live."
+# Pat, 14 Dec 2026, 10:16 PM ET ("All four", option 3; review Sorley charts): with SORLEY CHARTS REACH LATER OPS on,
+# the rescue's charts also mark a 160 m strip from the launch toward the received account in Silt Archive, Lantern
+# Lock and Last Boat Out. Only true water in the strip is certified (terrain_chart.gd certify), so it never charts
+# rock. AI-DESIGNED strip, Pat's to change. Off is the game as it was.
+const LATER_CHART_OPS=[17,18,19]
+static func _later_charts(m:Dictionary,history:Dictionary)->void:
+ if not enabled or not rescued(history) or m.get("id",-1) not in LATER_CHART_OPS:return
+ if not preload("res://src/simulation/balance_toggles.gd").on("test_sorley_later_charts"):return
+ if not m.get("start") is Vector2 or m.get("objectives",[]).is_empty():return
+ var a:Vector2=m.start;var b:Vector2=m.objectives[0].get("pos",a);var strips:Array=[]
+ var steps:int=maxi(1,ceili(a.distance_to(b)/80.0))
+ for i in steps+1:strips.append(Rect2(a.lerp(b,float(i)/steps)-Vector2(80,80),Vector2(160,160)))
+ m["pilotage_passages"]=m.get("pilotage_passages",[])+strips
+ m.brief+="\nSORLEY / PILOTAGE: his father's charts mark the water from the launch toward the account in MIDDLE. Confirmed water marks terrain clearance only; currents and Sirens remain live."
 static func rescued(p:Dictionary)->bool:return (p.get("facts",{}) is Dictionary and p.get("facts",{}).get(FACT,"") in ["rescued","rescued_quiet"])
 static func logs(p:Dictionary)->String:return str(p.get("notes",{}).get(FACT,"000"))
 # The player has heard of Sorley's boy: a recorder log played, the rescue opened, or the boy brought home.
@@ -67,7 +82,7 @@ static func valid_progress(p:Dictionary)->bool:
 static func line(p:Dictionary)->String:return (RESCUED if rescued(p) else LEFT) if enabled else ""
 static func credit(e:Dictionary,before:Dictionary,after:Dictionary)->void:
  if not enabled or rescued(before) or not rescued(after):return
- e.report=str(e.get("report",""))+"\nSORLEY / PILOTAGE CHARTS aboard: MIDDLE passages in Needle Strait and Furnace Drift."
+ e.report=str(e.get("report",""))+"\nSORLEY / PILOTAGE CHARTS aboard: MIDDLE passages in Needle Strait and Furnace Drift"+(", and toward the accounts in Silt Archive, Lantern Lock and Last Boat Out." if preload("res://src/simulation/balance_toggles.gd").on("test_sorley_later_charts") else ".")
 static func entries()->Array:
  return [{"id":ID,"factory":"res://src/campaign/sorley_operation.gd","config":{"source_id":ID,"history":true},"behaviors":["signals_v2","history","witness"],"prerequisites":[],"facts":[FACT],"records":[FACT],"campaign":true,"route":"","required_facts":{}}]
 

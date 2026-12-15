@@ -110,17 +110,29 @@ static func make(id:int,history:Dictionary={})->Dictionary:
  preload("res://src/campaign/arc1_scale.gd").apply(m,id)   # SHELF MAPS: GEMINI
  preload("res://src/simulation/contact_reports.gd").configure(m)
  preload("res://src/campaign/radio_operations.gd").brief(m)
+ # Pat, 14 Dec 2026, 10:16 PM ET (option 3; review item 9 "Op 05 Siren timing is identical on every retry"): with
+ # OP 05 SIRENS VARY EACH DIVE on, each patrolling Siren starts at a random point of its own route. Off is the game as it was.
+ if id==5 and preload("res://src/simulation/balance_toggles.gd").on("test_op5_vary"):
+  for s in m.sirens:
+   if s is Dictionary and s.get("patrol_points",[]).size()>=2:s["patrol_index"]=randi()%s.patrol_points.size()
  return m
 static func prerequisites_met(id:int,completed:Array)->bool:
  var d=definition(id)
  if d.is_empty():return false
  if d.get("prerequisite_mode","all")=="any":return d.prerequisites.is_empty() or d.prerequisites.any(func(required):return required in completed)
  return d.prerequisites.all(func(required):return required in completed)
+# AI-DESIGNED split, Pat's to change: loud jobs (restart the hammer, reconnect the plant) follow the open channel,
+# quiet jobs (chock the counterweight, tow the bell) follow the quiet one.
+const ARC5_FORK={26:"overt",29:"overt",27:"concealed",28:"concealed"}
 static func accessible(id:int,progress:Dictionary)->bool:
  var d=definition(id)
  if not preload("res://src/campaign/sorley_rescue.gd").visible(id,progress):return false
  if d.is_empty() or not d.campaign or not prerequisites_met(id,progress.get("completed",[])):return false
  if not d.route.is_empty() and progress.get("route","")!=d.route:return false
+ # Pat, 14 Dec 2026, 10:16 PM ET ("All four", option 3; review Part 1 item 3, his Oct 29 ruling "earlier play picks
+ # which later ops you get"): with ARC 5 FORK FROM CONFLUENCE on, the Confluence channel opens two of the four Iron
+ # Choir alternates and shuts the other two. Off is the game as it was. An op already flown stays open.
+ if ARC5_FORK.has(id) and id not in progress.get("completed",[]) and preload("res://src/simulation/balance_toggles.gd").on("test_arc5_fork") and progress.get("facts",{}).get("confluence_route","")!=ARC5_FORK[id]:return false
  for key in d.required_facts:
   if progress.get("facts",{}).get(key)!=d.required_facts[key]:return false
  return true

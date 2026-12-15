@@ -50,8 +50,11 @@ static func reset()->void:
 static func _read(rule:String):
 	return _overrides.get(rule,DEFAULTS[rule])
 
-static func wheel_holds_time()->bool:return bool(_read("WHEEL_HOLDS_TIME"))
-static func first_dive_lock_seconds()->float:return float(_read("FIRST_DIVE_LOCK_SECONDS"))
+# Pat, 14 Dec 2026, 10:16 PM ET ("All four", option 3): Settings > BALANCE TESTS can switch rules 1 and 2 off so he
+# decides them by playing (review 10 Dec, Part 1 item 1). Off (the default) keeps them as above.
+static func wheel_holds_time()->bool:return bool(_read("WHEEL_HOLDS_TIME")) and not _toggle("test_wheel_runs_time")
+static func first_dive_lock_seconds()->float:return STANDARD_LOCK_SECONDS if _toggle("test_first_dive_4s") else float(_read("FIRST_DIVE_LOCK_SECONDS"))
+static func _toggle(key:String)->bool:return preload("res://src/simulation/balance_toggles.gd").on(key)
 static func pause_at_route_end()->bool:return bool(_read("PAUSE_AT_ROUTE_END"))
 # Gemini, 12 Dec 2026, brought in on Pat's 14 Dec 2026 9:17 PM ET ask ("toggles in options where they differ"): Settings >
 # BALANCE TESTS "NO FORCED PAUSES" turns rules 4 and 5 off. Off (the default) keeps them as above.
