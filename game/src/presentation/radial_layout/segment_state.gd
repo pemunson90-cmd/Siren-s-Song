@@ -56,11 +56,19 @@ func _look(b:Button,on:bool)->void:
 
 # The small second line is a child label at the segment's foot; the segment's own text is lifted above it by the
 # same height, so the two never overlap. Both shrink with the segment's type (floor STATE_LINE_MIN).
+# Dec 14 2026 (Pat, "Yes to three"): a greyed segment whose caption could not carry its missing condition shows it
+# here in the warning colour, such as NEEDS MIDDLE or 85m AWAY (truthful_commands.gd missing_line).
 func _state_line(hud,b:Button)->void:
 	var text:String=Words.state_line(key_of(b),hud.host.sim)
+	var missing:bool=false
+	if text.is_empty():
+		text=Truthful.missing_line(b);missing=not text.is_empty()
 	var label:Label=b.get_node_or_null(LINE_NODE)
 	if text.is_empty():
-		if label!=null:label.hide()
+		# A missing line comes and goes with the craft's state: give the caption its room back when it goes.
+		if label!=null and label.visible:
+			label.hide()
+			for state in ["normal","hover","pressed","disabled"]:b.get_theme_stylebox(state).content_margin_bottom=2.
 		return
 	if label==null:
 		label=Label.new();label.name=LINE_NODE;label.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -72,7 +80,7 @@ func _state_line(hud,b:Button)->void:
 	while px>UiStyle.STATE_LINE_MIN and font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>b.size.x-margin:px-=1
 	var height:float=ceilf(font.get_height(px))
 	label.text=text;label.add_theme_font_size_override("font_size",px)
-	label.add_theme_color_override("font_color",UiStyle.role_colors(UiStyle.MAIN).text if is_armed(b) else UiStyle.QUIET_TEXT)
+	label.add_theme_color_override("font_color",UiStyle.role_colors(UiStyle.MAIN).text if is_armed(b) else UiStyle.WARNING if missing else UiStyle.QUIET_TEXT)
 	label.offset_top=-height-3.;label.offset_bottom=-3.;label.show()
 	for state in ["normal","hover","pressed","disabled"]:
 		var box:StyleBox=b.get_theme_stylebox(state)

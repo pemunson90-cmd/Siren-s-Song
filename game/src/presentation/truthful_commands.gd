@@ -218,39 +218,73 @@ static func projected_reasons(hud)->void:
 
 # Buttons keep a short action and one compact requirement. Full public refusal
 # text stays available to touch through the existing popup activation path.
+# Dec 14 2026 (Pat, "Yes to three", retrospective item 2): each token names the
+# first thing this craft is missing. Different conditions keep different words:
+# unknown place, blocked line, wrong depth, changing depth, out of range, moving,
+# awaiting a reply. Tokens only shorten the craft's own refusal text; they never
+# add anything about Sirens or other threats.
+const PHOTO_HEADS=["TOO DARK","OUT OF FOCUS","FINE DETAIL","HEAT SHIMMER","TOO SOFT","CROPPED"]
 static func reason_token(reason:String)->String:
  var lower=reason.to_lower()
- if "quietus" in lower:return "QUIETUS ONLY"
+ # The craft's own camera conditions already lead with a short headline.
+ var head=reason.get_slice(" · ",0).strip_edges()
+ if head in PHOTO_HEADS:return head
+ if lower.begins_with("aboard quietus"):return "ABOARD QUIETUS"
+ if "field sampler" in lower:return "QUIETUS/SAMPLER"
+ if "traction yoke" in lower:return "NEEDS YOKE"
+ if "quietus unavailable" in lower:return "NEEDS QUIETUS"
+ if "quietus only" in lower or "quietus required" in lower or ("quietus" in lower and "must" in lower):return "QUIETUS ONLY"
+ if "meet quietus" in lower:return "MEET QUIETUS"
  if "zero stock" in lower:return "NONE ABOARD"
  if "no measured approach" in lower:return "SURVEY SIDE"
  if "needs " in lower:
   for band in Names.BANDS:
    if band.to_lower() in lower:return "NEEDS "+band
- if "already " in lower:return reason.to_upper()
+ if lower.begins_with("already "):return reason.to_upper()
  if "changing depth" in lower or "depth change" in lower:return "CHANGING DEPTH"
- if "settle below 2" in lower:return "SETTLE <2m/s"
+ if "recorded depth" in lower or "physical depth" in lower or "same settled depth" in lower:return "MATCH DEPTH"
+ var limit=RegEx.create_from_string("below ?(\\d+) ?m/s").search(lower)
+ if limit!=null:return "SLOW <%sm/s"%limit.get_string(1)
  if "settling" in lower or "settle" in lower:return "SETTLING"
+ if "terrain blocks" in lower or "rock blocks" in lower:return "LINE BLOCKED"
+ # A clear-water reach refusal while already inside the reach means the line is blocked, not the distance.
+ if "clear local" in lower:
+  var reach=RegEx.create_from_string("within ?(\\d+)m").search(lower)
+  var away=RegEx.create_from_string("(\\d+)m away").search(lower)
+  if reach!=null and away!=null and int(away.get_string(1))<=int(reach.get_string(1)):return "LINE BLOCKED"
  # Prefer current distance to the work range when both are projected.
  for word in reason.replace("/"," ").split(" ",false):
   if word.ends_with("m") and word.trim_suffix("m").is_valid_int():
-   if word+" away" in reason:return word
+   if word+" away" in reason:return word+" AWAY"
  if "recovery range" in lower:return reason.get_slice(" / ",0)
  if "heading" in lower or "bearing" in lower or "face " in lower:return "ALIGN BEARING"
  if "speed" in lower or "slow" in lower:return "SLOW DOWN"
  if "recharg" in lower:return "RECHARGING"
- if "active work" in lower or "busy" in lower:return "FINISH WORK"
+ if "in progress" in lower:return "WORKING"
+ if "active work" in lower or "busy" in lower or lower.begins_with("finish "):return "FINISH WORK"
+ if "reply" in lower or "acknowledg" in lower or "awaits" in lower:return "AWAITING REPLY"
+ if "unpowered" in lower:return "NO POWER"
+ if "aboard a drone" in lower:return "DRONE CARGO"
+ if "already aboard" in lower:return "ALREADY ABOARD"
+ if "in transit" in lower:return "IN TRANSIT"
+ if "already" in lower:return "ALREADY DONE"
+ if lower.begins_with("select the craft"):return "SELECT CARRIER"
+ if lower.begins_with("select "):return "CHOOSE FIRST"
  if "tow" in lower:return "CHECK TOW"
  if "arrivals" in lower:return "NO ARRIVALS"
  if "craft lost" in lower:return "CRAFT LOST"
+ if "recipient lost" in lower:return "RECIPIENT LOST"
  if "locate" in lower or "unknown" in lower:return "LOCATE SITE"
  if "collision damage" in lower:return "NEEDS DAMAGE"
  if "active"==lower:return "ACTIVE"
- if "lock" in lower:
+ if RegEx.create_from_string("\\block\\b").search(lower)!=null:
   for lock in ["A","B","C"]:
    if "lock "+lock.to_lower() in lower:return "AFTER LOCK "+lock
   return "AFTER LOCK"
- if "gate" in lower:return "CHECK GATE"
+ if "gate" in lower:return "OPEN GATE" if "open" in lower else "CHECK GATE"
+ if "berth" in lower and "first" in lower:return "OPEN BERTH"
  if "within" in lower or "reach" in lower or "range" in lower:return "OUT OF RANGE"
+ if "unavailable here" in lower or "no local work" in lower:return "NOT HERE"
  return "CHECK STATUS"
 
 static func short_label(base:String)->String:
@@ -269,14 +303,22 @@ static func short_label(base:String)->String:
  if label.begins_with("RELEASE BERTH"):return "RELEASE BERTH"
  return label
 
+const MISSING_META="truthful_missing"
+# The missing condition still waiting to be shown beside this button, or "" when its caption already says it.
+static func missing_line(button)->String:
+ return str(button.get_meta(MISSING_META,"")) if button.disabled else ""
+
 static func reason_button(button,reason:String,inline:bool=false)->void:
  var previous=str(button.get_meta("truthful_render",""))
  var base=str(button.get_meta("truthful_base",button.text)) if button.text==previous else button.text
  button.set_meta("truthful_base",base)
  button.text=base.replace("\n"," ") if inline else base
+ # The wheel's foot line shows the missing condition whenever the caption could not carry it (segment_state.gd).
+ button.set_meta(MISSING_META,"")
  if button.disabled and not reason.is_empty():
   var label=short_label(base);var token=reason_token(reason)
-  if inline:button.text=label+" / "+token
+  button.set_meta(MISSING_META,token)
+  if inline:button.text=label+" / "+token;button.set_meta(MISSING_META,"")
   else:
    # Two newline-delimited lines can still wrap to four on the native radial.
    # Keep the original caption when an extra token would grow its text. The
@@ -287,6 +329,7 @@ static func reason_button(button,reason:String,inline:bool=false)->void:
     token=token.trim_prefix("NEEDS ").trim_prefix("CHECK ")
    if font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x<=width and font.get_string_size(token,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x<=width:
     button.text=label+"\n"+token
+    button.set_meta(MISSING_META,"")
  button.set_meta("truthful_render",button.text)
  button.set_meta("truthful_reason",reason if button.disabled else "")
  button.tooltip_text=reason if button.disabled else ""
