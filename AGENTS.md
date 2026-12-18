@@ -135,3 +135,11 @@ Whether future work runs as a perpetual Gauntlet or as chartered runs is Pat's c
 Earlier files named specific models and effort levels for workers and reviewers, a Codex queue on another branch, and dated pause banners. Those were session arrangements, not standing rules. Each one is listed with its disposition in [docs/GOVERNANCE_MIGRATION.md](docs/GOVERNANCE_MIGRATION.md). Model choice is set per session by Pat or by the run's charter.
 
 **Old Siren's Song material and archive:** the June 2026 build reports and their comparison against this repo are listed in [ARCHAEOLOGY_LOOKUP.md](ARCHAEOLOGY_LOOKUP.md) (branch `archive/archaeology-siren-20261106`). Do not read the archive for routine work. Archived material is not active until Pat promotes it.
+
+
+## Dependency selection and version checks
+
+- Before choosing a library or changing version-sensitive code, read the project's manifest and lockfile. Check the exact API and the current stable release against official docs, release notes, and migration guides. Record the resolved version, source links, and any relevant device or runtime constraint in the handoff.
+- Use the newest compatible stable release by default. If the current pin is older, favor moving forward; name the specific blocker if staying back. Keep version changes explicit in the manifest and lockfile and report what changed. Do not fold a dependency migration into an unrelated change.
+- Look at beta or preview versions when they offer a concrete feature or fix worth trying. Keep the experiment on an isolated branch or build and keep the working stable baseline available. Record the benefit, risks, and rollback path before proposing adoption.
+- This rule does not authorize installs, upgrades, tests, builds, commits, pushes, or changes outside the approved task.
